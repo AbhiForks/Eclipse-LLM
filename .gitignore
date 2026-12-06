@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+server/target/
+server/data/*.json
+server/data/*.tmp
 *.local
 .env
 .env.local
