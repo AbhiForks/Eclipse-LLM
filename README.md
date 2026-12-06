@@ -1,77 +1,91 @@
 # Eclipse LLM
 
-A multi-model AI chat app with a built-in tech news feed and research library. React + Vite + Tailwind, deployed as a static site on Vercel.
+A chat app with a live news feed and research library. The browser is a lean React/Vite SPA;
+all data work happens in a **Rust API gateway** built with axum + tokio.
 
-## Features
+```
+Browser (React + TypeScript)
+   │  /api/chat   /api/news   /api/arxiv   /api/conversations
+   ▼
+Rust gateway (axum) ── TTL cache ── JSON conversation store
+   ├── Gemini 2.0 Flash (streaming SSE, key stays server-side)
+   ├── Hacker News API (free, no key)
+   ├── NewsAPI (optional key)
+   └── arXiv Atom API (server-side, no CORS proxy)
+```
 
-- **Chat** — streaming-feel Gemini responses (`gemini-2.0-flash`) with offline mock fallback, conversation history with search, rename, and delete
-- **Discover** — live Hacker News reader (no API key needed) plus NewsAPI category feeds with infinite scroll
-- **AI Compass** — daily AI digest: top story, story grid, and outbound source links
-- **Library** — two tabs: your saved chats, and a live arXiv paper browser (category chips, search, Abstract/PDF links)
-- **Auth** — Clerk with automatic demo-mode fallback, so it runs with zero keys
-- **Design** — AMOLED-native black theme, Inter + Space Grotesk, Lucide icons, responsive from phones to desktops
+No API keys are shipped in the client bundle. Without keys, the gateway serves clearly-labelled
+offline fallbacks, so every screen works immediately.
 
 ## Quick start
 
+Two terminals:
+
 ```bash
-git clone https://github.com/AbhiForks/Eclipse-LLM.git
-cd Eclipse-LLM
+# 1. Rust gateway — http://127.0.0.1:3001
+cp server/.env.example server/.env
+cargo run --manifest-path server/Cargo.toml
+
+# 2. Vite frontend — http://127.0.0.1:5173 (proxies /api to the gateway)
 npm install
-cp .env.example .env   # optional — app runs in demo mode without keys
-npm run dev            # http://127.0.0.1:5173
+npm run dev
 ```
+
+Open http://127.0.0.1:5173. No keys are needed for demo mode.
 
 ## Environment
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `VITE_DEMO_MODE=true` | No (default fallback) | Skip Clerk, run fully local |
-| `VITE_CLERK_PUBLISHABLE_KEY` | For real auth | Clerk sign-in/up |
-| `VITE_GEMINI_API_KEY` | For live chat | Gemini responses (else mock) |
-| `VITE_NEWSAPI_KEY` | For live headlines | NewsAPI feeds (else backup + HN) |
+| File | Variable | Purpose |
+| --- | --- | --- |
+| `server/.env` | `GEMINI_API_KEY` | Live streaming chat. Blank → offline demo responder. |
+| `server/.env` | `NEWSAPI_KEY` | Headline categories. Blank → offline fallback (Hacker News stays live). |
+| `server/.env` | `PORT` | Gateway port (default `3001`). |
+| `.env` | `VITE_CLERK_PUBLISHABLE_KEY` | Optional Clerk auth. |
+| `.env` | `VITE_DEMO_MODE=true` | Skip Clerk entirely. |
 
-Placeholder values (`your_…`, `xxx`) are detected and ignored — no 401 spam in the console.
+Placeholder values (`your_…`, `xxx`, `example`) are ignored by the gateway.
 
 ## Scripts
 
 ```bash
-npm run dev        # Vite dev server (v8)
-npm run build      # tsc + production build → dist/
-npm run preview    # serve the production build
-npm run typecheck  # tsc --noEmit
-npm run lint       # eslint
-npm run test:run   # vitest (4 tests, all passing)
+npm run dev          # Vite dev server (/api proxied to Rust)
+npm run dev:api      # Rust gateway
+npm run build        # typecheck + production bundle → dist/
+npm run build:all    # build frontend + release gateway
+npm run typecheck    # tsc --noEmit
+npm run lint         # eslint
+npm run test:run     # vitest
+cargo test --manifest-path server/Cargo.toml
 ```
 
-## Stack
+## API
 
-Vite 8 · React 18 · TypeScript 5 · Tailwind 3 · React Router 7 · Clerk 5 · Vitest 5 · Framer Motion 11 · shadcn/ui (15 components actually used) · Lucide icons
+| Endpoint | Description |
+| --- | --- |
+| `GET /api/health` | Liveness check. |
+| `GET /api/config` | Which live features are enabled. |
+| `POST /api/chat` | SSE chat stream (`message`, `history`). `data: {"delta":"…"}`, then `[DONE]`. |
+| `GET /api/news?category=tech&page=1` | Cached news items + `hasMore`. |
+| `GET /api/arxiv?query=cat:cs.AI` | Cached arXiv papers. |
+| `GET/POST /api/conversations` | List / create conversations. |
+| `GET/PATCH/DELETE /api/conversations/:id` | Read / save / delete a conversation. |
 
-`npm audit`: **0 vulnerabilities.** Deps are pruned to what's imported — no chart/carousel/form baggage.
+## Features
 
-## Structure
+- **Chat** — real Gemini streaming with conversation context, stop control, code blocks, and
+  server-side persistence (plus an honest offline responder).
+- **Discover** — live Hacker News front page, NewsAPI categories with infinite scroll, and a
+  Google News fallback for offline categories.
+- **AI Compass** — daily digest with top story, story grid, and outbound sources.
+- **Library** — saved chats with full-text search, plus a live arXiv browser.
+- **Design** — AMOLED-native theme, Inter + Space Grotesk, CSS-only motion (respecting
+  `prefers-reduced-motion`), responsive from phones to desktops.
 
-```
-src/
-├── components/      # EclipseLogo, AppShell, Navbar, Footer, AuthLayout, Chat*
-│   └── discover/    # HackerNewsReader, NewsGrid, NewsCategories, FeaturedNews, SourceArt
-├── pages/           # Home, Index (chat), Discover, AICompass, Library, Login, Loading, NotFound
-├── context/         # ChatContext (+ tests)
-├── hooks/           # useNewsData (NewsAPI + Hacker News API), useArxiv, use-toast, use-mobile
-└── lib/             # utils (cn)
-```
+## Deployment
 
-## Security notes
-
-- No secrets in the repo — `.env` is gitignored and has never been committed; only placeholder `.env.example` is tracked.
-- `VITE_*` keys ship in the client bundle by design; treat them as throwaway browser keys. Anything truly secret belongs behind a backend proxy (there isn't one yet — see roadmap).
-- External sites (Hacker News, arXiv, publishers) are rendered as native in-app readers with outbound links, because all of them send `X-Frame-Options`/`frame-ancestors` headers that block iframing.
-
-## Roadmap
-
-- [ ] Backend proxy for Gemini/NewsAPI/arXiv (hide keys, add caching + rate limits)
-- [ ] Persist conversations server-side (currently in-memory)
-- [ ] More models via OpenRouter (GPT, Claude, Llama)
+`cargo build --release --manifest-path server/Cargo.toml` produces one binary that serves the
+built `dist/` folder and the API together. Set keys in the host environment rather than in the
+browser bundle.
 
 ## License
 
