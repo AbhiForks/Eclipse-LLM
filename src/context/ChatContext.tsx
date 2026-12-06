@@ -1,392 +1,264 @@
-import React, {
+/* eslint-disable react-refresh/only-export-components -- context + hook are consumed together */
+import {
   createContext,
-  useContext,
-  useState,
-  useEffect,
   useCallback,
-} from "react";
-import { useToast } from "@/hooks/use-toast";
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
+import { api, streamChat } from '@/lib/api'
+import { nowIso, titleFromMessage } from '@/lib/format'
+import type { Conversation, Message } from '@/lib/types'
+import { toast } from '@/hooks/use-toast'
 
-// Types for our messages and context
-export type MessageRole = "user" | "assistant" | "system";
-
-export interface Message {
-  id: string;
-  role: MessageRole;
-  content: string;
-  timestamp: Date;
-  isLoading?: boolean;
+interface ChatContextType {
+  conversations: Conversation[]
+  currentConversation: Conversation | null
+  isGenerating: boolean
+  streamText: string
+  createNewConversation: () => void
+  setCurrentConversation: (id: string) => void
+  sendMessage: (content: string) => Promise<void>
+  stopGenerating: () => void
+  renameConversation: (id: string, newTitle: string) => void
+  deleteConversation: (id: string) => void
+  shareConversation: (id: string) => void
 }
 
-export interface Conversation {
-  id: string;
-  title: string;
-  messages: Message[];
-  createdAt: Date;
-  updatedAt: Date;
-}
+const ChatContext = createContext<ChatContextType | undefined>(undefined)
 
-export interface ChatContextType {
-  conversations: Conversation[];
-  currentConversation: Conversation | null;
-  isGenerating: boolean;
-  createNewConversation: () => void;
-  setCurrentConversation: (id: string) => void;
-  sendMessage: (content: string) => Promise<void>;
-  renameConversation: (id: string, newTitle: string) => void;
-  deleteConversation: (id: string) => void;
-  shareConversation: (id: string) => void;
-}
+const newId = () =>
+  (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)).slice(0, 11)
 
-// Create the context
-const ChatContext = createContext<ChatContextType | undefined>(undefined);
+const greeting = (): Message => ({
+  id: newId(),
+  role: 'assistant',
+  content: "Hi, I'm Eclipse.\n\nHow can I help you today?",
+  timestamp: nowIso(),
+})
 
-// Generate a unique ID
-const generateId = () =>
-  typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID().slice(0, 11)
-    : Math.random().toString(36).substring(2, 11);
-
-// Mock LLM response function (in a real app, this would call an API)
-const mockGenerateResponse = async (message: string): Promise<string> => {
-  // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 2000));
-
-  // Mock responses based on message content
-  if (message.toLowerCase().includes("who are you")) {
-    return "I am Eclipse, an AI assistant trained by Abhilash.";
-  } else if (
-    message.toLowerCase().includes("hello") ||
-    message.toLowerCase().includes("hi")
-  ) {
-    return "👋 Hello! I'm Eclipse, your AI assistant. How can I help you today?";
-  } else if (message.toLowerCase().includes("help")) {
-    return "I'd be happy to help! I can answer questions, provide information, assist with tasks, or just chat. What do you need assistance with?";
-  } else if (
-    message.toLowerCase().includes("feature") ||
-    message.toLowerCase().includes("do")
-  ) {
-    return "I can help with a wide range of tasks including answering questions, writing and editing text, translating languages, summarizing content, creative writing, code assistance, and much more. Is there something specific you're looking for?";
-  } else {
-    return "Thanks for your message. I'm Eclipse, an AI assistant here to help you with information, tasks, or just conversation. Feel free to ask me anything!";
+const blankConversation = (): Conversation => {
+  const now = nowIso()
+  return {
+    id: newId(),
+    title: 'New conversation',
+    messages: [greeting()],
+    createdAt: now,
+    updatedAt: now,
   }
-};
+}
 
-// Provider component
-export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
-  const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [currentConversation, setCurrentConversationState] =
-    useState<Conversation | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const { toast } = useToast();
+export const ChatProvider = ({ children }: { children: ReactNode }) => {
+  const [conversations, setConversations] = useState<Conversation[]>([])
+  const [currentId, setCurrentId] = useState<string | null>(null)
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [streamText, setStreamText] = useState('')
+  const abortRef = useRef<AbortController | null>(null)
 
-  // Generate a response for the assistant using Gemini API
-  // NOTE: client-side keys are visible in the browser. For production,
-  // proxy via /api/chat and keep GEMINI_API_KEY server-side.
-  const generateResponseWithGemini = async (
-    message: string,
-  ): Promise<string> => {
-    try {
-      const rawKey = import.meta.env.VITE_GEMINI_API_KEY as string | undefined;
-      const apiKey =
-        rawKey && !/your_|YOUR_|example|xxx|placeholder/i.test(rawKey) ? rawKey : undefined;
+  const currentConversation = conversations.find((c) => c.id === currentId) ?? null
 
-      if (!apiKey) {
-        return await mockGenerateResponse(message);
-      }
-
-      const endpoint =
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
-
-      const response = await fetch(`${endpoint}?key=${encodeURIComponent(apiKey)}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: message }],
-            },
-          ],
-        }),
-      });
-
-      if (!response.ok) {
-        return await mockGenerateResponse(message);
-      }
-
-      const data = await response.json();
-
-      if (
-        data.candidates &&
-        data.candidates.length > 0 &&
-        data.candidates[0].content &&
-        data.candidates[0].content.parts &&
-        data.candidates[0].content.parts.length > 0
-      ) {
-        return data.candidates[0].content.parts[0].text;
-      } else {
-        return await mockGenerateResponse(message);
-      }
-    } catch (error) {
-      console.error("Error calling Gemini API:", error);
-      return await mockGenerateResponse(message);
-    }
-  };
-
-  // Initialize with a default conversation
   useEffect(() => {
-    if (conversations.length === 0) {
-      const initialConversation: Conversation = {
-        id: generateId(),
-        title: "New Conversation",
-        messages: [
-          {
-            id: generateId(),
-            role: "assistant",
-            content: "Hi, I'm Eclipse.\n\nHow can I help you today?",
-            timestamp: new Date(),
-          },
-        ],
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      };
-      setConversations([initialConversation]);
-      setCurrentConversationState(initialConversation);
+    let cancelled = false
+    void (async () => {
+      try {
+        const list = await api.conversations.list()
+        if (cancelled) return
+        if (list.length === 0) {
+          const created = await api.conversations.create(blankConversation())
+          if (cancelled) return
+          setConversations([created])
+          setCurrentId(created.id)
+          return
+        }
+        setConversations(list)
+        const requested = new URLSearchParams(window.location.search).get('c')
+        setCurrentId(list.some((c) => c.id === requested) ? requested! : list[0].id)
+      } catch {
+        if (cancelled) return
+        const local = blankConversation()
+        setConversations([local])
+        setCurrentId(local.id)
+      }
+    })()
+    return () => {
+      cancelled = true
     }
-  }, [conversations.length]);
+  }, [])
 
-  // Create a new conversation
+  const save = useCallback((conversation: Conversation) => {
+    setConversations((prev) =>
+      prev.map((item) => (item.id === conversation.id ? conversation : item)),
+    )
+    void api.conversations.save(conversation).catch(() => {})
+  }, [])
+
   const createNewConversation = useCallback(() => {
-    const newConversation: Conversation = {
-      id: generateId(),
-      title: "New Conversation",
-      messages: [
-        {
-          id: generateId(),
-          role: "assistant",
-          content: "Hi, I'm Eclipse.\n\nHow can I help you today?",
-          timestamp: new Date(),
-        },
-      ],
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    setConversations((prevConversations) => [
-      ...prevConversations,
-      newConversation,
-    ]);
-    setCurrentConversationState(newConversation);
-  }, []);
+    const conversation = blankConversation()
+    setConversations((prev) => [conversation, ...prev])
+    setCurrentId(conversation.id)
+    void api.conversations.create(conversation).catch(() => {})
+  }, [])
 
-  // Set current conversation by ID
-  const setCurrentConversation = useCallback(
-    (id: string) => {
-      const conversation = conversations.find((conv) => conv.id === id);
-      if (conversation) {
-        setCurrentConversationState(conversation);
+  const setCurrentConversation = useCallback((id: string) => {
+    setCurrentId(id)
+  }, [])
+
+  const sendMessage = useCallback(
+    async (content: string) => {
+      const conversation = currentConversation
+      const trimmed = content.trim()
+      if (!conversation || !trimmed || isGenerating) return
+
+      const userMessage: Message = {
+        id: newId(),
+        role: 'user',
+        content: trimmed,
+        timestamp: nowIso(),
+      }
+      const pending: Conversation = {
+        ...conversation,
+        messages: [...conversation.messages, userMessage],
+        updatedAt: nowIso(),
+      }
+      save(pending)
+      setIsGenerating(true)
+      setStreamText('')
+      const controller = new AbortController()
+      abortRef.current = controller
+
+      try {
+        const history = pending.messages
+          .slice(0, -1)
+          .slice(-12)
+          .map(({ role, content: text }) => ({ role, content: text }))
+        const reply = await streamChat(trimmed, history, {
+          signal: controller.signal,
+          onDelta: (delta) => setStreamText((previous) => previous + delta),
+        })
+
+        const answer: Message = {
+          id: newId(),
+          role: 'assistant',
+          content: reply || 'I could not generate a response.',
+          timestamp: nowIso(),
+        }
+        const isFirstQuestion = pending.messages.filter((m) => m.role === 'user').length === 1
+        save({
+          ...pending,
+          title: isFirstQuestion ? titleFromMessage(trimmed) : pending.title,
+          messages: [...pending.messages, answer],
+          updatedAt: nowIso(),
+        })
+      } catch (error) {
+        if (controller.signal.aborted) {
+          save({ ...pending, updatedAt: nowIso() })
+        } else {
+          toast({
+            title: 'Message failed',
+            description: 'The Rust gateway could not complete this request.',
+            variant: 'destructive',
+          })
+          save({
+            ...pending,
+            messages: [
+              ...pending.messages,
+              {
+                id: newId(),
+                role: 'assistant',
+                content: 'Sorry, something went wrong. Please try again.',
+                timestamp: nowIso(),
+              },
+            ],
+            updatedAt: nowIso(),
+          })
+        }
+      } finally {
+        setIsGenerating(false)
+        setStreamText('')
+        abortRef.current = null
       }
     },
-    [conversations],
-  );
+    [currentConversation, isGenerating, save],
+  )
 
-  // Rename conversation
+  const stopGenerating = useCallback(() => abortRef.current?.abort(), [])
+
   const renameConversation = useCallback(
     (id: string, newTitle: string) => {
       if (!newTitle.trim()) {
-        toast({
-          title: "Error",
-          description: "Conversation title cannot be empty",
-          variant: "destructive",
-        });
-        return;
+        toast({ title: 'Error', description: 'Title cannot be empty', variant: 'destructive' })
+        return
       }
-
-      setConversations((prevConversations) =>
-        prevConversations.map((conv) =>
-          conv.id === id
-            ? { ...conv, title: newTitle, updatedAt: new Date() }
-            : conv,
-        ),
-      );
-
-      if (currentConversation?.id === id) {
-        setCurrentConversationState((prev) =>
-          prev ? { ...prev, title: newTitle, updatedAt: new Date() } : prev,
-        );
-      }
-
-      toast({
-        title: "Conversation renamed",
-        description: `Conversation renamed to "${newTitle}"`,
-      });
+      const conversation = conversations.find((c) => c.id === id)
+      if (conversation) save({ ...conversation, title: newTitle.trim(), updatedAt: nowIso() })
+      toast({ title: 'Conversation renamed' })
     },
-    [currentConversation, toast],
-  );
+    [conversations, save],
+  )
 
-  // Delete conversation
   const deleteConversation = useCallback(
     (id: string) => {
-      setConversations((prevConversations) =>
-        prevConversations.filter((conv) => conv.id !== id),
-      );
-
-      if (currentConversation?.id === id) {
-        const remainingConversations = conversations.filter(
-          (conv) => conv.id !== id,
-        );
-        if (remainingConversations.length > 0) {
-          setCurrentConversationState(remainingConversations[0]);
+      const remaining = conversations.filter((c) => c.id !== id)
+      setConversations(remaining)
+      void api.conversations.remove(id).catch(() => {})
+      if (currentId === id) {
+        if (remaining.length > 0) {
+          setCurrentId(remaining[0].id)
         } else {
-          createNewConversation();
+          const conversation = blankConversation()
+          setConversations([conversation])
+          setCurrentId(conversation.id)
+          void api.conversations.create(conversation).catch(() => {})
         }
       }
-
-      toast({
-        title: "Conversation deleted",
-        description: "The conversation has been removed",
-      });
+      toast({ title: 'Conversation deleted' })
     },
-    [currentConversation, conversations, createNewConversation, toast],
-  );
+    [conversations, currentId],
+  )
 
-  // Share conversation
-  const shareConversation = useCallback(
-    (id: string) => {
-      // In a real app, this would generate a shareable link or open a modal
-      // For demo purposes, we'll just show a toast
-      toast({
-        title: "Conversation shared",
-        description: "A shareable link has been copied to your clipboard",
-      });
-    },
-    [toast],
-  );
+  const shareConversation = useCallback((id: string) => {
+    const link = `${window.location.origin}/chat?c=${encodeURIComponent(id)}`
+    void navigator.clipboard?.writeText(link).catch(() => {})
+    toast({ title: 'Link copied', description: link })
+  }, [])
 
-  // Send a new message
-  const sendMessage = useCallback(
-    async (content: string) => {
-      if (!currentConversation) return;
+  const value = useMemo(
+    () => ({
+      conversations,
+      currentConversation,
+      isGenerating,
+      streamText,
+      createNewConversation,
+      setCurrentConversation,
+      sendMessage,
+      stopGenerating,
+      renameConversation,
+      deleteConversation,
+      shareConversation,
+    }),
+    [
+      conversations,
+      currentConversation,
+      isGenerating,
+      streamText,
+      createNewConversation,
+      setCurrentConversation,
+      sendMessage,
+      stopGenerating,
+      renameConversation,
+      deleteConversation,
+      shareConversation,
+    ],
+  )
 
-      console.log("Sending message:", content);
+  return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>
+}
 
-      // Create new user message
-      const userMessage: Message = {
-        id: generateId(),
-        role: "user",
-        content,
-        timestamp: new Date(),
-      };
-
-      // Create placeholder for assistant response
-      const assistantMessage: Message = {
-        id: generateId(),
-        role: "assistant",
-        content: "",
-        timestamp: new Date(),
-        isLoading: true,
-      };
-
-      // Update conversation with both messages
-      const updatedConversation = {
-        ...currentConversation,
-        messages: [
-          ...currentConversation.messages,
-          userMessage,
-          assistantMessage,
-        ],
-        updatedAt: new Date(),
-      };
-
-      // Update state immediately
-      setConversations((prevConversations) =>
-        prevConversations.map((conv) =>
-          conv.id === currentConversation.id ? updatedConversation : conv,
-        ),
-      );
-      setCurrentConversationState(updatedConversation);
-      setIsGenerating(true);
-
-      try {
-        // Get response (will use mock if API fails)
-        const response = await generateResponseWithGemini(content);
-
-        // Update the assistant message with the response
-        const finalMessages = updatedConversation.messages.map((msg) =>
-          msg.id === assistantMessage.id
-            ? { ...msg, content: response, isLoading: false }
-            : msg,
-        );
-
-        const finalConversation = {
-          ...updatedConversation,
-          messages: finalMessages,
-        };
-
-        // Update state with response
-        setConversations((prevConversations) =>
-          prevConversations.map((conv) =>
-            conv.id === currentConversation.id ? finalConversation : conv,
-          ),
-        );
-        setCurrentConversationState(finalConversation);
-      } catch (error) {
-        console.error("Error generating response:", error);
-
-        // This should never happen now, but just in case
-        const errorMessages = updatedConversation.messages.map((msg) =>
-          msg.id === assistantMessage.id
-            ? {
-                ...msg,
-                content:
-                  "Sorry, I couldn't process your request. Please try again.",
-                isLoading: false,
-              }
-            : msg,
-        );
-
-        const errorConversation = {
-          ...updatedConversation,
-          messages: errorMessages,
-        };
-
-        setConversations((prevConversations) =>
-          prevConversations.map((conv) =>
-            conv.id === currentConversation.id ? errorConversation : conv,
-          ),
-        );
-        setCurrentConversationState(errorConversation);
-      } finally {
-        setIsGenerating(false);
-      }
-    },
-    [currentConversation, generateResponseWithGemini],
-  );
-
-  // Context value
-  const value = {
-    conversations,
-    currentConversation,
-    isGenerating,
-    createNewConversation,
-    setCurrentConversation,
-    sendMessage,
-    renameConversation,
-    deleteConversation,
-    shareConversation,
-  };
-
-  return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;
-};
-
-// Hook to use the chat context
-export function useChat() {
-  const context = useContext(ChatContext);
-  if (context === undefined) {
-    throw new Error("useChat must be used within a ChatProvider");
-  }
-  return context;
+export const useChat = () => {
+  const context = useContext(ChatContext)
+  if (!context) throw new Error('useChat must be used within a ChatProvider')
+  return context
 }
