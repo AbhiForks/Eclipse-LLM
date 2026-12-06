@@ -1,7 +1,7 @@
 import { DollarSign, Music, Terminal, ThumbsUp, Trophy, Zap } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export const categories = [
+const categories = [
   { id: "for-you", label: "For You", icon: ThumbsUp },
   { id: "top", label: "Top", icon: Zap },
   { id: "tech", label: "Hacker News", icon: Terminal },

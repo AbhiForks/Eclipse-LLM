@@ -1,6 +1,6 @@
 import { ArrowUpRight, ChevronDown, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { NewsItem } from "./NewsUtils";
+import type { NewsItem } from "@/lib/types";
 
 const HN = "https://news.ycombinator.com";
 const HN_PATHS = [

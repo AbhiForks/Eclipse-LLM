@@ -1,40 +1,16 @@
-/**
- * NotFound.tsx
- *
- * 404 error page displayed when a route is not found.
- * Logs the attempted route for debugging purposes.
- */
+import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import EclipseLogo from '@/components/EclipseLogo'
 
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+const NotFound = () => (
+  <div className="flex min-h-screen flex-col items-center justify-center gap-5 bg-background p-4 text-center text-foreground">
+    <EclipseLogo size={36} />
+    <h1 className="font-display text-6xl font-semibold">404</h1>
+    <p className="text-muted-foreground">That page is not in this orbit.</p>
+    <Button asChild variant="outline">
+      <Link to="/home">Go home</Link>
+    </Button>
+  </div>
+)
 
-/**
- * NotFound component
- * Displays a user-friendly 404 error page with navigation options
- */
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-black text-white p-4">
-      <h1 className="text-6xl font-bold text-primary mb-4">404</h1>
-      <p className="text-xl text-muted-foreground mb-8">
-        Oops! The page you're looking for doesn't exist.
-      </p>
-      <Link to="/">
-        <Button variant="outline">Go Home</Button>
-      </Link>
-    </div>
-  );
-};
-
-export default NotFound;
+export default NotFound

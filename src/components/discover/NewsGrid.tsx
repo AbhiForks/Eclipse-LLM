@@ -2,7 +2,7 @@ import { ExternalLink, Loader2 } from "lucide-react";
 import NewsCard from "@/components/NewsCard";
 import { Button } from "@/components/ui/button";
 import { getGoogleNewsUrl } from "./NewsUtils";
-import type { NewsItem } from "./NewsUtils";
+import type { NewsItem } from "@/lib/types";
 
 interface NewsGridProps {
   newsItems: NewsItem[];
