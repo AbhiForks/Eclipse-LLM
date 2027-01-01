@@ -96,7 +96,7 @@
   "mcpOAuth": {
     "consent": {
       "title": "Onyx에 연결",
-      "request": "확인되지 않은 앱 {clientName}에게 Onyx 검색을 허용할까요?",
+      "request": "확인되지 않은 앱 {clientName}에게 Eclipse 검색을 허용할까요?",
       "unverifiedTitle": "Onyx에서 확인하지 않은 앱입니다",
       "unverifiedDescription": "이 연결을 직접 시작한 경우에만 허용하세요.",
       "sendsAccessTo": "액세스 전송 대상: {host}",
@@ -120,7 +120,7 @@
     "connections": {
       "cancel": "취소",
       "title": "연결된 앱",
-      "description": "Onyx 검색을 허용한 앱입니다.",
+      "description": "Eclipse 검색을 허용한 앱입니다.",
       "empty": "연결된 앱이 없습니다.",
       "loading": "연결된 앱을 불러오는 중...",
       "expires": "만료일: {date}",
@@ -789,8 +789,8 @@
       },
       "slackChannelChart": {
         "description": "전체 쿼리 대비 자동 해결",
-        "empty": "선택한 기간에 이 워크스페이스의 OnyxBot 활동이 없습니다.",
-        "error": "OnyxBot 데이터를 가져오지 못했습니다.",
+        "empty": "선택한 기간에 이 워크스페이스의 EclipseBot 활동이 없습니다.",
+        "error": "EclipseBot 데이터를 가져오지 못했습니다.",
         "series": {
           "autoResolved": {
             "label": "자동 해결됨"
@@ -1367,7 +1367,7 @@
       },
       "chromeBrowser": {
         "title": "사용자의 Chrome 사용",
-        "description": "Onyx 확장 프로그램으로 사용자의 Chrome을 사용합니다. 사이트마다 사용자의 승인이 필요합니다. 페이지 텍스트, URL, 양식 값은 Onyx와 모델 제공업체에 전송됩니다."
+        "description": "Eclipse 확장 프로그램으로 사용자의 Chrome을 사용합니다. 사이트마다 사용자의 승인이 필요합니다. 페이지 텍스트, URL, 양식 값은 Onyx와 모델 제공업체에 전송됩니다."
       },
       "memory": {
         "title": "메모리",
@@ -2230,7 +2230,7 @@
         },
         "organizationLinks": {
           "label": "조직 링크를 공개로 처리",
-          "description": "조직 전체 링크로 공유된 파일을 모든 Onyx 사용자에게 표시합니다."
+          "description": "조직 전체 링크로 공유된 파일을 모든 Eclipse 사용자에게 표시합니다."
         },
         "authorityHost": {
           "label": "기관 호스트",
@@ -2719,7 +2719,7 @@
             },
             "treat_link_access_as_public": {
               "label": "링크 액세스를 공개로 처리",
-              "description": "권한 동기화를 사용할 때만 적용됩니다. 켜면 링크 액세스가 \"링크가 있는 모든 사용자\" 또는 로그인 규칙인 녹화는 모든 Onyx 사용자에게, 도메인 규칙인 녹화는 해당 도메인의 사용자에게 표시됩니다. 끄면 Zoom이 \"액세스 권한이 있는 사용자\"를 알려 주지 않으므로 모든 녹취록이 녹화 소유자에게만 표시됩니다."
+              "description": "권한 동기화를 사용할 때만 적용됩니다. 켜면 링크 액세스가 \"링크가 있는 모든 사용자\" 또는 로그인 규칙인 녹화는 모든 Eclipse 사용자에게, 도메인 규칙인 녹화는 해당 도메인의 사용자에게 표시됩니다. 끄면 Zoom이 \"액세스 권한이 있는 사용자\"를 알려 주지 않으므로 모든 녹취록이 녹화 소유자에게만 표시됩니다."
             },
             "plan_tier": {
               "label": "Zoom 요금제",
@@ -3100,7 +3100,7 @@
             },
             "cql_query": {
               "label": "CQL 쿼리",
-              "description": "페이지만 반환하세요. 유형 필터는 `type=page`만 사용하세요.\n정렬과 날짜 필터는 피하세요. `order by` 또는 `lastModified`는 Onyx 자체 쿼리를 깨뜨립니다. [CQL 참조](https://developer.atlassian.com/server/confluence/advanced-searching-using-cql/)",
+              "description": "페이지만 반환하세요. 유형 필터는 `type=page`만 사용하세요.\n정렬과 날짜 필터는 피하세요. `order by` 또는 `lastModified`는 Eclipse 자체 쿼리를 깨뜨립니다. [CQL 참조](https://developer.atlassian.com/server/confluence/advanced-searching-using-cql/)",
               "testButton": {
                 "label": "쿼리 테스트"
               },
@@ -3179,7 +3179,7 @@
           "fields": {
             "sites": {
               "label": "사이트",
-              "description": "- 사이트를 지정하지 않으면 조직의 모든 사이트가 인덱싱됩니다 (`Sites.Read.All` 권한 필요).\n- 예를 들어 `https://onyxai.sharepoint.com/sites/support`를 지정하면 이 사이트만 인덱싱합니다.\n- 예를 들어 `https://onyxai.sharepoint.com/sites/support/subfolder`를 지정하면 이 폴더만 인덱싱합니다.\n- 사용자의 개인 사이트를 인덱싱하려면 [OneDrive 커넥터]({docsAdminsPath}/connectors/official/onedrive)를 사용하세요.\n- 사이트 지정은 현재 영어, 스페인어 또는 독일어를 사용하는 SharePoint 인스턴스에서만 작동합니다. 다른 언어 지원이 필요하면 Onyx 팀에 문의하세요."
+              "description": "- 사이트를 지정하지 않으면 조직의 모든 사이트가 인덱싱됩니다 (`Sites.Read.All` 권한 필요).\n- 예를 들어 `https://onyxai.sharepoint.com/sites/support`를 지정하면 이 사이트만 인덱싱합니다.\n- 예를 들어 `https://onyxai.sharepoint.com/sites/support/subfolder`를 지정하면 이 폴더만 인덱싱합니다.\n- 사용자의 개인 사이트를 인덱싱하려면 [OneDrive 커넥터]({docsAdminsPath}/connectors/official/onedrive)를 사용하세요.\n- 사이트 지정은 현재 영어, 스페인어 또는 독일어를 사용하는 SharePoint 인스턴스에서만 작동합니다. 다른 언어 지원이 필요하면 Eclipse 팀에 문의하세요."
             },
             "include_site_documents": {
               "label": "문서 인덱싱",
@@ -3191,7 +3191,7 @@
             },
             "treat_sharing_link_as_public": {
               "label": "공유 링크를 공개로 처리",
-              "description": "켜면 공유 링크(익명 또는 조직 전체)가 있는 문서는 공개(모든 Onyx 사용자에게 표시)로 처리됩니다. 끄면 명시적으로 역할이 할당된 사용자와 그룹만 문서를 볼 수 있습니다."
+              "description": "켜면 공유 링크(익명 또는 조직 전체)가 있는 문서는 공개(모든 Eclipse 사용자에게 표시)로 처리됩니다. 끄면 명시적으로 역할이 할당된 사용자와 그룹만 문서를 볼 수 있습니다."
             },
             "excluded_sites": {
               "label": "제외할 사이트",
@@ -3633,7 +3633,7 @@
             },
             "email_attribute": {
               "label": "이메일 특성",
-              "description": "사용자가 Onyx에 로그인할 때 쓰는 이메일을 담은 Active Directory 특성입니다. 권한 동기화는 이 특성으로 도메인 사용자와 Onyx 사용자를 연결합니다.",
+              "description": "사용자가 Onyx에 로그인할 때 쓰는 이메일을 담은 Active Directory 특성입니다. 권한 동기화는 이 특성으로 도메인 사용자와 Eclipse 사용자를 연결합니다.",
               "options": {
                 "mail": "mail, 그다음 userPrincipalName",
                 "userPrincipalName": "userPrincipalName만"
@@ -4112,7 +4112,7 @@
         "azureDatalakeAccountKey": "Azure Portal에서 스토리지 계정을 열고 보안 + 네트워킹, 액세스 키를 차례로 엽니다.",
         "smbDomain": "선택 사항입니다. Active Directory 도메인의 NetBIOS 또는 DNS 이름입니다. 파일 서버의 로컬 계정이면 비워 두세요.",
         "smbKerberosRealm": "Active Directory 도메인의 DNS 이름(대문자)입니다. 예: CORP.EXAMPLE.COM.",
-        "smbKerberosKdc": "티켓을 발급하는 도메인 컨트롤러의 호스트 이름입니다. Onyx 호스트의 Kerberos 설정(/etc/krb5.conf)에 영역의 KDC가 지정된 경우에만 비워 두세요.",
+        "smbKerberosKdc": "티켓을 발급하는 도메인 컨트롤러의 호스트 이름입니다. Eclipse 호스트의 Kerberos 설정(/etc/krb5.conf)에 영역의 KDC가 지정된 경우에만 비워 두세요.",
         "smbLdapHost": "권한 동기화에만 사용합니다. 도메인 컨트롤러의 DNS 이름입니다(예: dc01.corp.example.com). 도메인 컨트롤러의 TLS 인증서에 있는 이름과 일치해야 합니다.",
         "smbLdapTls": "권한 동기화에만 사용합니다. Onyx가 도메인 컨트롤러 연결을 암호화하는 방식입니다. 기본값은 LDAPS입니다.",
         "smbLdapPort": "선택 사항입니다. 기본값은 LDAPS의 경우 636, StartTLS의 경우 389입니다.",
@@ -4708,7 +4708,7 @@
         "title": "로그 내보내기"
       },
       "header": {
-        "description": "서버 로그 파일의 zip을 다운로드하여 Onyx 지원 스레드에 첨부하세요."
+        "description": "서버 로그 파일의 zip을 다운로드하여 Eclipse 지원 스레드에 첨부하세요."
       },
       "receipt": {
         "duplicateHost": {
@@ -5125,7 +5125,7 @@
         }
       },
       "tokenLimits": {
-        "disabledTooltip": "Token 사용량 제한은 [Onyx 엔터프라이즈 버전](/admin/billing)에서만 사용할 수 있습니다."
+        "disabledTooltip": "Token 사용량 제한은 [Eclipse 엔터프라이즈 버전](/admin/billing)에서만 사용할 수 있습니다."
       },
       "builtIn": {
         "admin": {
@@ -5518,7 +5518,7 @@
         }
       },
       "cloudDisabled": {
-        "tooltip": "이 설정은 Onyx Cloud에서 관리합니다."
+        "tooltip": "이 설정은 Eclipse Cloud에서 관리합니다."
       },
       "contextualModel": {
         "description": "청크의 컨텍스트를 생성하는 데 이 모델을 사용합니다.",
@@ -5535,7 +5535,7 @@
       },
       "embeddingModel": {
         "cloudManaged": {
-          "title": "Embedding 모델과 설정은 Onyx Cloud에서 관리합니다."
+          "title": "Embedding 모델과 설정은 Eclipse Cloud에서 관리합니다."
         },
         "description": "{appName}는 검색과 조회를 위해 이 모델로 문서를 인코딩합니다.",
         "title": "Embedding 모델"
@@ -5684,7 +5684,7 @@
         }
       },
       "modelPicker": {
-        "cpuEstimateHint": "CPU 속도는 추정치이며 하드웨어와 문서 크기에 따라 달라집니다. 권장 RAM은 로드된 모델 하나에 대한 값이며 전체 Onyx 구성의 요구량이 아닙니다. 재인덱싱 시 메모리를 추가로 확보하세요.",
+        "cpuEstimateHint": "CPU 속도는 추정치이며 하드웨어와 문서 크기에 따라 달라집니다. 권장 RAM은 로드된 모델 하나에 대한 값이며 전체 Eclipse 구성의 요구량이 아닙니다. 재인덱싱 시 메모리를 추가로 확보하세요.",
         "addCustomModel": {
           "label": "사용자 지정 모델 추가"
         },
@@ -6245,7 +6245,7 @@
             "displayNamePlaceholder": "표시 이름",
             "inputTypePlaceholder": "입력 유형",
             "inputTypeCatalog": {
-              "tooltip": "알려진 모델의 입력 유형은 Onyx 모델 목록에서 설정됩니다."
+              "tooltip": "알려진 모델의 입력 유형은 Eclipse 모델 목록에서 설정됩니다."
             },
             "maxTokensPlaceholder": "기본값",
             "namePlaceholder": "모델 이름",
@@ -6717,7 +6717,7 @@
         },
         "requestSentBody": "참가 요청을 보냈습니다. {domain}의 관리자가 요청을 승인할 때까지 자신의 팀으로 둘러볼 수 있습니다.",
         "tryOnyxButton": {
-          "label": "기다리는 동안 Onyx 사용해 보기"
+          "label": "기다리는 동안 Eclipse 사용해 보기"
         }
       },
       "newTenant": {
@@ -7705,7 +7705,7 @@
         }
       },
       "liteModeNotice": {
-        "description": "이 배포는 벡터 데이터베이스가 없는 Onyx Lite로 실행됩니다. 커넥터와 문서 인덱싱이 비활성화되어 아무것도 인덱싱되지 않습니다. 데이터 소스를 연결하고 문서를 인덱싱하려면 Onyx를 **Standard 모드**로 배포하세요. 시작하려면 [배포 가이드]({docsUrl})를 참조하세요.",
+        "description": "이 배포는 벡터 데이터베이스가 없는 Eclipse Lite로 실행됩니다. 커넥터와 문서 인덱싱이 비활성화되어 아무것도 인덱싱되지 않습니다. 데이터 소스를 연결하고 문서를 인덱싱하려면 Onyx를 **Standard 모드**로 배포하세요. 시작하려면 [배포 가이드]({docsUrl})를 참조하세요.",
         "title": "Lite 모드에서는 인덱싱을 사용할 수 없습니다"
       },
       "providerCard": {
@@ -7738,10 +7738,10 @@
     "slackBots": {
       "channelConfig": {
         "createError": {
-          "toast": "OnyxBot 구성 생성 오류 - {error}"
+          "toast": "EclipseBot 구성 생성 오류 - {error}"
         },
         "updateError": {
-          "toast": "OnyxBot 구성 업데이트 오류 - {error}"
+          "toast": "EclipseBot 구성 업데이트 오류 - {error}"
         }
       },
       "channels": {
@@ -7859,16 +7859,16 @@
         },
         "disableDefault": {
           "label": "기본 구성 비활성화",
-          "warning": "경고: 기본 구성을 비활성화하면 OnyxBot은 명시적으로 구성된 Slack 채널에서만 응답합니다. 또한 OnyxBot은 DM에 응답하지 않습니다."
+          "warning": "경고: 기본 구성을 비활성화하면 EclipseBot은 명시적으로 구성된 Slack 채널에서만 응답합니다. 또한 EclipseBot은 DM에 응답하지 않습니다."
         },
         "documentSets": {
           "autoSyncedDisabled": {
-            "tooltip": "이 문서 세트에는 자동 동기화 권한이 있는 커넥터가 포함되어 있어 사용할 수 없습니다. 이 채널의 OnyxBot 응답은 모든 Slack 사용자에게 표시되므로, 질문자의 권한을 그대로 적용하면 비공개 정보가 의도치 않게 노출될 수 있습니다."
+            "tooltip": "이 문서 세트에는 자동 동기화 권한이 있는 커넥터가 포함되어 있어 사용할 수 없습니다. 이 채널의 EclipseBot 응답은 모든 Slack 사용자에게 표시되므로, 질문자의 권한을 그대로 적용하면 비공개 정보가 의도치 않게 노출될 수 있습니다."
           },
           "autoSyncedNote": {
             "text": "다음 문서 세트에는 자동 동기화된 문서가 있어 첨부할 수 없습니다:"
           },
-          "description": "OnyxBot이 Slack에서 질문에 답변할 때 사용할 문서 세트를 선택하세요.",
+          "description": "EclipseBot이 Slack에서 질문에 답변할 때 사용할 문서 세트를 선택하세요.",
           "hideUnselectableButton": {
             "label": "선택할 수 없는 문서 세트 숨기기"
           },
@@ -7893,12 +7893,12 @@
         },
         "isEphemeral": {
           "label": "비공개(임시) 메시지로 사용자에게 응답",
-          "tooltip": "설정하면 OnyxBot이 비공개(임시) 메시지로 해당 사용자에게만 응답합니다. 위에서 'Search' 에이전트도 선택한 경우, 이 옵션을 선택하면 사용자에게 비공개인 문서도 질의에 사용할 수 있습니다."
+          "tooltip": "설정하면 EclipseBot이 비공개(임시) 메시지로 해당 사용자에게만 응답합니다. 위에서 'Search' 에이전트도 선택한 경우, 이 옵션을 선택하면 사용자에게 비공개인 문서도 질의에 사용할 수 있습니다."
         },
         "knowledgeSource": {
           "allPublic": {
             "label": "조직 전체의 모든 지식",
-            "sublabel": "OnyxBot이 조직 전체의 모든 커넥터 정보를 바탕으로 응답하도록 합니다"
+            "sublabel": "EclipseBot이 조직 전체의 모든 커넥터 정보를 바탕으로 응답하도록 합니다"
           },
           "documentSets": {
             "label": "특정 문서 세트",
@@ -7915,7 +7915,7 @@
           }
         },
         "nonSearchAgent": {
-          "description": "OnyxBot이 Slack에서 질문에 답변할 때 사용할 비검색 에이전트를 선택하세요."
+          "description": "EclipseBot이 Slack에서 질문에 답변할 때 사용할 비검색 에이전트를 선택하세요."
         },
         "privacyAlert": {
           "connectors": {
@@ -7926,29 +7926,29 @@
         },
         "questionmarkPrefilter": {
           "label": "질문에만 응답",
-          "tooltip": "설정하면 OnyxBot이 물음표가 포함된 메시지에만 응답합니다"
+          "tooltip": "설정하면 EclipseBot이 물음표가 포함된 메시지에만 응답합니다"
         },
         "removedDocumentSets": {
           "toast": "일부 문서 세트가 더 이상 유효하지 않아 선택 항목에서 제거했습니다. 구성을 검토하고 업데이트하세요."
         },
         "requireTagInThreads": {
-          "label": "스레드에서 @OnyxBot 필수",
-          "tooltip": "설정하면 OnyxBot이 답변한 스레드의 답글에 태그가 필요합니다. 설정하지 않으면 OnyxBot이 자신의 스레드에 달린 모든 답글을 읽고 자신에게 온 답글에 답변합니다. 비공개 답변에 대한 답글에는 항상 태그가 필요합니다."
+          "label": "스레드에서 @EclipseBot 필수",
+          "tooltip": "설정하면 EclipseBot이 답변한 스레드의 답글에 태그가 필요합니다. 설정하지 않으면 EclipseBot이 자신의 스레드에 달린 모든 답글을 읽고 자신에게 온 답글에 답변합니다. 비공개 답변에 대한 답글에는 항상 태그가 필요합니다."
         },
         "respondMemberGroupList": {
           "disabled": {
             "tooltip": "'비공개(임시) 메시지로 사용자에게 응답'이 켜져 있는 동안에는 비활성화됩니다. 임시 응답은 한 명의 사용자에게만 전달됩니다."
           },
           "label": "(선택 사항) 특정 사용자 / 그룹에만 응답",
-          "subtext": "지정하면 이 채널에서 해당 사용자 / 그룹만 OnyxBot을 호출할 수 있으며, 응답도 그들에게만 표시됩니다."
+          "subtext": "지정하면 이 채널에서 해당 사용자 / 그룹만 EclipseBot을 호출할 수 있으며, 응답도 그들에게만 표시됩니다."
         },
         "respondTagOnly": {
-          "label": "@OnyxBot 태그 시에만 응답",
-          "tooltip": "설정하면 OnyxBot이 직접 태그된 경우에만 응답합니다"
+          "label": "@EclipseBot 태그 시에만 응답",
+          "tooltip": "설정하면 EclipseBot이 직접 태그된 경우에만 응답합니다"
         },
         "respondToBots": {
           "label": "봇 메시지에 응답",
-          "tooltip": "설정하지 않으면 OnyxBot이 봇의 메시지를 항상 무시합니다"
+          "tooltip": "설정하지 않으면 EclipseBot이 봇의 메시지를 항상 무시합니다"
         },
         "responseType": {
           "detailed": {
@@ -7958,10 +7958,10 @@
           "standard": {
             "label": "표준"
           },
-          "tooltip": "OnyxBot 응답의 형식을 제어합니다."
+          "tooltip": "EclipseBot 응답의 형식을 제어합니다."
         },
         "searchAgent": {
-          "description": "OnyxBot이 Slack에서 질문에 답변할 때 사용할 검색 지원 에이전트를 선택하세요."
+          "description": "EclipseBot이 Slack에서 질문에 답변할 때 사용할 검색 지원 에이전트를 선택하세요."
         },
         "searchConfig": {
           "section": {
@@ -7977,7 +7977,7 @@
           "section": {
             "prompt": "도움이 더 필요하신가요 버튼 구성"
           },
-          "tooltip": "OnyxBot 응답 하단에 도움이 더 필요한지 묻는 버튼이 포함됩니다."
+          "tooltip": "EclipseBot 응답 하단에 도움이 더 필요한지 묻는 버튼이 포함됩니다."
         },
         "syncEnabledAgents": {
           "hideButton": {
@@ -7998,17 +7998,17 @@
       },
       "intro": {
         "autoAnswer": {
-          "item": "특정 채널에서 질문에 자동으로 답변하도록 OnyxBot을 설정하세요."
+          "item": "특정 채널에서 질문에 자동으로 답변하도록 EclipseBot을 설정하세요."
         },
         "description": "{appName}에 연결되는 Slack 봇을 설정하세요. 설정을 마치면 Slack에서 바로 {appName}에 질문할 수 있습니다. 또한 다음을 할 수 있습니다:",
         "directMessage": {
-          "item": "웹 UI에서와 똑같이 OnyxBot에 다이렉트 메시지를 보내 검색하세요."
+          "item": "웹 UI에서와 똑같이 EclipseBot에 다이렉트 메시지를 보내 검색하세요."
         },
         "docsPrompt": {
-          "text": "시작하려면 Onyx 문서의 <link>가이드</link>를 따라 하세요!"
+          "text": "시작하려면 Eclipse 문서의 <link>가이드</link>를 따라 하세요!"
         },
         "documentSets": {
-          "item": "질문을 받은 채널에 따라 OnyxBot이 어떤 문서 세트를 기반으로 답변할지 선택하세요."
+          "item": "질문을 받은 채널에 따라 EclipseBot이 어떤 문서 세트를 기반으로 답변할지 선택하세요."
         }
       },
       "list": {
@@ -8026,7 +8026,7 @@
       },
       "newChannel": {
         "header": {
-          "title": "Slack 채널용 OnyxBot 구성"
+          "title": "Slack 채널용 EclipseBot 구성"
         }
       },
       "table": {
@@ -8561,7 +8561,7 @@
         "label": "첫 방문 시 팝업 알림"
       },
       "appName": {
-        "description": "이 이름은 앱 전체에 표시되며 UI에서 \"Onyx\"를 대체합니다.",
+        "description": "이 이름은 앱 전체에 표시되며 UI에서 \"Eclipse\"를 대체합니다.",
         "label": "애플리케이션 표시 이름"
       },
       "chatFooter": {
@@ -8612,7 +8612,7 @@
         "label": "환영 메시지"
       },
       "helpLink": {
-        "description": "Onyx 문서 외에 사용자 메뉴에 사용자 지정 도움말 링크를 추가하세요.",
+        "description": "Eclipse 문서 외에 사용자 메뉴에 사용자 지정 도움말 링크를 추가하세요.",
         "enterpriseTooltip": "사용자 지정 도움말 링크는 Enterprise 플랜 기능입니다.",
         "label": "사용자 지정 도움말 링크"
       },
@@ -8764,7 +8764,7 @@
             "project": {
               "label": "프로젝트 이름",
               "description": "트레이스가 기록되는 Braintrust 프로젝트 이름입니다.",
-              "placeholder": "Onyx"
+              "placeholder": "Eclipse"
             },
             "apiUrl": {
               "label": "API URL",
@@ -10148,13 +10148,13 @@
         "openapi": "사용자 지정 API (REST)",
         "graphql": "사용자 지정 API (GraphQL)"
       },
-      "signInSummary": "{mode, select, none {로그인 없음} shared {{method, select, oauth2 {OAuth · 조직에 하나의 계정} client_credentials {OAuth · 머신 간} api_key {API 키 · 모두에게 하나의 키} onyx_login {패스스루(Onyx 로그인)} managed {Onyx에서 관리} other {조직에 하나의 계정}}} individual {{method, select, oauth2 {OAuth · 각 사용자가 로그인} api_key {API 키 · 각 사용자가 자신의 키 추가} onyx_login {패스스루(Onyx 로그인)} managed {Onyx에서 관리} other {각 사용자}}} other {알 수 없음}}",
+      "signInSummary": "{mode, select, none {로그인 없음} shared {{method, select, oauth2 {OAuth · 조직에 하나의 계정} client_credentials {OAuth · 머신 간} api_key {API 키 · 모두에게 하나의 키} onyx_login {패스스루(Eclipse 로그인)} managed {Onyx에서 관리} other {조직에 하나의 계정}}} individual {{method, select, oauth2 {OAuth · 각 사용자가 로그인} api_key {API 키 · 각 사용자가 자신의 키 추가} onyx_login {패스스루(Eclipse 로그인)} managed {Onyx에서 관리} other {각 사용자}}} other {알 수 없음}}",
       "signIn": {
         "title": "로그인",
         "method": {
           "title": "로그인 방법",
-          "option": "{method, select, none {로그인 없음} api_key {API 키} oauth {OAuth} onyx_login {패스스루(Onyx 로그인)} other {}}",
-          "description": "{method, select, none {Onyx가 자격 증명 없이 서비스를 호출합니다.} api_key {Onyx가 요청 헤더에 API 키를 보냅니다.} oauth {Onyx가 서비스의 로그인 서버에서 액세스 토큰을 받습니다.} onyx_login {Onyx가 각 사용자의 Onyx 로그인 토큰을 전달합니다. Google 또는 OIDC 로그인이 필요합니다.} other {}}",
+          "option": "{method, select, none {로그인 없음} api_key {API 키} oauth {OAuth} onyx_login {패스스루(Eclipse 로그인)} other {}}",
+          "description": "{method, select, none {Onyx가 자격 증명 없이 서비스를 호출합니다.} api_key {Onyx가 요청 헤더에 API 키를 보냅니다.} oauth {Onyx가 서비스의 로그인 서버에서 액세스 토큰을 받습니다.} onyx_login {Onyx가 각 사용자의 Eclipse 로그인 토큰을 전달합니다. Google 또는 OIDC 로그인이 필요합니다.} other {}}",
           "personalDescription": "{method, select, none {Onyx가 자격 증명 없이 서비스를 호출합니다.} api_key {지금 내 키를 붙여 넣습니다. Onyx는 나를 위해서만 사용합니다.} oauth {추가한 후 내 계정으로 로그인합니다.} other {}}",
           "personalSavedDescription": "{method, select, none {Onyx는 자격 증명 없이 서비스를 호출합니다.} api_key {저장한 다음 내 키로 연결하세요.} oauth {저장한 다음 내 계정으로 로그인하세요.} other {}}"
         },
@@ -10182,7 +10182,7 @@
         "oauth": {
           "providerMode": {
             "title": "OAuth 클라이언트",
-            "option": "{mode, select, discovery {자동 등록} own {클라이언트 ID 및 시크릿 입력} manual {모든 세부 정보 입력} onyx {Onyx 클라이언트} other {}}",
+            "option": "{mode, select, discovery {자동 등록} own {클라이언트 ID 및 시크릿 입력} manual {모든 세부 정보 입력} onyx {Eclipse 클라이언트} other {}}",
             "optionDescription": "{mode, select, discovery {Onyx가 서버에 스스로 등록합니다. 입력할 항목이 없습니다.} own {공급자 콘솔에서 만든 클라이언트를 사용합니다. Onyx가 서버에서 엔드포인트를 읽습니다.} manual {OAuth 설정을 게시하지 않는 서버의 경우 클라이언트와 엔드포인트를 직접 입력합니다.} onyx {Onyx가 자체 OAuth 앱으로 로그인합니다.} other {}}",
             "unsupported": "이 서버는 자동 클라이언트 등록을 지원하지 않습니다.",
             "noAnswer": "로그인 서버가 응답하지 않아 Onyx가 OAuth 설정을 읽을 수 없습니다. 모든 세부 정보를 입력하세요."
@@ -10273,7 +10273,7 @@
             "ownSavedConnect": "{method, select, api_key {저장했습니다. 지금 키로 연결하세요.} other {저장했습니다. 지금 계정으로 로그인하세요.}}",
             "confirm": {
               "title": "로그인을 변경할까요?",
-              "description": "{target, select, shared {사용자는 조직 계정 하나로 작업합니다. 저장한 후 연결하세요. 그전까지는 아무도 {name}을(를) 사용할 수 없습니다.} api_shared {사용자는 조직 키 하나로 작업합니다. 저장하면 Onyx가 키를 연결합니다.} machine {Onyx가 직접 {name}에 로그인합니다. 아무도 연결할 필요가 없습니다.} none {Onyx가 로그인 없이 {name}을(를) 호출합니다. 아무도 연결할 필요가 없습니다.} onyx_login {각 사용자는 자신의 Onyx 로그인으로 작업합니다. 아무도 연결할 필요가 없습니다.} other {각 사용자는 {name}을(를) 사용하기 전에 다시 연결해야 합니다.}}",
+              "description": "{target, select, shared {사용자는 조직 계정 하나로 작업합니다. 저장한 후 연결하세요. 그전까지는 아무도 {name}을(를) 사용할 수 없습니다.} api_shared {사용자는 조직 키 하나로 작업합니다. 저장하면 Onyx가 키를 연결합니다.} machine {Onyx가 직접 {name}에 로그인합니다. 아무도 연결할 필요가 없습니다.} none {Onyx가 로그인 없이 {name}을(를) 호출합니다. 아무도 연결할 필요가 없습니다.} onyx_login {각 사용자는 자신의 Eclipse 로그인으로 작업합니다. 아무도 연결할 필요가 없습니다.} other {각 사용자는 {name}을(를) 사용하기 전에 다시 연결해야 합니다.}}",
               "submit": "로그인 변경",
               "ownDescription": "Onyx가 {name} 계정 연결을 해제합니다. 저장한 후 다시 연결하세요.",
               "ownNoSignIn": "Onyx가 저장된 키 또는 로그인을 삭제합니다. 그런 다음 로그인 없이 {name}을(를) 호출합니다."
@@ -10389,7 +10389,7 @@
       "selectReason": {
         "notManaged": "관리하는 통합만 삭제할 수 있습니다.",
         "onyxProvided": "Onyx에서 제공하는 앱이므로 삭제할 수 없습니다.",
-        "catalogEntry": "Onyx 카탈로그의 항목이며 연동이 아닙니다."
+        "catalogEntry": "Eclipse 카탈로그의 항목이며 연동이 아닙니다."
       },
       "access": {
         "title": "액세스",
@@ -10417,10 +10417,10 @@
         "setUp": "설정",
         "setUpLabel": "{name} 설정",
         "title": "{name} 설정",
-        "loadFailed": "Onyx 카탈로그를 불러올 수 없습니다.",
+        "loadFailed": "Eclipse 카탈로그를 불러올 수 없습니다.",
         "retry": "다시 시도",
-        "notFound": "Onyx 카탈로그에 이 항목이 없습니다.",
-        "cannotSetUp": "Onyx 카탈로그에서 연동을 설정할 수 없습니다.",
+        "notFound": "Eclipse 카탈로그에 이 항목이 없습니다.",
+        "cannotSetUp": "Eclipse 카탈로그에서 연동을 설정할 수 없습니다.",
         "askAdmin": "{name}에는 관리자가 등록하는 OAuth 앱이 필요합니다. 관리자에게 설정을 요청하세요.",
         "ownSignIn": "Onyx가 새 탭에서 {name}을(를) 엽니다. 본인의 {name} 계정으로 로그인하고 액세스를 승인합니다.",
         "steps": {
@@ -10466,7 +10466,7 @@
     },
     "serviceStatus": {
       "page": {
-        "description": "Onyx 인스턴스의 현재 리소스 사용량과 검색 클러스터 상태",
+        "description": "Eclipse 인스턴스의 현재 리소스 사용량과 검색 클러스터 상태",
         "refresh": "새로 고침",
         "refreshFailed": "클러스터 상태를 새로 고칠 수 없습니다. 페이지에는 마지막 결과가 표시됩니다.",
         "loadFailed": "검색 클러스터 상태를 읽을 수 없습니다. OpenSearch에 연결할 수 있는지 확인하세요."
@@ -11144,7 +11144,7 @@
         "label": "새 조직 만들기"
       },
       "createTeamOption": {
-        "text": "새 Onyx 팀 만들기"
+        "text": "새 Eclipse 팀 만들기"
       },
       "differentEmailPrompt": {
         "text": "다른 이메일로 만든 계정이 있으신가요?"
@@ -11153,7 +11153,7 @@
         "title": "계정을 찾을 수 없음"
       },
       "inviteOption": {
-        "text": "기존 Onyx 팀에 초대받기"
+        "text": "기존 Eclipse 팀에 초대받기"
       },
       "notFound": {
         "description": "기록에서 회원님의 계정을 찾을 수 없습니다. Onyx를 사용하려면 다음 중 하나가 필요합니다:"
@@ -11231,11 +11231,11 @@
         "title": "새 워크스페이스에는 가입 링크가 필요합니다"
       },
       "cloudSupportPrompt": {
-        "text": "문제가 계속되면 <link>support@onyx.app</link>으로 Onyx 팀에 문의하세요"
+        "text": "문제가 계속되면 <link>support@onyx.app</link>으로 Eclipse 팀에 문의하세요"
       },
       "code": {
         "accessDenied": "ID 공급자가 액세스를 거부했습니다.",
-        "cloudSignupCodeRequired": "이 이메일 주소는 Onyx Cloud 워크스페이스에 속해 있지 않습니다. 워크스페이스를 만들려면 Onyx 팀이 보낸 가입 링크를 여세요. 팀의 워크스페이스에 참여하려면 관리자에게 초대를 요청하세요.",
+        "cloudSignupCodeRequired": "이 이메일 주소는 Eclipse Cloud 워크스페이스에 속해 있지 않습니다. 워크스페이스를 만들려면 Eclipse 팀이 보낸 가입 링크를 여세요. 팀의 워크스페이스에 참여하려면 관리자에게 초대를 요청하세요.",
         "consentRequired": "계속하려면 ID 공급자의 동의가 필요합니다.",
         "interactionRequired": "ID 공급자와의 추가 상호작용이 필요합니다.",
         "invalidScope": "요청한 권한을 사용할 수 없습니다.",
@@ -11273,7 +11273,7 @@
         "label": "새 링크 받기"
       },
       "playgroundHeading": {
-        "title": "Onyx 플레이그라운드"
+        "title": "Eclipse 플레이그라운드"
       },
       "possibleIssues": {
         "title": "가능한 원인:"
@@ -11494,12 +11494,12 @@
         "text": "14일 체험 · 카드 불필요 · 최대 5명"
       },
       "heading": {
-        "title": "Onyx Playground"
+        "title": "Eclipse Playground"
       },
       "longTerm": {
         "company": {
           "description": "Enterprise, 문의하기",
-          "title": "회사용 Onyx"
+          "title": "회사용 Eclipse"
         },
         "compare": {
           "text": "[에디션 비교]({url})"
@@ -11650,7 +11650,7 @@
         "label": "저희를 어떻게 알게 되셨나요?"
       },
       "signupCodeNotice": {
-        "description": "워크스페이스를 만들려면 Onyx 팀이 보낸 가입 링크를 열거나 [영업팀에 문의]({salesUrl})하세요. 팀의 워크스페이스에 참여하려면 관리자가 초대한 이메일 주소로 가입하세요.",
+        "description": "워크스페이스를 만들려면 Eclipse 팀이 보낸 가입 링크를 열거나 [영업팀에 문의]({salesUrl})하세요. 팀의 워크스페이스에 참여하려면 관리자가 초대한 이메일 주소로 가입하세요.",
         "title": "새 워크스페이스에는 가입 링크가 필요합니다"
       },
       "subtitle": {
@@ -14296,7 +14296,7 @@
         "stopError": "중지할 수 없습니다. 다시 시도하세요.",
         "missing": {
           "title": "내 Chrome이 연결되지 않았습니다",
-          "description": "Chrome에서 Onyx 확장 프로그램을 켜고 Onyx에 로그인하세요.",
+          "description": "Chrome에서 Eclipse 확장 프로그램을 켜고 Onyx에 로그인하세요.",
           "turnOff": "끄기",
           "error": "내 Chrome을 끌 수 없습니다. 다시 시도하세요."
         }
@@ -14933,7 +14933,7 @@
         "alt": "로고"
       },
       "poweredBy": {
-        "label": "Powered by Onyx"
+        "label": "Powered by Eclipse"
       }
     },
     "modelSelectors": {
@@ -14960,8 +14960,8 @@
         "message": "인증을 완료하지 못했습니다"
       },
       "desktopHandoff": {
-        "button": "Onyx 열기",
-        "description": "연결을 완료하기 위해 브라우저가 Onyx 데스크톱 앱을 엽니다. 앱이 열리면 이 탭을 닫아도 됩니다.",
+        "button": "Eclipse 열기",
+        "description": "연결을 완료하기 위해 브라우저가 Eclipse 데스크톱 앱을 엽니다. 앱이 열리면 이 탭을 닫아도 됩니다.",
         "title": "Onyx로 돌아가기"
       },
       "genericError": {
@@ -15011,7 +15011,7 @@
       },
       "enterprise": {
         "title": "엔터프라이즈 플랜",
-        "tooltip": "이 기능은 [Onyx Enterprise 버전](/admin/billing)에서만 사용할 수 있습니다."
+        "tooltip": "이 기능은 [Eclipse Enterprise 버전](/admin/billing)에서만 사용할 수 있습니다."
       },
       "upgrade": {
         "label": "플랜 업그레이드"
@@ -15262,7 +15262,7 @@
       "submitError": "결정을 제출할 수 없습니다. 다시 시도하세요.",
       "actionWithDescription": "{action}: {description}",
       "title": "{requester}에서 {headline}을(를) 실행하려고 합니다",
-      "defaultRequester": "Onyx"
+      "defaultRequester": "Eclipse"
     },
     "noModels": {
       "admin": "{kind, select, language {언어 모델을 찾을 수 없습니다.} router {라우터 모델을 찾을 수 없습니다.} chat {채팅 모델을 찾을 수 없습니다.} decision {결정 모델을 찾을 수 없습니다.} image {이미지 모델을 찾을 수 없습니다.} voice {음성 모델을 찾을 수 없습니다.} other {언어 모델을 찾을 수 없습니다.}} 계속하기 전에 [AI 제공자]({url}) 페이지에서 먼저 설정하세요.",
@@ -16166,7 +16166,7 @@
       },
       "defaultBrowser": {
         "chromeOption": "내 Chrome",
-        "description": "새 채팅이 시작할 때 사용하는 브라우저입니다. 각 채팅은 자체 내 Chrome 스위치를 유지합니다. 사이드 패널 채팅은 Chrome이 연결되어 있을 때 내 Chrome을 사용합니다. 내 Chrome에는 Onyx 확장 프로그램이 필요합니다. 다른 채팅에서는 Chrome이 연결되어 있지 않으면 에이전트가 연결을 요청합니다. 멀티 모델 응답은 브라우저를 사용하지 않습니다.",
+        "description": "새 채팅이 시작할 때 사용하는 브라우저입니다. 각 채팅은 자체 내 Chrome 스위치를 유지합니다. 사이드 패널 채팅은 Chrome이 연결되어 있을 때 내 Chrome을 사용합니다. 내 Chrome에는 Eclipse 확장 프로그램이 필요합니다. 다른 채팅에서는 Chrome이 연결되어 있지 않으면 에이전트가 연결을 요청합니다. 멀티 모델 응답은 브라우저를 사용하지 않습니다.",
         "sandboxOption": "샌드박스 브라우저",
         "title": "기본 브라우저"
       },
@@ -17680,9 +17680,9 @@
       },
       "version": "plugin.json {version}",
       "target": {
-        "newVersion": "{name}을(를) Onyx 버전 {version}(으)로 업데이트합니다",
+        "newVersion": "{name}을(를) Eclipse 버전 {version}(으)로 업데이트합니다",
         "newPlugin": "새 플러그인: {name}",
-        "unchanged": "변경 사항이 없습니다. {name}은(는) 이미 Onyx 버전 {version}입니다."
+        "unchanged": "변경 사항이 없습니다. {name}은(는) 이미 Eclipse 버전 {version}입니다."
       },
       "saveAsNew": {
         "label": "새 플러그인으로 저장",
@@ -17714,8 +17714,8 @@
       "saveFailed": "플러그인을 저장할 수 없습니다.",
       "saved": {
         "newPlugin": "{name}을(를) 추가했습니다.",
-        "newVersion": "{name}을(를) Onyx 버전 {version}(으)로 업데이트했습니다.",
-        "unchanged": "변경 사항이 없습니다. {name}은(는) 이미 Onyx 버전 {version}입니다."
+        "newVersion": "{name}을(를) Eclipse 버전 {version}(으)로 업데이트했습니다.",
+        "unchanged": "변경 사항이 없습니다. {name}은(는) 이미 Eclipse 버전 {version}입니다."
       }
     },
     "turnOn": {
@@ -18272,7 +18272,7 @@
       "upload": "구성원이 만든 항목",
       "label": "마켓플레이스로 필터링",
       "organizationAll": "전체",
-      "builtin": "Onyx 라이브러리",
+      "builtin": "Eclipse 라이브러리",
       "libraryDescription": "조직에 게시된 스킬과 플러그인입니다.",
       "uploadDescription": "구성원이 만들거나 업로드한 비공개 스킬과 플러그인입니다.",
       "builtinDescription": "Onyx에서 제공하는 스킬과 플러그인입니다."

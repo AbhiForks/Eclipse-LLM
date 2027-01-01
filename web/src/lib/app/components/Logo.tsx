@@ -7,7 +7,6 @@ import { useSettings } from "@/lib/settings/hooks";
 import { DEFAULT_LOGO_SIZE_PX } from "@/lib/constants";
 import { Section } from "@opal/layouts";
 import { cn } from "@opal/utils";
-import { SvgOnyxLogo, SvgOnyxLogoWordmark, SvgOnyxWordmark } from "@opal/logos";
 import { IconProps } from "@opal/types";
 
 export type LogoProps = IconProps;
@@ -17,8 +16,37 @@ function logoSizeVar(px: number): Record<`--${string}`, string> {
   return { "--app-logo-size": `${px}px` };
 }
 
+/** The Eclipse mark, used wherever upstream rendered the Onyx mark. */
+function EclipseMark({ size, className, style }: LogoProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      role="img"
+      aria-label="Eclipse"
+      className={className}
+      style={style}
+    >
+      <circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="2" />
+      <circle cx="21" cy="13" r="8" fill="var(--background-tint-00)" />
+      <circle
+        cx="21"
+        cy="13"
+        r="8"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeDasharray="38 14"
+        strokeLinecap="round"
+        transform="rotate(35 21 13)"
+      />
+    </svg>
+  );
+}
+
 /**
- * The app mark alone: the uploaded custom logo when one is set, the Onyx
+ * The app mark alone: the uploaded custom logo when one is set, the Eclipse
  * mark otherwise. Shaped like an Opal icon, so it fits any `icon` slot and
  * honours the size or style the slot passes.
  */
@@ -29,7 +57,7 @@ export function Logo({ size, className, style }: LogoProps) {
 
   if (!logoUrl) {
     return (
-      <SvgOnyxLogo
+      <EclipseMark
         size={resolvedSize}
         className={cn("shrink-0", className)}
         style={style}
@@ -100,7 +128,21 @@ export function FoldableLogo({ folded, size, className }: FoldableLogoProps) {
   if (!applicationName) {
     if (folded) return <Logo size={resolvedSize} className={className} />;
     if (!logoUrl) {
-      return <SvgOnyxLogoWordmark size={resolvedSize} className={className} />;
+      return (
+        <Section
+          flexDirection="row"
+          alignItems="center"
+          justifyContent="start"
+          gap={2}
+          width="fit"
+          height="fit"
+        >
+          <EclipseMark size={resolvedSize} className={className} />
+          <Text as="p" font="heading-section" color="text-05">
+            Eclipse
+          </Text>
+        </Section>
+      );
     }
     return (
       <Section
@@ -112,7 +154,9 @@ export function FoldableLogo({ folded, size, className }: FoldableLogoProps) {
         height="fit"
       >
         <Logo size={resolvedSize} className={className} />
-        <SvgOnyxWordmark size={resolvedSize} />
+        <Text as="p" font="heading-section" color="text-05">
+          Eclipse
+        </Text>
       </Section>
     );
   }
@@ -141,16 +185,27 @@ export function SidebarLogoMark({ size }: { size: number }) {
 /**
  * The sidebar's wordmark, beside the mark: the custom name, which overrides
  * the Onyx wordmark, with the "Powered by" line unless Onyx branding is
- * hidden. Without a custom name, the Onyx wordmark.
+ * hidden. Without a custom name, the Eclipse wordmark.
  */
-export function SidebarWordmark({ size }: { size: number }) {
+export function SidebarWordmark({ size: _size }: { size: number }) {
   const t = useTranslations("common");
   const { enterprise, hide_onyx_branding, isLoading } = useSettings();
   const logoDisplayStyle = enterprise?.logo_display_style;
   const applicationName = enterprise?.application_name;
 
   if (!applicationName) {
-    return <SvgOnyxWordmark size={size} />;
+    return (
+      <Text
+        maxLines={1}
+        overflowTooltip
+        as="p"
+        textPosition="text-start"
+        font="heading-section"
+        color="text-05"
+      >
+        Eclipse
+      </Text>
+    );
   }
 
   return (

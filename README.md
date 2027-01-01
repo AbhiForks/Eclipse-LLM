@@ -1,7 +1,7 @@
 <a name="readme-top"></a>
 
 <h2 align="center">
-    <a href="https://www.onyx.app/?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme"> <img width="50%" src="https://github.com/onyx-dot-app/onyx/blob/logo/OnyxLogoCropped.jpg?raw=true" /></a>
+    Eclipse 2.0
 </h2>
 
 <p align="center">
@@ -25,15 +25,15 @@
   </a>
 </p>
 
-# Onyx - The context layer powered by all your apps
+# Eclipse 2.0 - The context layer powered by all your apps
 
 > "LLMs know about everything public, but what if it could also know what's going on in our team? I want an AI coworker, not an AI new hire."
 
-**[Onyx](https://www.onyx.app/?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme)** is the knowledge/context layer for your team and AI agents.
+**[Eclipse](https://www.onyx.app/?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme)** is the knowledge/context layer for your team and AI agents.
 
-Onyx connects to your application to index and surface knowledge from 50+ applications while protecting your data sovereignty through flexible self-hosted deployments.
+Eclipse connects to your application to index and surface knowledge from 50+ applications while protecting your data sovereignty through flexible self-hosted deployments.
 
-Beyond search, Onyx enables LLMs with advanced features like web search, sandboxes, skills, and more.
+Beyond search, Eclipse enables LLMs with advanced features like web search, sandboxes, skills, and more.
 
 
 > [!TIP]
@@ -42,17 +42,17 @@ Beyond search, Onyx enables LLMs with advanced features like web search, sandbox
 > curl -fsSL https://onyx.app/install_onyx.sh | bash
 > ```
 
-![Onyx chat answering a question about use cases](.github/assets/onyx-chat-use-cases.png)
+![Eclipse chat answering a question about use cases](.github/assets/onyx-chat-use-cases.png)
 
 ---
 
-## How does Onyx work
+## How does Eclipse work
 
-Onyx creates a representation of knowledge across all connected sources. It pulls data along with metadata, permissions, etc. and ingests it so that the information is easily accessible for downstream use cases.
+Eclipse creates a representation of knowledge across all connected sources. It pulls data along with metadata, permissions, etc. and ingests it so that the information is easily accessible for downstream use cases.
 
-Compared to MCP based searches and index-free approaches, Onyx provides a more reliable, low latency, and low cost context for any given query whether it's a simple keyword query or a complex research task.
+Compared to MCP based searches and index-free approaches, Eclipse provides a more reliable, low latency, and low cost context for any given query whether it's a simple keyword query or a complex research task.
 
-Instead of an agent coordinating and iteratively searching dozens of MCP and burning many thousands of tokens, Onyx fetches the context across its internal representation instantly and filters down to only the most relevant ground truth documents.
+Instead of an agent coordinating and iteratively searching dozens of MCP and burning many thousands of tokens, Eclipse fetches the context across its internal representation instantly and filters down to only the most relevant ground truth documents.
 
 ## ⭐ Features
 
@@ -62,12 +62,12 @@ Instead of an agent coordinating and iteratively searching dozens of MCP and bur
 - **🌍 Web Search:** Augment internal knowledge with live web search.
   - Supports Serper, Google PSE, Brave, SearXNG, and others.
   - Comes with an in house web crawler and support for Firecrawl/Exa.
-- **▶️ External Actions & MCP:** Let Onyx agents take actions in external applications to complete tasks end to end.
+- **▶️ External Actions & MCP:** Let Eclipse agents take actions in external applications to complete tasks end to end.
 - **💻 Secure Sandbox:** Execute code and work with intermediate artifacts in a sandbox for complex workflows.
 - **📄 Artifacts:** Generate documents, graphics, and other downloadable artifacts.
-- **🎙️ Voice Mode:** Interact with Onyx via text-to-speech and speech-to-text.
+- **🎙️ Voice Mode:** Interact with Eclipse via text-to-speech and speech-to-text.
 
-Onyx supports all major LLM providers, both self-hosted (like Ollama, LiteLLM, vLLM, etc.) and proprietary (like Anthropic, OpenAI, Gemini, etc.).
+Eclipse supports all major LLM providers, both self-hosted (like Ollama, LiteLLM, vLLM, etc.) and proprietary (like Anthropic, OpenAI, Gemini, etc.).
 
 To learn more - check out our [docs](https://docs.onyx.app/welcome?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme)!
 
@@ -75,70 +75,70 @@ To learn more - check out our [docs](https://docs.onyx.app/welcome?utm_source=on
 
 ## Security and Data Processing
 
-![Onyx architecture: everything runs inside your environment](.github/assets/architecture.png)
+![Eclipse architecture: everything runs inside your environment](.github/assets/architecture.png)
 
 When connecting up your organization's knowledge, it's critical that this sensitive IP is not leaked to the wrong parties both external and internal.
 
-Onyx provides an air-gappable, self-hosted deployment where the document index, database, and processing all happen within a self-contained set of services.
+Eclipse provides an air-gappable, self-hosted deployment where the document index, database, and processing all happen within a self-contained set of services.
 
 You can also choose a trusted embedding model and LLM provider (both of which can also run locally).
 
 ---
 
-## Access Onyx from anywhere
+## Access Eclipse from anywhere
 
 The same security and fine grained permissions apply no matter where the question comes from.
 
-- **Web and desktop app** - Ask questions, interface with Onyx AI agents, and everything else in the feature list above.
+- **Web and desktop app** - Ask questions, interface with Eclipse AI agents, and everything else in the feature list above.
 - **Slack and Discord bot** - Get answers directly in Slack or Discord from a bot connected to your org's knowledge.
-- **MCP server** - Point Claude Code, Open Code, Codex, or any MCP client at Onyx. Your AI agents get company context with the same access controls as the person running them.
-- **Chrome extension** - Query Onyx from any tab with context from the page, directly in Chrome.
-- **Embeddable Widget** - Easily add Onyx functionality to your app or website.
+- **MCP server** - Point Claude Code, Open Code, Codex, or any MCP client at Eclipse. Your AI agents get company context with the same access controls as the person running them.
+- **Chrome extension** - Query Eclipse from any tab with context from the page, directly in Chrome.
+- **Embeddable Widget** - Easily add Eclipse functionality to your app or website.
 
 ---
 
 ## 🚀 Deployment Modes
 
-> Onyx supports deployments in Docker, Kubernetes, Helm/Terraform and provides guides for major cloud providers.
+> Eclipse supports deployments in Docker, Kubernetes, Helm/Terraform and provides guides for major cloud providers.
 > Detailed deployment guides found [here](https://docs.onyx.app/deployment/overview).
 
-Onyx supports two separate deployment options: standard and lite.
+Eclipse supports two separate deployment options: standard and lite.
 
-#### Standard Onyx
+#### Standard Eclipse
 
-The complete feature set of Onyx which is recommended for serious users and larger teams. Additional components not included in Lite mode:
+The complete feature set of Eclipse which is recommended for serious users and larger teams. Additional components not included in Lite mode:
 - Vector + Keyword index for RAG.
 - Background containers to run job queues and workers for syncing knowledge from connectors.
 - AI model inference servers to run deep learning models used during indexing and inference.
 - Performance optimizations for large scale use via in memory cache (Redis) and blob store (MinIO).
 
-#### Onyx Lite
+#### Eclipse Lite
 
 The Lite mode can be thought of as a lightweight AI Chat UI. It requires less resources (under 1GB memory) and runs a less complex stack but is not capable of indexing documents.
-It is great for users who want to test out the Onyx UI quickly or for teams who are only interested in the Chat UI and Agents functionalities.
+It is great for users who want to test out the Eclipse UI quickly or for teams who are only interested in the Chat UI and Agents functionalities.
 
 > [!TIP]  
-> **To try Onyx for free without deploying, visit [Onyx Cloud](https://cloud.onyx.app/auth/signup?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme)**.
+> **To try Eclipse for free without deploying, visit [Eclipse Cloud](https://cloud.onyx.app/auth/signup?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme)**.
 
 ---
 
-## 🏢 Onyx for Enterprise
+## 🏢 Eclipse for Enterprise
 
-Onyx is built for teams of all sizes, from individual users to the largest global enterprises:
+Eclipse is built for teams of all sizes, from individual users to the largest global enterprises:
 - 👥 Collaboration: Share chats and agents with other members of your organization.
 - 🔐 Single Sign On: SSO via Google OAuth, OIDC, or SAML. Group syncing and user provisioning via SCIM.
 - 🛡️ Role Based Access Control: RBAC for sensitive resources like access to agents, actions, etc.
 - 📊 Analytics: Usage graphs broken down by teams, LLMs, or agents.
 - 🕵️ Query History: Audit usage to ensure safe adoption of AI in your organization.
 - 💻 Custom code: Run custom code to remove PII, reject sensitive queries, or to run custom analysis.
-- 🎨 Whitelabeling: Customize the look and feel of Onyx with custom naming, icons, banners, and more.
+- 🎨 Whitelabeling: Customize the look and feel of Eclipse with custom naming, icons, banners, and more.
 
 ## 📚 Licensing
 
-There are two editions of Onyx:
+There are two editions of Eclipse:
 
-- Onyx Community Edition (CE) is available freely under the MIT license and covers all of the core features for RAG, AI Chat, Agents, and Actions.
-- Onyx Enterprise Edition (EE) includes extra features that are primarily useful for larger organizations.
+- Eclipse Community Edition (CE) is available freely under the MIT license and covers all of the core features for RAG, AI Chat, Agents, and Actions.
+- Eclipse Enterprise Edition (EE) includes extra features that are primarily useful for larger organizations.
 
 For feature details, check out [our website](https://www.onyx.app/pricing?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme).
 

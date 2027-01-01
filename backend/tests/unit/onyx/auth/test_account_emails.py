@@ -126,8 +126,8 @@ def test_the_licence_email_uses_the_layout_and_the_onyx_wordmark() -> None:
     assert recipient == "admin@example.com"
     assert rendered.subject == "Onyx license expires tomorrow"
     assert ">Renew now.</p>" in rendered.html
-    assert "you are an admin of this Onyx deployment" in rendered.text
-    assert 'alt="Onyx"' in rendered.html
+    assert "you are an admin of this Eclipse deployment" in rendered.text
+    assert 'alt="Eclipse"' in rendered.html
 
 
 def test_a_failed_branding_read_does_not_stop_the_licence_emails() -> None:

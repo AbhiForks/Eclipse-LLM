@@ -95,9 +95,9 @@
   },
   "mcpOAuth": {
     "consent": {
-      "title": "Conectar con Onyx",
-      "request": "¿Permitir que la aplicación no verificada {clientName} busque en Onyx?",
-      "unverifiedTitle": "Onyx no ha verificado esta aplicación",
+      "title": "Conectar con Eclipse",
+      "request": "¿Permitir que la aplicación no verificada {clientName} busque en Eclipse?",
+      "unverifiedTitle": "Eclipse no ha verificado esta aplicación",
       "unverifiedDescription": "Permítela solo si tú iniciaste esta conexión.",
       "sendsAccessTo": "Envía el acceso a: {host}",
       "nameFromApp": "La aplicación eligió este nombre por sí misma.",
@@ -114,13 +114,13 @@
       "signInRequired": "Inicia sesión para autorizar esta aplicación.",
       "signIn": "Iniciar sesión",
       "forbidden": "No puedes autorizar esta aplicación. Contacta con el administrador de tu espacio de trabajo.",
-      "loadFailed": "Onyx no pudo cargar esta solicitud. Inténtalo de nuevo.",
+      "loadFailed": "Eclipse no pudo cargar esta solicitud. Inténtalo de nuevo.",
       "retry": "Reintentar"
     },
     "connections": {
       "cancel": "Cancelar",
       "title": "Aplicaciones conectadas",
-      "description": "Aplicaciones a las que has permitido buscar en Onyx.",
+      "description": "Aplicaciones a las que has permitido buscar en Eclipse.",
       "empty": "No hay aplicaciones conectadas.",
       "loading": "Cargando aplicaciones conectadas...",
       "expires": "Caduca el {date}",
@@ -131,7 +131,7 @@
       "failed": "No se pudo desconectar la aplicación. Inténtalo de nuevo.",
       "loadFailed": "No se pudieron cargar las aplicaciones conectadas.",
       "confirmTitle": "¿Desconectar {clientName}?",
-      "confirmDescription": "Esta aplicación perderá el acceso a Onyx. Puedes volver a conectarla más adelante."
+      "confirmDescription": "Esta aplicación perderá el acceso a Eclipse. Puedes volver a conectarla más adelante."
     }
   },
   "accountPopover": {
@@ -228,15 +228,15 @@
     "policyToggle": {
       "always": {
         "label": "Permitir",
-        "description": "Permitir: Onyx ejecuta la acción sin preguntarle."
+        "description": "Permitir: Eclipse ejecuta la acción sin preguntarle."
       },
       "ask": {
         "label": "Preguntar",
-        "description": "Preguntar: Onyx le pregunta antes de cada llamada."
+        "description": "Preguntar: Eclipse le pregunta antes de cada llamada."
       },
       "deny": {
         "label": "Bloqueada",
-        "description": "Bloqueado: Onyx nunca ejecuta la acción."
+        "description": "Bloqueado: Eclipse nunca ejecuta la acción."
       }
     },
     "toolItem": {
@@ -789,8 +789,8 @@
       },
       "slackChannelChart": {
         "description": "Consultas totales frente a resueltas automáticamente",
-        "empty": "No hay actividad de OnyxBot en este espacio de trabajo en el intervalo de tiempo seleccionado.",
-        "error": "No se pudieron obtener los datos de OnyxBot.",
+        "empty": "No hay actividad de EclipseBot en este espacio de trabajo en el intervalo de tiempo seleccionado.",
+        "error": "No se pudieron obtener los datos de EclipseBot.",
         "series": {
           "autoResolved": {
             "label": "Resueltas automáticamente"
@@ -1020,7 +1020,7 @@
           "label": "Clave de licencia caducada"
         },
         "keyField": {
-          "description": "Pega o adjunta el archivo de clave de licencia que recibiste de Onyx.",
+          "description": "Pega o adjunta el archivo de clave de licencia que recibiste de Eclipse.",
           "title": "Clave de licencia"
         },
         "updateKey": {
@@ -1367,7 +1367,7 @@
       },
       "chromeBrowser": {
         "title": "Usar el Chrome del usuario",
-        "description": "Usa la extensión de Onyx para navegar en el Chrome del usuario con su permiso para cada sitio. El texto de las páginas, las URL y los valores de formularios se envían a Onyx y al proveedor del modelo."
+        "description": "Usa la extensión de Eclipse para navegar en el Chrome del usuario con su permiso para cada sitio. El texto de las páginas, las URL y los valores de formularios se envían a Eclipse y al proveedor del modelo."
       },
       "memory": {
         "title": "Memoria",
@@ -1378,7 +1378,7 @@
         "description": "Permite que los usuarios publiquen un archivo HTML de un chat como un artefacto con su propio enlace. Un artefacto ejecuta sus scripts. Solo pueden abrirlo su propietario y las personas con las que este lo comparte.",
         "retention": {
           "title": "Conservar los artefactos sin uso durante",
-          "description": "Onyx elimina un artefacto publicado, con su archivo, cuando nadie lo abre durante este tiempo. El propietario recibe una notificación una semana antes.",
+          "description": "Eclipse elimina un artefacto publicado, con su archivo, cuando nadie lo abre durante este tiempo. El propietario recibe una notificación una semana antes.",
           "days": "{days, plural, one {# día} other {# días}}"
         },
         "dataRequests": {
@@ -2156,7 +2156,7 @@
         "resolveAll": {
           "button": "Resolver todo",
           "title": "Resolver todas las actividades mostradas",
-          "body": "{count, plural, one {Esto resuelve # actividad que coincide con el filtro actual: {failures} y {errors}. Onyx no reintenta sus elementos fallidos. La actividad conserva su estado y pasa a Resueltas.} other {Esto resuelve # actividades que coinciden con el filtro actual: {failures} y {errors}. Onyx no reintenta sus elementos fallidos. Las actividades conservan su estado y pasan a Resueltas.}}",
+          "body": "{count, plural, one {Esto resuelve # actividad que coincide con el filtro actual: {failures} y {errors}. Eclipse no reintenta sus elementos fallidos. La actividad conserva su estado y pasa a Resueltas.} other {Esto resuelve # actividades que coinciden con el filtro actual: {failures} y {errors}. Eclipse no reintenta sus elementos fallidos. Las actividades conservan su estado y pasan a Resueltas.}}",
           "body2": "Una ejecución que sigue en curso puede notificar errores nuevos. Se muestran de nuevo como abiertos. Puede reintentar más tarde un documento resuelto desde su lista de documentos fallidos.",
           "failures": "{count, plural, =0 {ningún fallo} one {# fallo} other {# fallos}}",
           "errors": "{count, plural, =0 {ninguna ejecución con errores} one {# ejecución con errores} other {# ejecuciones con errores}}",
@@ -2230,7 +2230,7 @@
         },
         "organizationLinks": {
           "label": "Tratar los enlaces de la organización como públicos",
-          "description": "Haz que los archivos compartidos mediante un enlace para toda la organización sean visibles para todos los usuarios de Onyx."
+          "description": "Haz que los archivos compartidos mediante un enlace para toda la organización sean visibles para todos los usuarios de Eclipse."
         },
         "authorityHost": {
           "label": "Host de autoridad",
@@ -2251,7 +2251,7 @@
           "label": "Proyectos",
           "description": "Nombres o URL de proyectos de Linear a indexar. Déjalo vacío para indexar todos los proyectos. Si también hay equipos, un issue debe coincidir con ambos."
         },
-        "syncNotice": "Conéctate como miembro del espacio de trabajo, no como invitado, que pertenezca a cada equipo privado que quieras indexar. Onyx no puede ver los equipos privados en los que el usuario conectado no está. Los issues de equipos públicos pueden buscarlos todos los miembros del espacio de trabajo, y los de equipos privados o restringidos, sus miembros."
+        "syncNotice": "Conéctate como miembro del espacio de trabajo, no como invitado, que pertenezca a cada equipo privado que quieras indexar. Eclipse no puede ver los equipos privados en los que el usuario conectado no está. Los issues de equipos públicos pueden buscarlos todos los miembros del espacio de trabajo, y los de equipos privados o restringidos, sus miembros."
       },
       "add": {
         "authorizeButton": {
@@ -2719,7 +2719,7 @@
             },
             "treat_link_access_as_public": {
               "label": "Tratar el acceso por enlace como público",
-              "description": "Solo importa con la sincronización de permisos. Si está activado, una grabación cuyo acceso por enlace es \"Cualquiera con el enlace\" o una regla de inicio de sesión es visible para todos los usuarios de Onyx, y una regla de dominio, para los usuarios de esos dominios. Si está desactivado, cada transcripción es visible solo para el propietario de la grabación, porque Zoom no puede indicar quién está en \"Personas con acceso\"."
+              "description": "Solo importa con la sincronización de permisos. Si está activado, una grabación cuyo acceso por enlace es \"Cualquiera con el enlace\" o una regla de inicio de sesión es visible para todos los usuarios de Eclipse, y una regla de dominio, para los usuarios de esos dominios. Si está desactivado, cada transcripción es visible solo para el propietario de la grabación, porque Zoom no puede indicar quién está en \"Personas con acceso\"."
             },
             "plan_tier": {
               "label": "Plan de Zoom",
@@ -2845,7 +2845,7 @@
             },
             "everything": {
               "label": "Indexar todo",
-              "description": "Onyx indexará todos los repositorios encontrados para el propietario {owner}."
+              "description": "Eclipse indexará todos los repositorios encontrados para el propietario {owner}."
             },
             "include_prs": {
               "label": "Incluir pull requests",
@@ -2946,7 +2946,7 @@
             },
             "workspace_tab": {
               "label": "Indexa todos los repositorios del espacio de trabajo",
-              "description": "Onyx indexa todos los repositorios del espacio de trabajo que la cuenta seleccionada puede leer. Para indexar menos, elige otra pestaña."
+              "description": "Eclipse indexa todos los repositorios del espacio de trabajo que la cuenta seleccionada puede leer. Para indexar menos, elige otra pestaña."
             }
           }
         },
@@ -2978,8 +2978,8 @@
             "include_shared_drives": {
               "label": "Incluir unidades compartidas",
               "description": {
-                "oauth": "Permite que Onyx indexe todo el contenido de las unidades compartidas a las que tienes acceso.",
-                "serviceAccount": "Permite que Onyx indexe todo el contenido de las unidades compartidas de tu organización."
+                "oauth": "Permite que Eclipse indexe todo el contenido de las unidades compartidas a las que tienes acceso.",
+                "serviceAccount": "Permite que Eclipse indexe todo el contenido de las unidades compartidas de tu organización."
               }
             },
             "include_my_drives": {
@@ -2988,12 +2988,12 @@
                 "serviceAccount": "Incluir Mi unidad de todos"
               },
               "description": {
-                "oauth": "Permite que Onyx indexe todo el contenido de tu Mi unidad.",
-                "serviceAccount": "Permite que Onyx indexe todo el contenido de la Mi unidad de todos."
+                "oauth": "Permite que Eclipse indexe todo el contenido de tu Mi unidad.",
+                "serviceAccount": "Permite que Eclipse indexe todo el contenido de la Mi unidad de todos."
               }
             },
             "include_files_shared_with_me": {
-              "description": "Permite que Onyx indexe todos los archivos compartidos contigo.",
+              "description": "Permite que Eclipse indexe todos los archivos compartidos contigo.",
               "label": "Incluir todos los archivos compartidos contigo"
             },
             "shared_drive_urls": {
@@ -3017,7 +3017,7 @@
             },
             "exclude_domain_link_only": {
               "label": "Ocultar archivos accesibles solo por enlace de dominio",
-              "description": "Si está activado, Onyx omite los archivos compartidos de forma amplia (dominio o público) pero que requieren el enlace para acceder."
+              "description": "Si está activado, Eclipse omite los archivos compartidos de forma amplia (dominio o público) pero que requieren el enlace para acceder."
             }
           }
         },
@@ -3079,7 +3079,7 @@
             },
             "everything": {
               "label": "Indexar todo",
-              "description": "Onyx indexará todos los espacios y páginas a los que tiene acceso la cuenta seleccionada."
+              "description": "Eclipse indexará todos los espacios y páginas a los que tiene acceso la cuenta seleccionada."
             },
             "space": {
               "label": "Espacios",
@@ -3100,7 +3100,7 @@
             },
             "cql_query": {
               "label": "Consulta CQL",
-              "description": "Devuelve solo páginas. Mantén `type=page` como único filtro de tipo.\nEvita la ordenación y los filtros de fecha. `order by` o `lastModified` romperán la consulta propia de Onyx. [Referencia de CQL](https://developer.atlassian.com/server/confluence/advanced-searching-using-cql/)",
+              "description": "Devuelve solo páginas. Mantén `type=page` como único filtro de tipo.\nEvita la ordenación y los filtros de fecha. `order by` o `lastModified` romperán la consulta propia de Eclipse. [Referencia de CQL](https://developer.atlassian.com/server/confluence/advanced-searching-using-cql/)",
               "testButton": {
                 "label": "Probar consulta"
               },
@@ -3134,7 +3134,7 @@
             },
             "everything": {
               "label": "Indexa todas las incidencias que la cuenta puede leer",
-              "description": "Onyx indexa todas las incidencias de cada proyecto que la cuenta seleccionada puede leer. Para indexar menos, elige otra pestaña."
+              "description": "Eclipse indexa todas las incidencias de cada proyecto que la cuenta seleccionada puede leer. Para indexar menos, elige otra pestaña."
             },
             "project_key": {
               "label": "Clave de proyecto",
@@ -3166,7 +3166,7 @@
             },
             "requested_objects": {
               "label": "Objetos solicitados",
-              "description": "Especifica los tipos de objeto de Salesforce que quieres indexar. Si no estás seguro, no especifiques ningún objeto y Onyx indexará 'Account' de forma predeterminada.\n\nSugerencia: Usa la forma singular del nombre del objeto (p. ej., 'Opportunity' en lugar de 'Opportunities')."
+              "description": "Especifica los tipos de objeto de Salesforce que quieres indexar. Si no estás seguro, no especifiques ningún objeto y Eclipse indexará 'Account' de forma predeterminada.\n\nSugerencia: Usa la forma singular del nombre del objeto (p. ej., 'Opportunity' en lugar de 'Opportunities')."
             },
             "custom_query_config": {
               "label": "Configuración de consulta personalizada",
@@ -3179,7 +3179,7 @@
           "fields": {
             "sites": {
               "label": "Sitios",
-              "description": "- Si no se especifica ningún sitio, se indexarán todos los sitios de tu organización (requiere el permiso `Sites.Read.All`).\n- Especificar `https://onyxai.sharepoint.com/sites/support`, por ejemplo, indexa solo este sitio.\n- Especificar `https://onyxai.sharepoint.com/sites/support/subfolder`, por ejemplo, indexa solo esta carpeta.\n- Para indexar los sitios personales de los usuarios, usa el [conector de OneDrive]({docsAdminsPath}/connectors/official/onedrive).\n- Especificar sitios funciona actualmente con instancias de SharePoint en inglés, español o alemán. Contacta con el equipo de Onyx si necesitas compatibilidad con otro idioma."
+              "description": "- Si no se especifica ningún sitio, se indexarán todos los sitios de tu organización (requiere el permiso `Sites.Read.All`).\n- Especificar `https://onyxai.sharepoint.com/sites/support`, por ejemplo, indexa solo este sitio.\n- Especificar `https://onyxai.sharepoint.com/sites/support/subfolder`, por ejemplo, indexa solo esta carpeta.\n- Para indexar los sitios personales de los usuarios, usa el [conector de OneDrive]({docsAdminsPath}/connectors/official/onedrive).\n- Especificar sitios funciona actualmente con instancias de SharePoint en inglés, español o alemán. Contacta con el equipo de Eclipse si necesitas compatibilidad con otro idioma."
             },
             "include_site_documents": {
               "label": "Indexar documentos",
@@ -3191,7 +3191,7 @@
             },
             "treat_sharing_link_as_public": {
               "label": "Tratar los enlaces para compartir como públicos",
-              "description": "Si está activado, los documentos con un enlace para compartir (anónimo o de toda la organización) se tratan como públicos (visibles para todos los usuarios de Onyx). Si está desactivado, solo los usuarios y grupos con asignaciones de rol explícitas pueden ver el documento."
+              "description": "Si está activado, los documentos con un enlace para compartir (anónimo o de toda la organización) se tratan como públicos (visibles para todos los usuarios de Eclipse). Si está desactivado, solo los usuarios y grupos con asignaciones de rol explícitas pueden ver el documento."
             },
             "excluded_sites": {
               "label": "Sitios excluidos",
@@ -3260,7 +3260,7 @@
             },
             "mailbox_groups": {
               "label": "Grupos de buzones",
-              "description": "Nombres para mostrar o IDs de objeto de grupos de Entra. Se indexa el buzón de cada miembro, incluidos los miembros de grupos anidados, de modo que un inquilino se puede limitar a las personas que usan Onyx. Requiere el permiso de aplicación GroupMember.Read.All."
+              "description": "Nombres para mostrar o IDs de objeto de grupos de Entra. Se indexa el buzón de cada miembro, incluidos los miembros de grupos anidados, de modo que un inquilino se puede limitar a las personas que usan Eclipse. Requiere el permiso de aplicación GroupMember.Read.All."
             },
             "include_attachments": {
               "description": "Indexa el texto de los archivos adjuntos. Se omiten las imágenes insertadas, los elementos anidados y los enlaces a la nube."
@@ -3322,7 +3322,7 @@
             },
             "everything_description": {
               "label": "Indexa todos los espacios que la cuenta puede leer",
-              "description": "Onyx indexa todas las páginas de cada espacio que la cuenta seleccionada puede leer. Para indexar menos, elige otra pestaña."
+              "description": "Eclipse indexa todas las páginas de cada espacio que la cuenta seleccionada puede leer. Para indexar menos, elige otra pestaña."
             },
             "spaces": {
               "label": "IDs de espacio",
@@ -3533,7 +3533,7 @@
             },
             "permission_email_domains": {
               "label": "Dominios de correo para permisos",
-              "description": "Con la sincronización de permisos, solo los usuarios de Zendesk cuyo correo pertenezca a uno de estos dominios, como `acme.com`, obtienen acceso. Úselo cuando su cuenta de Zendesk tenga muchos más usuarios (por ejemplo, clientes) que personas que usan Onyx. Déjelo vacío para dar acceso a todos los usuarios."
+              "description": "Con la sincronización de permisos, solo los usuarios de Zendesk cuyo correo pertenezca a uno de estos dominios, como `acme.com`, obtienen acceso. Úselo cuando su cuenta de Zendesk tenga muchos más usuarios (por ejemplo, clientes) que personas que usan Eclipse. Déjelo vacío para dar acceso a todos los usuarios."
             }
           }
         },
@@ -3564,7 +3564,7 @@
             },
             "endpoint_url": {
               "label": "URL del endpoint",
-              "description": "Déjelo vacío para Amazon S3. Para un almacén compatible con S3, introduzca la URL de su API de S3, p. ej., https://s3.example.com. Onyx lee el bucket como una ruta de esta URL."
+              "description": "Déjelo vacío para Amazon S3. Para un almacén compatible con S3, introduzca la URL de su API de S3, p. ej., https://s3.example.com. Eclipse lee el bucket como una ruta de esta URL."
             },
             "virtual_hosted_style": {
               "label": "Estilo de host virtual",
@@ -3572,7 +3572,7 @@
             },
             "region_name": {
               "label": "Región",
-              "description": "La región de AWS del bucket (p. ej. us-east-1). Obligatoria para buckets en particiones no predeterminadas como GovCloud (us-gov-west-1); en otro caso se usa la resolución de región predeterminada. Con una URL del endpoint: la región con la que Onyx firma las solicitudes. Déjelo vacío salvo que el almacén espere una región concreta. El valor predeterminado es us-east-1."
+              "description": "La región de AWS del bucket (p. ej. us-east-1). Obligatoria para buckets en particiones no predeterminadas como GovCloud (us-gov-west-1); en otro caso se usa la resolución de región predeterminada. Con una URL del endpoint: la región con la que Eclipse firma las solicitudes. Déjelo vacío salvo que el almacén espere una región concreta. El valor predeterminado es us-east-1."
             },
             "bucket_type": {
               "label": "Tipo de bucket"
@@ -3613,11 +3613,11 @@
             },
             "share_permissions_confirmed": {
               "label": "Permisos del recurso compartido confirmados",
-              "description": "Active esta opción solo si los permisos del recurso compartido dan lectura a «Todos» o «Usuarios autenticados», o a «Usuarios del dominio» mientras cada usuario habilitado del dominio sea miembro, sin ninguna entrada de denegación. Están en el servidor de archivos, en Compartir, Uso compartido avanzado, Permisos. Onyx lee los permisos NTFS de cada archivo. Si el recurso compartido admite a menos usuarios, por ejemplo solo un grupo de RR. HH., Onyx mostraría sus archivos a usuarios que el recurso compartido rechaza. Si la cuenta de servicio es administradora del servidor de archivos, Onyx lee los permisos del recurso compartido por sí mismo e ignora esta opción."
+              "description": "Active esta opción solo si los permisos del recurso compartido dan lectura a «Todos» o «Usuarios autenticados», o a «Usuarios del dominio» mientras cada usuario habilitado del dominio sea miembro, sin ninguna entrada de denegación. Están en el servidor de archivos, en Compartir, Uso compartido avanzado, Permisos. Eclipse lee los permisos NTFS de cada archivo. Si el recurso compartido admite a menos usuarios, por ejemplo solo un grupo de RR. HH., Eclipse mostraría sus archivos a usuarios que el recurso compartido rechaza. Si la cuenta de servicio es administradora del servidor de archivos, Eclipse lee los permisos del recurso compartido por sí mismo e ignora esta opción."
             },
             "excluded_paths": {
               "label": "Carpetas Excluidas",
-              "description": "Carpetas que se omiten, como rutas desde la raíz del recurso compartido, p. ej. Archive/2019. Onyx no indexa estas carpetas ni las carpetas que están debajo de ellas."
+              "description": "Carpetas que se omiten, como rutas desde la raíz del recurso compartido, p. ej. Archive/2019. Eclipse no indexa estas carpetas ni las carpetas que están debajo de ellas."
             },
             "require_encryption": {
               "label": "Exigir Cifrado",
@@ -3633,7 +3633,7 @@
             },
             "email_attribute": {
               "label": "Atributo de correo electrónico",
-              "description": "El atributo de Active Directory que contiene el correo electrónico con el que un usuario inicia sesión en Onyx. La sincronización de permisos lo usa para asociar los usuarios del dominio con los usuarios de Onyx.",
+              "description": "El atributo de Active Directory que contiene el correo electrónico con el que un usuario inicia sesión en Eclipse. La sincronización de permisos lo usa para asociar los usuarios del dominio con los usuarios de Eclipse.",
               "options": {
                 "mail": "mail, luego userPrincipalName",
                 "userPrincipalName": "solo userPrincipalName"
@@ -3841,7 +3841,7 @@
             },
             "everything_description": {
               "label": "Indexa todas las bases que el token puede leer",
-              "description": "Onyx encuentra e indexa todas las bases y tablas que el token de API puede leer. Para indexar menos, elige otra pestaña."
+              "description": "Eclipse encuentra e indexa todas las bases y tablas que el token de API puede leer. Para indexar menos, elige otra pestaña."
             },
             "airtable_url": {
               "label": "URL de Airtable",
@@ -3881,7 +3881,7 @@
             },
             "everything": {
               "label": "Indexa todos los spots que la cuenta puede leer",
-              "description": "Onyx indexa todos los spots que la cuenta seleccionada puede leer. Para indexar menos, elige otra pestaña."
+              "description": "Eclipse indexa todos los spots que la cuenta seleccionada puede leer. Para indexar menos, elige otra pestaña."
             }
           }
         },
@@ -3906,7 +3906,7 @@
           "fields": {
             "ru_per_minute": {
               "label": "RU por minuto",
-              "description": "La parte del límite de frecuencia del registro de aplicación de Microsoft que este conector puede usar, en unidades de recursos (RU) por minuto. Microsoft fija el límite de la aplicación según el nivel de licencias, de 1250 a 6250 RU por minuto. Déjelo vacío para que Onyx aprenda el límite. [Cómo encontrar su nivel](https://docs.onyx.app/admins/connectors/official/microsoft-365/setup#rate-limits)",
+              "description": "La parte del límite de frecuencia del registro de aplicación de Microsoft que este conector puede usar, en unidades de recursos (RU) por minuto. Microsoft fija el límite de la aplicación según el nivel de licencias, de 1250 a 6250 RU por minuto. Déjelo vacío para que Eclipse aprenda el límite. [Cómo encontrar su nivel](https://docs.onyx.app/admins/connectors/official/microsoft-365/setup#rate-limits)",
               "others": "Otros conectores en este registro de aplicación: {connectors}. Total: {total} RU por minuto.",
               "none": "Ningún otro conector de este registro de aplicación define RU por minuto.",
               "hidden": "{count, plural, one {# conector que no puede ver} other {# conectores que no puede ver}}",
@@ -4112,9 +4112,9 @@
         "azureDatalakeAccountKey": "En Azure Portal, abra la cuenta de almacenamiento, luego Seguridad y redes, luego Claves de acceso.",
         "smbDomain": "Opcional. El nombre NetBIOS o DNS del dominio de Active Directory. Déjelo vacío para una cuenta local del servidor de archivos.",
         "smbKerberosRealm": "El nombre DNS del dominio de Active Directory en mayúsculas, p. ej., CORP.EXAMPLE.COM.",
-        "smbKerberosKdc": "El nombre de host de un controlador de dominio que emite tickets. Déjelo vacío solo si la configuración de Kerberos del host de Onyx (/etc/krb5.conf) indica el KDC del dominio Kerberos.",
+        "smbKerberosKdc": "El nombre de host de un controlador de dominio que emite tickets. Déjelo vacío solo si la configuración de Kerberos del host de Eclipse (/etc/krb5.conf) indica el KDC del dominio Kerberos.",
         "smbLdapHost": "Solo para la sincronización de permisos. El nombre DNS de un controlador de dominio, p. ej., dc01.corp.example.com. Debe coincidir con el nombre del certificado TLS del controlador de dominio.",
-        "smbLdapTls": "Solo para la sincronización de permisos. Cómo cifra Onyx la conexión con el controlador de dominio. El valor predeterminado es LDAPS.",
+        "smbLdapTls": "Solo para la sincronización de permisos. Cómo cifra Eclipse la conexión con el controlador de dominio. El valor predeterminado es LDAPS.",
         "smbLdapPort": "Opcional. El valor predeterminado es 636 para LDAPS y 389 para StartTLS.",
         "smbLdapCaCert": "Opcional. El certificado PEM de la autoridad de certificación interna que firmó el certificado del controlador de dominio. Déjelo vacío para usar el almacén de confianza del sistema.",
         "outlineBaseUrl": "Por ejemplo, https://app.getoutline.com, o tu URL autoalojada.",
@@ -4708,7 +4708,7 @@
         "title": "Exportar registros"
       },
       "header": {
-        "description": "Descarga un zip con los archivos de registro del servidor para adjuntarlo a un hilo de soporte de Onyx."
+        "description": "Descarga un zip con los archivos de registro del servidor para adjuntarlo a un hilo de soporte de Eclipse."
       },
       "receipt": {
         "duplicateHost": {
@@ -5125,7 +5125,7 @@
         }
       },
       "tokenLimits": {
-        "disabledTooltip": "Los límites de frecuencia de tokens solo están disponibles en la [versión Enterprise de Onyx](/admin/billing)."
+        "disabledTooltip": "Los límites de frecuencia de tokens solo están disponibles en la [versión Enterprise de Eclipse](/admin/billing)."
       },
       "builtIn": {
         "admin": {
@@ -5506,7 +5506,7 @@
           "label": "o"
         },
         "quantizationOnly": {
-          "description": "Solo cambió la cuantización de vectores, así que Onyx reconstruye el índice a partir de los vectores almacenados, sin volver a generar embeddings. Esto es mucho más rápido que una reindexación completa.",
+          "description": "Solo cambió la cuantización de vectores, así que Eclipse reconstruye el índice a partir de los vectores almacenados, sin volver a generar embeddings. Esto es mucho más rápido que una reindexación completa.",
           "title": "Se reconstruirá el índice."
         },
         "reindex": {
@@ -5518,7 +5518,7 @@
         }
       },
       "cloudDisabled": {
-        "tooltip": "Onyx Cloud gestiona esta configuración."
+        "tooltip": "Eclipse Cloud gestiona esta configuración."
       },
       "contextualModel": {
         "description": "Este modelo se usará para generar contexto para los fragmentos.",
@@ -5535,7 +5535,7 @@
       },
       "embeddingModel": {
         "cloudManaged": {
-          "title": "Onyx Cloud gestiona el modelo de embeddings y su configuración."
+          "title": "Eclipse Cloud gestiona el modelo de embeddings y su configuración."
         },
         "description": "{appName} usa este modelo para codificar los documentos para la búsqueda y la recuperación.",
         "title": "Modelo de embeddings"
@@ -5684,7 +5684,7 @@
         }
       },
       "modelPicker": {
-        "cpuEstimateHint": "Las velocidades de CPU son estimaciones y varían según el hardware y el tamaño del documento. La RAM recomendada cubre un modelo cargado, no toda la infraestructura de Onyx. Reserva más memoria durante la reindexación.",
+        "cpuEstimateHint": "Las velocidades de CPU son estimaciones y varían según el hardware y el tamaño del documento. La RAM recomendada cubre un modelo cargado, no toda la infraestructura de Eclipse. Reserva más memoria durante la reindexación.",
         "addCustomModel": {
           "label": "Añadir modelo personalizado"
         },
@@ -5751,7 +5751,7 @@
         },
         "copyTitle": "Reconstruyendo el índice…",
         "description": {
-          "copy": "Onyx está reconstruyendo el índice a partir de los vectores almacenados, sin volver a generar embeddings. Esto es mucho más rápido que volver a generarlos.",
+          "copy": "Eclipse está reconstruyendo el índice a partir de los vectores almacenados, sin volver a generar embeddings. Esto es mucho más rápido que volver a generarlos.",
           "withModel": "La nueva configuración de embeddings (**{model}**) se aplica a medida que avanza la reindexación. Esto puede tardar **horas o días** según el tamaño del corpus.",
           "withoutModel": "La nueva configuración de embeddings se aplica a medida que avanza la reindexación. Esto puede tardar **horas o días** según el tamaño del corpus."
         },
@@ -6245,7 +6245,7 @@
             "displayNamePlaceholder": "Nombre visible",
             "inputTypePlaceholder": "Tipo de entrada",
             "inputTypeCatalog": {
-              "tooltip": "La lista de modelos de Onyx define el tipo de entrada de los modelos conocidos."
+              "tooltip": "La lista de modelos de Eclipse define el tipo de entrada de los modelos conocidos."
             },
             "maxTokensPlaceholder": "Predeterminado",
             "namePlaceholder": "Nombre del modelo",
@@ -6717,7 +6717,7 @@
         },
         "requestSentBody": "Tu solicitud de unión se ha enviado. Puedes explorar con tu propio equipo mientras un administrador de {domain} aprueba tu solicitud.",
         "tryOnyxButton": {
-          "label": "Prueba Onyx mientras esperas"
+          "label": "Prueba Eclipse mientras esperas"
         }
       },
       "newTenant": {
@@ -7412,17 +7412,17 @@
       "auditLogs": {
         "section": {
           "title": "Registros de auditoría y SIEM",
-          "description": "Onyx escribe eventos de auditoría como líneas JSON en sus registros. Su recopilador de registros los envía a su SIEM. [Configurar el reenvío al SIEM]({url})."
+          "description": "Eclipse escribe eventos de auditoría como líneas JSON en sus registros. Su recopilador de registros los envía a su SIEM. [Configurar el reenvío al SIEM]({url})."
         },
         "status": {
           "title": "Estado del flujo de auditoría",
-          "description": "Los eventos que escribió Onyx. Onyx no puede ver su recopilador de registros ni su SIEM, así que confirme que los eventos llegan allí.",
+          "description": "Los eventos que escribió Eclipse. Eclipse no puede ver su recopilador de registros ni su SIEM, así que confirme que los eventos llegan allí.",
           "loadFailed": {
             "title": "No se pudo cargar el estado del flujo de auditoría",
             "description": "Vuelva a cargar la página para intentarlo de nuevo."
           },
           "notEnabled": {
-            "title": "Onyx no escribe eventos de auditoría",
+            "title": "Eclipse no escribe eventos de auditoría",
             "description": "El flujo de auditoría requiere una licencia Enterprise."
           },
           "logFormat": {
@@ -7464,7 +7464,7 @@
           },
           "credential_access": {
             "title": "Acceso a credenciales",
-            "description": "Descifrados de credenciales almacenadas. Onyx puede omitir una repetición para la misma credencial y el mismo usuario en un plazo de 10 minutos."
+            "description": "Descifrados de credenciales almacenadas. Eclipse puede omitir una repetición para la misma credencial y el mismo usuario en un plazo de 10 minutos."
           },
           "data_export": {
             "title": "Exportaciones de datos",
@@ -7489,7 +7489,7 @@
         },
         "queryText": {
           "title": "Incluir el texto de la consulta",
-          "description": "Agrega lo que escribió el usuario a los eventos de chat y búsqueda. Onyx lo agrega solo cuando el historial de consultas es normal.",
+          "description": "Agrega lo que escribió el usuario a los eventos de chat y búsqueda. Eclipse lo agrega solo cuando el historial de consultas es normal.",
           "offTooltip": "Las categorías Mensajes de chat y Búsquedas están desactivadas, por lo que ningún evento incluye el texto de la consulta. Active una para cambiar esto."
         }
       },
@@ -7705,7 +7705,7 @@
         }
       },
       "liteModeNotice": {
-        "description": "Esta instalación ejecuta Onyx Lite, que no tiene base de datos vectorial: los conectores y la indexación de documentos están desactivados y no se indexa nada. Para conectar fuentes de datos e indexar documentos, instala Onyx en **modo Standard**. Consulta la [guía de instalación]({docsUrl}) para empezar.",
+        "description": "Esta instalación ejecuta Eclipse Lite, que no tiene base de datos vectorial: los conectores y la indexación de documentos están desactivados y no se indexa nada. Para conectar fuentes de datos e indexar documentos, instala Eclipse en **modo Standard**. Consulta la [guía de instalación]({docsUrl}) para empezar.",
         "title": "La indexación no está disponible en el modo Lite"
       },
       "providerCard": {
@@ -7738,10 +7738,10 @@
     "slackBots": {
       "channelConfig": {
         "createError": {
-          "toast": "Error al crear la configuración de OnyxBot: {error}"
+          "toast": "Error al crear la configuración de EclipseBot: {error}"
         },
         "updateError": {
-          "toast": "Error al actualizar la configuración de OnyxBot: {error}"
+          "toast": "Error al actualizar la configuración de EclipseBot: {error}"
         }
       },
       "channels": {
@@ -7859,16 +7859,16 @@
         },
         "disableDefault": {
           "label": "Desactivar la configuración predeterminada",
-          "warning": "Advertencia: si desactivas la configuración predeterminada, OnyxBot no responderá en los canales de Slack salvo que se configuren de forma explícita. Además, OnyxBot no responderá a los mensajes directos."
+          "warning": "Advertencia: si desactivas la configuración predeterminada, EclipseBot no responderá en los canales de Slack salvo que se configuren de forma explícita. Además, EclipseBot no responderá a los mensajes directos."
         },
         "documentSets": {
           "autoSyncedDisabled": {
-            "tooltip": "No se puede usar este conjunto de documentos porque contiene un conector con permisos de sincronización automática. Las respuestas de OnyxBot en este canal son visibles para todos los usuarios de Slack, así que replicar los permisos de quien pregunta podría exponer información privada sin querer."
+            "tooltip": "No se puede usar este conjunto de documentos porque contiene un conector con permisos de sincronización automática. Las respuestas de EclipseBot en este canal son visibles para todos los usuarios de Slack, así que replicar los permisos de quien pregunta podría exponer información privada sin querer."
           },
           "autoSyncedNote": {
             "text": "Estos conjuntos de documentos no se pueden adjuntar porque tienen documentos con sincronización automática:"
           },
-          "description": "Selecciona los conjuntos de documentos que usará OnyxBot al responder preguntas en Slack.",
+          "description": "Selecciona los conjuntos de documentos que usará EclipseBot al responder preguntas en Slack.",
           "hideUnselectableButton": {
             "label": "Ocultar los conjuntos de documentos no seleccionables"
           },
@@ -7893,12 +7893,12 @@
         },
         "isEphemeral": {
           "label": "Responder al usuario con un mensaje privado (efímero)",
-          "tooltip": "Si se activa, OnyxBot responderá solo al usuario con un mensaje privado (efímero). Si además elegiste arriba el agente de 'Búsqueda', esta opción hará que los documentos privados del usuario estén disponibles para sus consultas."
+          "tooltip": "Si se activa, EclipseBot responderá solo al usuario con un mensaje privado (efímero). Si además elegiste arriba el agente de 'Búsqueda', esta opción hará que los documentos privados del usuario estén disponibles para sus consultas."
         },
         "knowledgeSource": {
           "allPublic": {
             "label": "Todo el conocimiento de la organización",
-            "sublabel": "Deja que OnyxBot responda con la información de todos los conectores de toda la organización"
+            "sublabel": "Deja que EclipseBot responda con la información de todos los conectores de toda la organización"
           },
           "documentSets": {
             "label": "Conjuntos de documentos concretos",
@@ -7915,7 +7915,7 @@
           }
         },
         "nonSearchAgent": {
-          "description": "Selecciona el agente sin búsqueda que usará OnyxBot al responder preguntas en Slack."
+          "description": "Selecciona el agente sin búsqueda que usará EclipseBot al responder preguntas en Slack."
         },
         "privacyAlert": {
           "connectors": {
@@ -7926,29 +7926,29 @@
         },
         "questionmarkPrefilter": {
           "label": "Responder solo a preguntas",
-          "tooltip": "Si se activa, OnyxBot solo responderá a los mensajes que contengan un signo de interrogación"
+          "tooltip": "Si se activa, EclipseBot solo responderá a los mensajes que contengan un signo de interrogación"
         },
         "removedDocumentSets": {
           "toast": "Quitamos uno o más conjuntos de documentos de tu selección porque ya no son válidos. Revisa y actualiza tu configuración."
         },
         "requireTagInThreads": {
-          "label": "Requerir @OnyxBot en hilos",
-          "tooltip": "Si está activado, las respuestas en un hilo que OnyxBot respondió necesitan una mención. Si no, OnyxBot lee cada respuesta en sus hilos y contesta las que son para él. Las respuestas a respuestas privadas siempre necesitan una mención."
+          "label": "Requerir @EclipseBot en hilos",
+          "tooltip": "Si está activado, las respuestas en un hilo que EclipseBot respondió necesitan una mención. Si no, EclipseBot lee cada respuesta en sus hilos y contesta las que son para él. Las respuestas a respuestas privadas siempre necesitan una mención."
         },
         "respondMemberGroupList": {
           "disabled": {
             "tooltip": "Desactivado mientras 'Responder al usuario con un mensaje privado (efímero)' esté activo: las respuestas efímeras se dirigen a un solo usuario."
           },
           "label": "(Opcional) Responder solo a ciertos usuarios o grupos",
-          "subtext": "Si lo indicas, solo estos usuarios o grupos pueden invocar a OnyxBot en este canal, y las respuestas solo son visibles para ellos."
+          "subtext": "Si lo indicas, solo estos usuarios o grupos pueden invocar a EclipseBot en este canal, y las respuestas solo son visibles para ellos."
         },
         "respondTagOnly": {
-          "label": "Responder solo a @OnyxBot",
-          "tooltip": "Si se activa, OnyxBot solo responderá cuando se le mencione directamente"
+          "label": "Responder solo a @EclipseBot",
+          "tooltip": "Si se activa, EclipseBot solo responderá cuando se le mencione directamente"
         },
         "respondToBots": {
           "label": "Responder a los mensajes de bots",
-          "tooltip": "Si no se activa, OnyxBot siempre ignorará los mensajes de los bots"
+          "tooltip": "Si no se activa, EclipseBot siempre ignorará los mensajes de los bots"
         },
         "responseType": {
           "detailed": {
@@ -7958,10 +7958,10 @@
           "standard": {
             "label": "Estándar"
           },
-          "tooltip": "Controla el formato de las respuestas de OnyxBot."
+          "tooltip": "Controla el formato de las respuestas de EclipseBot."
         },
         "searchAgent": {
-          "description": "Selecciona el agente con búsqueda que usará OnyxBot al responder preguntas en Slack."
+          "description": "Selecciona el agente con búsqueda que usará EclipseBot al responder preguntas en Slack."
         },
         "searchConfig": {
           "section": {
@@ -7977,7 +7977,7 @@
           "section": {
             "prompt": "Configurar el botón ¿Necesitas más ayuda?"
           },
-          "tooltip": "La respuesta de OnyxBot incluirá un botón al final que pregunta al usuario si todavía necesita ayuda."
+          "tooltip": "La respuesta de EclipseBot incluirá un botón al final que pregunta al usuario si todavía necesita ayuda."
         },
         "syncEnabledAgents": {
           "hideButton": {
@@ -7998,17 +7998,17 @@
       },
       "intro": {
         "autoAnswer": {
-          "item": "Configura OnyxBot para que responda automáticamente a las preguntas en ciertos canales."
+          "item": "Configura EclipseBot para que responda automáticamente a las preguntas en ciertos canales."
         },
         "description": "Configura bots de Slack que se conecten a {appName}. Una vez configurados, podrás hacer preguntas a {appName} directamente desde Slack. Además, puedes:",
         "directMessage": {
-          "item": "Enviar un mensaje directo a OnyxBot para buscar igual que lo harías en la interfaz web."
+          "item": "Enviar un mensaje directo a EclipseBot para buscar igual que lo harías en la interfaz web."
         },
         "docsPrompt": {
-          "text": "¡Sigue la <link>guía</link> de la documentación de Onyx para empezar!"
+          "text": "¡Sigue la <link>guía</link> de la documentación de Eclipse para empezar!"
         },
         "documentSets": {
-          "item": "Elegir de qué conjuntos de documentos debe responder OnyxBot según el canal en el que se haga la pregunta."
+          "item": "Elegir de qué conjuntos de documentos debe responder EclipseBot según el canal en el que se haga la pregunta."
         }
       },
       "list": {
@@ -8026,7 +8026,7 @@
       },
       "newChannel": {
         "header": {
-          "title": "Configurar OnyxBot para un canal de Slack"
+          "title": "Configurar EclipseBot para un canal de Slack"
         }
       },
       "table": {
@@ -8561,7 +8561,7 @@
         "label": "Aviso emergente en la primera visita"
       },
       "appName": {
-        "description": "Este nombre se mostrará en toda la aplicación y reemplazará a \"Onyx\" en la interfaz.",
+        "description": "Este nombre se mostrará en toda la aplicación y reemplazará a \"Eclipse\" en la interfaz.",
         "label": "Nombre visible de la aplicación"
       },
       "chatFooter": {
@@ -8573,7 +8573,7 @@
       },
       "colors": {
         "accent": {
-          "description": "Rellena los botones y el logotipo, y colorea los enlaces y los elementos seleccionados. Onyx lo aclara u oscurece cuando hace falta para que siga siendo legible.",
+          "description": "Rellena los botones y el logotipo, y colorea los enlaces y los elementos seleccionados. Eclipse lo aclara u oscurece cuando hace falta para que siga siendo legible.",
           "label": "Color de acento"
         },
         "base": {
@@ -8612,7 +8612,7 @@
         "label": "Mensaje de bienvenida"
       },
       "helpLink": {
-        "description": "Agrega un enlace de ayuda personalizado en el menú del usuario además de la documentación de Onyx.",
+        "description": "Agrega un enlace de ayuda personalizado en el menú del usuario además de la documentación de Eclipse.",
         "enterpriseTooltip": "El enlace de ayuda personalizado es una función del plan Enterprise.",
         "label": "Enlace de ayuda personalizado"
       },
@@ -8764,7 +8764,7 @@
             "project": {
               "label": "Nombre del proyecto",
               "description": "Nombre del proyecto de Braintrust donde se registran las trazas.",
-              "placeholder": "Onyx"
+              "placeholder": "Eclipse"
             },
             "apiUrl": {
               "label": "URL de la API",
@@ -8879,8 +8879,8 @@
         }
       },
       "playgroundNote": {
-        "title": "Onyx paga los modelos del playground",
-        "description": "El gasto muestra lo que costaría el uso de su equipo con estos modelos. En su propio Onyx fija presupuestos por persona y grupo."
+        "title": "Eclipse paga los modelos del playground",
+        "description": "El gasto muestra lo que costaría el uso de su equipo con estos modelos. En su propio Eclipse fija presupuestos por persona y grupo."
       },
       "tabs": {
         "usage": {
@@ -9744,7 +9744,7 @@
       },
       "pendingBackfills": {
         "title": "Rellenos pendientes",
-        "description": "Una edición, o un elemento que Onyx encontró más tarde en la fuente, solicitó estas ejecuciones. Cada una permanece aquí hasta que una ejecución tenga éxito.",
+        "description": "Una edición, o un elemento que Eclipse encontró más tarde en la fuente, solicitó estas ejecuciones. Cada una permanece aquí hasta que una ejecución tenga éxito.",
         "window": "De {start} a {end}",
         "windowFromStart": "Todo hasta {end}",
         "waiting": "Espera su ejecución.",
@@ -9918,7 +9918,7 @@
             }
           },
           "alert": {
-            "description": "Onyx notifica a los administradores una vez por periodo y, en un límite de grupo, a los responsables del grupo. El uso no se detiene."
+            "description": "Eclipse notifica a los administradores una vez por periodo y, en un límite de grupo, a los responsables del grupo. El uso no se detiene."
           }
         },
         "errors": {
@@ -9926,7 +9926,7 @@
           "duplicate": "Ya existe un límite para estos modelos y este periodo de reinicio.",
           "costOutOfRange": "Establece un costo mayor que 0 $.",
           "tokensOutOfRange": "Establece un límite de tokens de 1K a 1 billón de tokens.",
-          "unpriced": "Onyx no tiene precio para {models}, así que el uso nunca alcanza un límite de coste. Define un precio personalizado en [Modelos predeterminados](/admin/default-models) o usa un límite de tokens."
+          "unpriced": "Eclipse no tiene precio para {models}, así que el uso nunca alcanza un límite de coste. Define un precio personalizado en [Modelos predeterminados](/admin/default-models) o usa un límite de tokens."
         }
       },
       "addMenu": {
@@ -9961,7 +9961,7 @@
       "loadFailed": "No se pudieron cargar las integraciones.",
       "add": {
         "personal": "{share, select, yes {Solo tú puedes usarlo. Puedes compartirlo más tarde.} other {Solo tú puedes usarlo.}}",
-        "personalDescription": "{flow, select, mcp_server {Conecta un servidor MCP remoto mediante su URL.} other {Conecta una API REST o GraphQL. Onyx encuentra los endpoints a partir de la URL o de una especificación.}} {share, select, yes {Solo tú puedes usarlo. Puedes compartirlo más tarde.} other {Solo tú puedes usarlo.}}",
+        "personalDescription": "{flow, select, mcp_server {Conecta un servidor MCP remoto mediante su URL.} other {Conecta una API REST o GraphQL. Eclipse encuentra los endpoints a partir de la URL o de una especificación.}} {share, select, yes {Solo tú puedes usarlo. Puedes compartirlo más tarde.} other {Solo tú puedes usarlo.}}",
         "label": "Agregar",
         "created": "Se agregó {name}.",
         "createFailed": "No se pudo agregar la integración.",
@@ -9982,7 +9982,7 @@
           },
           "probe": {
             "authUnknown": "El servidor requiere inicio de sesión. Agrega un encabezado de clave de API u OAuth.",
-            "unreachable": "Onyx no puede acceder a este servidor. Comprueba la URL.",
+            "unreachable": "Eclipse no puede acceder a este servidor. Comprueba la URL.",
             "forbidden": "Solo un administrador puede comprobar este servidor antes de añadirlo. Aun así, puedes añadirlo.",
             "forbiddenCannotAdd": "Solo un administrador puede comprobar este servidor. No puedes añadir integraciones. Pide ayuda a tu administrador."
           },
@@ -9998,14 +9998,14 @@
         "rest": {
           "import": {
             "title": "Importar una Especificación",
-            "description": "Sube o pega una especificación OpenAPI en JSON o YAML, o impórtala desde una URL. Onyx completa la URL base y un endpoint por operación.",
+            "description": "Sube o pega una especificación OpenAPI en JSON o YAML, o impórtala desde una URL. Eclipse completa la URL base y un endpoint por operación.",
             "upload": "Sube o pega una especificación",
             "url": "URL de la especificación",
             "urlPlaceholder": "https://api.example.com/openapi.json",
             "submit": "Importar",
             "done": "{count, plural, one {Se importó # endpoint.} other {Se importaron # endpoints.}}",
             "failed": "No se pudo importar la especificación.",
-            "noActions": "Onyx omitió todas las operaciones de la especificación, así que se mantienen los endpoints actuales. Use otra especificación.",
+            "noActions": "Eclipse omitió todas las operaciones de la especificación, así que se mantienen los endpoints actuales. Use otra especificación.",
             "chosenTitle": "Especificación OpenAPI",
             "replace": "Reemplazar"
           },
@@ -10013,7 +10013,7 @@
             "title": "URL Base",
             "placeholder": "https://api.example.com",
             "required": "Añade una URL base.",
-            "guessed": "Onyx dedujo esta URL. Revísala.",
+            "guessed": "Eclipse dedujo esta URL. Revísala.",
             "variable": "Reemplaza {variable} por un valor real."
           },
           "endpoints": {
@@ -10048,9 +10048,9 @@
             "description": "Pega el esquema en GraphQL SDL, sube un archivo .graphql o cárgalo desde el endpoint. Cada query y mutation se convierte en una acción.",
             "upload": "Subir un archivo .graphql",
             "required": "Añade un esquema.",
-            "needsKey": "Onyx necesita una clave para leer el esquema. Suba el esquema o añada ahora una clave para leerlo.",
-            "needsSharedKey": "Onyx necesita una clave para leer el esquema. Suba el esquema o elija «{option}» para leerlo.",
-            "needsOwnKey": "Onyx necesita una clave para leer el esquema. Suba el esquema o añada su clave de API para leerlo."
+            "needsKey": "Eclipse necesita una clave para leer el esquema. Suba el esquema o añada ahora una clave para leerlo.",
+            "needsSharedKey": "Eclipse necesita una clave para leer el esquema. Suba el esquema o elija «{option}» para leerlo.",
+            "needsOwnKey": "Eclipse necesita una clave para leer el esquema. Suba el esquema o añada su clave de API para leerlo."
           },
           "introspect": {
             "submit": "Cargar desde el endpoint",
@@ -10062,7 +10062,7 @@
           "mcpServer": "Servidor MCP",
           "customApi": "API personalizada",
           "browse": "Explorar el directorio",
-          "browseDescription": "Configura una app que Onyx conoce, como GitHub o Slack."
+          "browseDescription": "Configura una app que Eclipse conoce, como GitHub o Slack."
         },
         "modal": {
           "mcp_server": {
@@ -10071,7 +10071,7 @@
           },
           "api": {
             "title": "Agregar API personalizada",
-            "description": "Conecta una API REST o GraphQL. Onyx encuentra los endpoints a partir de la URL o de una especificación."
+            "description": "Conecta una API REST o GraphQL. Eclipse encuentra los endpoints a partir de la URL o de una especificación."
           }
         },
         "api": {
@@ -10090,19 +10090,19 @@
           "failed": "No se pudo leer la especificación.",
           "specError": "No se puede agregar la especificación: {detail}",
           "tooLarge": "El archivo supera los 5 MB.",
-          "checkFailed": "Onyx no pudo comprobar la URL. Inténtelo de nuevo.",
-          "noActions": "Onyx omitió todas las operaciones de la especificación, así que no da acciones. Use otra especificación, o quite la especificación e introduzca la URL base de la API para añadir los endpoints a mano."
+          "checkFailed": "Eclipse no pudo comprobar la URL. Inténtelo de nuevo.",
+          "noActions": "Eclipse omitió todas las operaciones de la especificación, así que no da acciones. Use otra especificación, o quite la especificación e introduzca la URL base de la API para añadir los endpoints a mano."
         },
         "detected": {
           "skippedTitle": "Endpoints omitidos",
           "rest": "API REST sin especificación. Agrega los endpoints abajo.",
-          "restUnreachable": "Onyx no puede acceder a esta URL. Agrega los endpoints abajo.",
+          "restUnreachable": "Eclipse no puede acceder a esta URL. Agrega los endpoints abajo.",
           "restBlocked": "{detail} Agrega los endpoints abajo.",
-          "restTooLarge": "Onyx no puede comprobar si la URL tiene una especificación: {detail} Aún puedes agregarla como una API REST sin especificación o subir un archivo de especificación más pequeño. Agrega los endpoints abajo.",
-          "notFound": "Onyx no encontró ninguna API en esta URL. Revísala.",
+          "restTooLarge": "Eclipse no puede comprobar si la URL tiene una especificación: {detail} Aún puedes agregarla como una API REST sin especificación o subir un archivo de especificación más pequeño. Agrega los endpoints abajo.",
+          "notFound": "Eclipse no encontró ninguna API en esta URL. Revísala.",
           "addByHand": "Añadir los endpoints a mano",
-          "unreachable": "Onyx no puede acceder a esta URL. Compruébela.",
-          "restNotFound": "Onyx no encontró ninguna especificación de API en esta URL. Añada los endpoints a continuación.",
+          "unreachable": "Eclipse no puede acceder a esta URL. Compruébela.",
+          "restNotFound": "Eclipse no encontró ninguna especificación de API en esta URL. Añada los endpoints a continuación.",
           "tryAgain": "Intentar de nuevo",
           "graphqlNeedsKey": "Parece una API GraphQL que necesita una clave. Añade la clave o sube el esquema.",
           "skipped": "{count} omitidos"
@@ -10148,20 +10148,20 @@
         "openapi": "API personalizada (REST)",
         "graphql": "API personalizada (GraphQL)"
       },
-      "signInSummary": "{mode, select, none {Sin inicio de sesión} shared {{method, select, oauth2 {OAuth · una cuenta para la organización} client_credentials {OAuth · máquina a máquina} api_key {Clave de API · una clave para todos} onyx_login {Transferencia (inicio de sesión de Onyx)} managed {Administrado por Onyx} other {Una cuenta para la organización}}} individual {{method, select, oauth2 {OAuth · cada usuario inicia sesión} api_key {Clave de API · cada usuario agrega la suya} onyx_login {Transferencia (inicio de sesión de Onyx)} managed {Administrado por Onyx} other {Cada usuario}}} other {Desconocido}}",
+      "signInSummary": "{mode, select, none {Sin inicio de sesión} shared {{method, select, oauth2 {OAuth · una cuenta para la organización} client_credentials {OAuth · máquina a máquina} api_key {Clave de API · una clave para todos} onyx_login {Transferencia (inicio de sesión de Eclipse)} managed {Administrado por Eclipse} other {Una cuenta para la organización}}} individual {{method, select, oauth2 {OAuth · cada usuario inicia sesión} api_key {Clave de API · cada usuario agrega la suya} onyx_login {Transferencia (inicio de sesión de Eclipse)} managed {Administrado por Eclipse} other {Cada usuario}}} other {Desconocido}}",
       "signIn": {
         "title": "Inicio de sesión",
         "method": {
           "title": "Método de inicio de sesión",
-          "option": "{method, select, none {Sin inicio de sesión} api_key {Clave de API} oauth {OAuth} onyx_login {Transferencia (inicio de sesión de Onyx)} other {}}",
-          "description": "{method, select, none {Onyx llama al servicio sin credenciales.} api_key {Onyx envía una clave de API en un encabezado de la solicitud.} oauth {Onyx obtiene un token de acceso del servidor de inicio de sesión del servicio.} onyx_login {Onyx reenvía el token de inicio de sesión de Onyx de cada usuario. Requiere inicio de sesión con Google u OIDC.} other {}}",
-          "personalDescription": "{method, select, none {Onyx llama al servicio sin credenciales.} api_key {Pegas tu propia clave ahora. Onyx la usa solo para ti.} oauth {Inicias sesión con tu propia cuenta después de añadirla.} other {}}",
-          "personalSavedDescription": "{method, select, none {Onyx llama al servicio sin credenciales.} api_key {Guarda y luego conecta con tu clave.} oauth {Guarda y luego inicia sesión con tu cuenta.} other {}}"
+          "option": "{method, select, none {Sin inicio de sesión} api_key {Clave de API} oauth {OAuth} onyx_login {Transferencia (inicio de sesión de Eclipse)} other {}}",
+          "description": "{method, select, none {Eclipse llama al servicio sin credenciales.} api_key {Eclipse envía una clave de API en un encabezado de la solicitud.} oauth {Eclipse obtiene un token de acceso del servidor de inicio de sesión del servicio.} onyx_login {Eclipse reenvía el token de inicio de sesión de Eclipse de cada usuario. Requiere inicio de sesión con Google u OIDC.} other {}}",
+          "personalDescription": "{method, select, none {Eclipse llama al servicio sin credenciales.} api_key {Pegas tu propia clave ahora. Eclipse la usa solo para ti.} oauth {Inicias sesión con tu propia cuenta después de añadirla.} other {}}",
+          "personalSavedDescription": "{method, select, none {Eclipse llama al servicio sin credenciales.} api_key {Guarda y luego conecta con tu clave.} oauth {Guarda y luego inicia sesión con tu cuenta.} other {}}"
         },
         "account": {
           "title": "Conectar como",
           "option": "{account, select, api_shared {Organización} api_individual {Cada usuario} individual {Cada usuario} shared {Organización} machine {Máquina a máquina} other {}}",
-          "description": "{account, select, api_shared {Pegas una clave ahora. Todos la usan.} api_individual {Cada usuario introduce una clave al conectar.} individual {Cada usuario conecta su propia cuenta.} shared {Inicias sesión una vez. Todos usan esa cuenta.} machine {Onyx obtiene su propio token con el ID y el secreto del cliente.} other {}}"
+          "description": "{account, select, api_shared {Pegas una clave ahora. Todos la usan.} api_individual {Cada usuario introduce una clave al conectar.} individual {Cada usuario conecta su propia cuenta.} shared {Inicias sesión una vez. Todos usan esa cuenta.} machine {Eclipse obtiene su propio token con el ID y el secreto del cliente.} other {}}"
         },
         "header": {
           "name": {
@@ -10182,10 +10182,10 @@
         "oauth": {
           "providerMode": {
             "title": "Cliente OAuth",
-            "option": "{mode, select, discovery {Registrar automáticamente} own {Introducir ID y secreto del cliente} manual {Introducir todos los datos} onyx {Cliente de Onyx} other {}}",
-            "optionDescription": "{mode, select, discovery {Onyx se registra en el servidor. No introduces nada.} own {Usa un cliente que creaste en la consola del proveedor. Onyx lee los endpoints del servidor.} manual {Introduce tú el cliente y los endpoints, para servidores que no publican ajustes de OAuth.} onyx {Onyx inicia sesión con su propia app OAuth.} other {}}",
+            "option": "{mode, select, discovery {Registrar automáticamente} own {Introducir ID y secreto del cliente} manual {Introducir todos los datos} onyx {Cliente de Eclipse} other {}}",
+            "optionDescription": "{mode, select, discovery {Eclipse se registra en el servidor. No introduces nada.} own {Usa un cliente que creaste en la consola del proveedor. Eclipse lee los endpoints del servidor.} manual {Introduce tú el cliente y los endpoints, para servidores que no publican ajustes de OAuth.} onyx {Eclipse inicia sesión con su propia app OAuth.} other {}}",
             "unsupported": "Este servidor no admite el registro automático de clientes.",
-            "noAnswer": "El servidor de inicio de sesión no responde, así que Onyx no puede leer sus ajustes de OAuth. Introduce todos los datos."
+            "noAnswer": "El servidor de inicio de sesión no responde, así que Eclipse no puede leer sus ajustes de OAuth. Introduce todos los datos."
           },
           "authorizationUrl": "URL de autorización",
           "tokenUrl": "URL del token",
@@ -10235,7 +10235,7 @@
           "delete": {
             "label": "Eliminar",
             "confirmTitle": "¿Eliminar {name}?",
-            "confirmDescription": "Onyx quita la integración con sus conexiones y configuraciones de acciones, y la quita de cada agente y automatización. No puedes deshacer esto.",
+            "confirmDescription": "Eclipse quita la integración con sus conexiones y configuraciones de acciones, y la quita de cada agente y automatización. No puedes deshacer esto.",
             "confirm": "Eliminar"
           },
           "deleted": "Se eliminó {name}.",
@@ -10264,19 +10264,19 @@
         "configuration": {
           "readOnly": "Puedes ver esta integración, pero no puedes cambiarla.",
           "connection": {
-            "transportNote": "Onyx vuelve a cargar las herramientas tras un cambio."
+            "transportNote": "Eclipse vuelve a cargar las herramientas tras un cambio."
           },
           "signIn": {
             "description": "Si cambias el método de inicio de sesión, el cliente, las URL o los ámbitos, cada usuario debe volver a conectarse.",
-            "clientCredentialsDescription": "Cuando guardas un cambio en la configuración de inicio de sesión, Onyx obtiene un token nuevo. Los usuarios no necesitan conectarse.",
+            "clientCredentialsDescription": "Cuando guardas un cambio en la configuración de inicio de sesión, Eclipse obtiene un token nuevo. Los usuarios no necesitan conectarse.",
             "ownDescription": "Si cambias el método de inicio de sesión, el cliente, las URL o los ámbitos, debes conectarte de nuevo.",
             "ownSavedConnect": "{method, select, api_key {Guardado. Conéctate ahora con tu clave.} other {Guardado. Inicia sesión ahora con tu cuenta.}}",
             "confirm": {
               "title": "¿Cambiar el inicio de sesión?",
-              "description": "{target, select, shared {Los usuarios actuarán entonces con una cuenta de la organización. Conéctela después de guardar; hasta entonces, nadie puede usar {name}.} api_shared {Los usuarios actuarán entonces con una clave de la organización. Onyx conecta la clave al guardar.} machine {Onyx iniciará sesión en {name} por sí mismo. Nadie necesita conectarse.} none {Onyx llamará a {name} sin inicio de sesión. Nadie necesita conectarse.} onyx_login {Cada usuario actuará con su inicio de sesión de Onyx. Nadie necesita conectarse.} other {Cada usuario debe volver a conectar {name} antes de poder usarlo.}}",
+              "description": "{target, select, shared {Los usuarios actuarán entonces con una cuenta de la organización. Conéctela después de guardar; hasta entonces, nadie puede usar {name}.} api_shared {Los usuarios actuarán entonces con una clave de la organización. Eclipse conecta la clave al guardar.} machine {Eclipse iniciará sesión en {name} por sí mismo. Nadie necesita conectarse.} none {Eclipse llamará a {name} sin inicio de sesión. Nadie necesita conectarse.} onyx_login {Cada usuario actuará con su inicio de sesión de Eclipse. Nadie necesita conectarse.} other {Cada usuario debe volver a conectar {name} antes de poder usarlo.}}",
               "submit": "Cambiar inicio de sesión",
-              "ownDescription": "Onyx desconecta tu cuenta de {name}. Vuelve a conectarla después de guardar.",
-              "ownNoSignIn": "Onyx elimina tu clave o inicio de sesión guardados. Después llama a {name} sin inicio de sesión."
+              "ownDescription": "Eclipse desconecta tu cuenta de {name}. Vuelve a conectarla después de guardar.",
+              "ownNoSignIn": "Eclipse elimina tu clave o inicio de sesión guardados. Después llama a {name} sin inicio de sesión."
             }
           },
           "save": "Guardar",
@@ -10315,12 +10315,12 @@
             "unset": "Sin definir. Cada acción usa su propio valor predeterminado.",
             "clear": "Borrar"
           },
-          "alwaysAsks": "Onyx pregunta antes de cada solicitud que no coincide con ninguna otra acción. No puede establecer Permitir.",
+          "alwaysAsks": "Eclipse pregunta antes de cada solicitud que no coincide con ninguna otra acción. No puede establecer Permitir.",
           "useDefaults": "Usar predeterminados",
           "empty": "Esta integración no tiene acciones.",
           "connectFirst": {
             "title": "Conecta primero el servidor",
-            "description": "Onyx carga las acciones de un servidor MCP después de que el servidor se conecta.",
+            "description": "Eclipse carga las acciones de un servidor MCP después de que el servidor se conecta.",
             "open": "Abrir Configuración",
             "individualTitle": "Conecte su cuenta para ver sus acciones."
           },
@@ -10352,7 +10352,7 @@
           }
         },
         "testActionPassed": "La llamada de prueba se realizó correctamente.",
-        "testResult": "{outcome, select, passed {Conectada. {count, plural, one {# acción lista} other {# acciones listas}}.} failed {{status, select, none {La llamada de prueba falló.} other {La llamada de prueba falló con HTTP {status}.}}} not_connected {Conecta tu cuenta para probar esta integración.} other {Onyx no encontró ninguna acción para probar. Onyx solo puede probar acciones de solo lectura que no necesitan datos de entrada.}}",
+        "testResult": "{outcome, select, passed {Conectada. {count, plural, one {# acción lista} other {# acciones listas}}.} failed {{status, select, none {La llamada de prueba falló.} other {La llamada de prueba falló con HTTP {status}.}}} not_connected {Conecta tu cuenta para probar esta integración.} other {Eclipse no encontró ninguna acción para probar. Eclipse solo puede probar acciones de solo lectura que no necesitan datos de entrada.}}",
         "testRun": "Probar",
         "testConnection": "Probar Conexión",
         "myAccount": {
@@ -10388,8 +10388,8 @@
       "select": "Seleccionar {name}",
       "selectReason": {
         "notManaged": "Solo puede eliminar las integraciones que administra.",
-        "onyxProvided": "Onyx proporciona esta app, así que no puedes eliminarla.",
-        "catalogEntry": "Esta es una entrada del catálogo de Onyx, no una integración."
+        "onyxProvided": "Eclipse proporciona esta app, así que no puedes eliminarla.",
+        "catalogEntry": "Esta es una entrada del catálogo de Eclipse, no una integración."
       },
       "access": {
         "title": "Acceso",
@@ -10417,12 +10417,12 @@
         "setUp": "Configurar",
         "setUpLabel": "Configurar {name}",
         "title": "Configurar {name}",
-        "loadFailed": "No se pudo cargar el catálogo de Onyx.",
+        "loadFailed": "No se pudo cargar el catálogo de Eclipse.",
         "retry": "Reintentar",
-        "notFound": "El catálogo de Onyx no tiene esta entrada.",
-        "cannotSetUp": "No puedes configurar integraciones del catálogo de Onyx.",
+        "notFound": "El catálogo de Eclipse no tiene esta entrada.",
+        "cannotSetUp": "No puedes configurar integraciones del catálogo de Eclipse.",
         "askAdmin": "{name} necesita una aplicación OAuth que registra un administrador. Pide a un administrador que lo configure.",
-        "ownSignIn": "Onyx abre {name} en una pestaña nueva. Inicias sesión con tu propia cuenta de {name} y apruebas el acceso.",
+        "ownSignIn": "Eclipse abre {name} en una pestaña nueva. Inicias sesión con tu propia cuenta de {name} y apruebas el acceso.",
         "steps": {
           "title": "Crear la app OAuth",
           "description": "Haz estos pasos en la consola del proveedor y luego introduce el cliente.",
@@ -10432,8 +10432,8 @@
           "enableCommand": "Comando para habilitar las API",
           "copyEnableCommand": "Copiar el comando",
           "beforeConnectTitle": "Antes de que los usuarios se conecten",
-          "beforeConnectDescription": "Si su espacio de trabajo de {name} solo permite aplicaciones aprobadas, un administrador o propietario del espacio de trabajo aprueba Onyx.",
-          "scopes": "Ámbitos que Onyx solicitará",
+          "beforeConnectDescription": "Si su espacio de trabajo de {name} solo permite aplicaciones aprobadas, un administrador o propietario del espacio de trabajo aprueba Eclipse.",
+          "scopes": "Ámbitos que Eclipse solicitará",
           "copyScopes": "Copiar los ámbitos",
           "scopesLoading": "Leyendo los ámbitos del proveedor...",
           "scopesFailed": "No se pudieron leer los ámbitos del proveedor. Vuelva a cargar la página para intentarlo de nuevo.",
@@ -10466,7 +10466,7 @@
     },
     "serviceStatus": {
       "page": {
-        "description": "Uso actual de recursos y estado del clúster de búsqueda de tu instancia de Onyx",
+        "description": "Uso actual de recursos y estado del clúster de búsqueda de tu instancia de Eclipse",
         "refresh": "Actualizar",
         "refreshFailed": "No se pudo actualizar el estado del clúster. La página muestra el último resultado.",
         "loadFailed": "No se pudo leer el estado del clúster de búsqueda. Comprueba que OpenSearch esté accesible."
@@ -11144,7 +11144,7 @@
         "label": "Crear nueva organización"
       },
       "createTeamOption": {
-        "text": "Crear un nuevo equipo de Onyx"
+        "text": "Crear un nuevo equipo de Eclipse"
       },
       "differentEmailPrompt": {
         "text": "¿Tienes una cuenta con otro correo electrónico?"
@@ -11153,10 +11153,10 @@
         "title": "Cuenta no encontrada"
       },
       "inviteOption": {
-        "text": "Recibir una invitación a un equipo de Onyx existente"
+        "text": "Recibir una invitación a un equipo de Eclipse existente"
       },
       "notFound": {
-        "description": "No encontramos tu cuenta en nuestros registros. Para acceder a Onyx, necesitas una de estas opciones:"
+        "description": "No encontramos tu cuenta en nuestros registros. Para acceder a Eclipse, necesitas una de estas opciones:"
       },
       "signInLink": {
         "label": "Iniciar sesión"
@@ -11231,11 +11231,11 @@
         "title": "Los espacios de trabajo nuevos necesitan un enlace de registro"
       },
       "cloudSupportPrompt": {
-        "text": "Si el problema continúa, contacta al equipo de Onyx en <link>support@onyx.app</link>"
+        "text": "Si el problema continúa, contacta al equipo de Eclipse en <link>support@onyx.app</link>"
       },
       "code": {
         "accessDenied": "Tu proveedor de identidad denegó el acceso.",
-        "cloudSignupCodeRequired": "Esta dirección de correo no pertenece a ningún espacio de trabajo de Onyx Cloud. Para crear un espacio de trabajo, abre el enlace de registro del equipo de Onyx. Para unirte al espacio de trabajo de tu equipo, pide a tu administrador que te invite.",
+        "cloudSignupCodeRequired": "Esta dirección de correo no pertenece a ningún espacio de trabajo de Eclipse Cloud. Para crear un espacio de trabajo, abre el enlace de registro del equipo de Eclipse. Para unirte al espacio de trabajo de tu equipo, pide a tu administrador que te invite.",
         "consentRequired": "Tu proveedor de identidad requiere tu consentimiento antes de continuar.",
         "interactionRequired": "Se requiere una interacción adicional con tu proveedor de identidad.",
         "invalidScope": "Los permisos solicitados no están disponibles.",
@@ -11244,7 +11244,7 @@
         "magicLinkInvalid": "Este enlace de inicio de sesión ha caducado o ya se usó. Pide uno nuevo.",
         "magicLinkWrongEmail": "Este enlace se envió a otra dirección de correo. Pide un enlace nuevo.",
         "oauthUserAlreadyExists": "Ya existe una cuenta con este correo con otro método de inicio de sesión. Inicia sesión como lo hiciste la primera vez, o pide a tu administrador que vincule este proveedor.",
-        "playgroundActiveTenant": "Un equipo de tu empresa ya está probando Onyx. ¿Unirte a tu equipo o crear un equipo nuevo?",
+        "playgroundActiveTenant": "Un equipo de tu empresa ya está probando Eclipse. ¿Unirte a tu equipo o crear un equipo nuevo?",
         "playgroundAskAdmin": "Pide a tu administrador que te invite.",
         "playgroundCheckFailed": "No pudimos comprobar tu registro. Inténtalo de nuevo más tarde.",
         "playgroundEmailUsed": "Ya has usado tu acceso al playground.",
@@ -11273,7 +11273,7 @@
         "label": "Obtener un enlace nuevo"
       },
       "playgroundHeading": {
-        "title": "Onyx Playground"
+        "title": "Eclipse Playground"
       },
       "possibleIssues": {
         "title": "Posibles causas:"
@@ -11494,18 +11494,18 @@
         "text": "Prueba de 14 días · Sin tarjeta · Hasta 5 personas"
       },
       "heading": {
-        "title": "Onyx Playground"
+        "title": "Eclipse Playground"
       },
       "longTerm": {
         "company": {
           "description": "Enterprise, habla con nosotros",
-          "title": "Onyx para tu empresa"
+          "title": "Eclipse para tu empresa"
         },
         "compare": {
           "text": "[Comparar ediciones]({url})"
         },
         "heading": {
-          "title": "¿Necesitas Onyx a largo plazo?"
+          "title": "¿Necesitas Eclipse a largo plazo?"
         },
         "note": {
           "text": "El playground termina después de la prueba y no puede convertirse en tu espacio de trabajo a largo plazo."
@@ -11650,7 +11650,7 @@
         "label": "¿Cómo nos conociste?"
       },
       "signupCodeNotice": {
-        "description": "Para crear un espacio de trabajo, abre el enlace de registro del equipo de Onyx o [habla con ventas]({salesUrl}). Para unirte al espacio de trabajo de tu equipo, regístrate con la dirección de correo que invitó tu administrador.",
+        "description": "Para crear un espacio de trabajo, abre el enlace de registro del equipo de Eclipse o [habla con ventas]({salesUrl}). Para unirte al espacio de trabajo de tu equipo, regístrate con la dirección de correo que invitó tu administrador.",
         "title": "Los espacios de trabajo nuevos necesitan un enlace de registro"
       },
       "subtitle": {
@@ -12077,8 +12077,8 @@
           "ariaLabel": "Tarea: {text}"
         },
         "placeholderMark": {
-          "emptyTooltip": "Ahora no tienes un valor para esto. Onyx lo deja vacío.",
-          "guidanceTooltip": "Onyx pone aquí sus propias indicaciones.",
+          "emptyTooltip": "Ahora no tienes un valor para esto. Eclipse lo deja vacío.",
+          "guidanceTooltip": "Eclipse pone aquí sus propias indicaciones.",
           "unknownTooltip": "Marcador no válido. Se queda como texto."
         }
       },
@@ -12479,7 +12479,7 @@
       },
       "rateLimitBanner": {
         "playground": {
-          "text": "Este es un límite del playground. Su propio Onyx no lo tiene."
+          "text": "Este es un límite del playground. Su propio Eclipse no lo tiene."
         },
         "defaultError": {
           "text": "Alcanzaste tu límite de uso."
@@ -14296,7 +14296,7 @@
         "stopError": "No se pudo detener. Inténtalo de nuevo.",
         "missing": {
           "title": "Tu Chrome no está conectado",
-          "description": "Activa la extensión de Onyx en Chrome e inicia sesión en Onyx allí.",
+          "description": "Activa la extensión de Eclipse en Chrome e inicia sesión en Eclipse allí.",
           "turnOff": "Desactivar",
           "error": "No se pudo desactivar Tu Chrome. Inténtalo de nuevo."
         }
@@ -14375,7 +14375,7 @@
       },
       "control": {
         "you": "Controlas esta pestaña",
-        "waiting": "Tomarás el control cuando termine la acción actual de Onyx…",
+        "waiting": "Tomarás el control cuando termine la acción actual de Eclipse…",
         "agent": "El agente controla esta pestaña",
         "anotherViewer": "Otra ventana controla esta pestaña",
         "none": "Nadie controla esta pestaña",
@@ -14933,7 +14933,7 @@
         "alt": "Logotipo"
       },
       "poweredBy": {
-        "label": "Con tecnología de Onyx"
+        "label": "Con tecnología de Eclipse"
       }
     },
     "modelSelectors": {
@@ -14960,9 +14960,9 @@
         "message": "No se pudo completar la autorización"
       },
       "desktopHandoff": {
-        "button": "Abrir Onyx",
-        "description": "Tu navegador abre la aplicación de escritorio de Onyx para terminar la conexión. Puedes cerrar esta pestaña cuando se abra la aplicación.",
-        "title": "Volver a Onyx"
+        "button": "Abrir Eclipse",
+        "description": "Tu navegador abre la aplicación de escritorio de Eclipse para terminar la conexión. Puedes cerrar esta pestaña cuando se abra la aplicación.",
+        "title": "Volver a Eclipse"
       },
       "genericError": {
         "description": "Se produjo un error durante el proceso de OAuth. Inténtalo de nuevo.",
@@ -15011,7 +15011,7 @@
       },
       "enterprise": {
         "title": "Plan Enterprise",
-        "tooltip": "Esta función solo está disponible en la [versión Enterprise de Onyx](/admin/billing)."
+        "tooltip": "Esta función solo está disponible en la [versión Enterprise de Eclipse](/admin/billing)."
       },
       "upgrade": {
         "label": "Mejorar plan"
@@ -15022,31 +15022,31 @@
       "caps": {
         "connectorsTooltip": "Se alcanzó el límite de conectores del playground. Elimine uno para añadir otro.",
         "title": "Límites del playground",
-        "connectors": "Conectores: {used} de {limit} configurados. Su propio Onyx no tiene este límite.",
+        "connectors": "Conectores: {used} de {limit} configurados. Su propio Eclipse no tiene este límite.",
         "connectorsReached": "Su equipo ha alcanzado el límite del playground de {limit} conectores. Elimine uno para añadir otro.",
-        "sitemapPages": "En el playground, el sitemap de un conector web puede incluir hasta {limit} páginas. Su propio Onyx no tiene este límite.",
-        "connectorFileSize": "En el playground, cada archivo subido puede ocupar hasta {limit} MB, y cada archivo de un zip cuenta por separado. Su propio Onyx no tiene este límite.",
+        "sitemapPages": "En el playground, el sitemap de un conector web puede incluir hasta {limit} páginas. Su propio Eclipse no tiene este límite.",
+        "connectorFileSize": "En el playground, cada archivo subido puede ocupar hasta {limit} MB, y cada archivo de un zip cuenta por separado. Su propio Eclipse no tiene este límite.",
         "mcpServers": "Servidores MCP: {used} de {limit} añadidos.",
         "customApis": "API personalizadas (OpenAPI o GraphQL): {used} de {limit} añadidas.",
-        "integrationsFooter": "Cuando alcance un límite, elimine uno para añadir otro. Su propio Onyx no tiene estos límites.",
+        "integrationsFooter": "Cuando alcance un límite, elimine uno para añadir otro. Su propio Eclipse no tiene estos límites.",
         "mcpServersTooltip": "Se alcanzó el límite de servidores MCP del playground. Elimine uno para añadir otro.",
         "customApisTooltip": "Se alcanzó el límite de API personalizadas del playground. Elimine una para añadir otra."
       },
       "restricted": {
         "enterprise": {
-          "description": "Esta es una función Enterprise. No está disponible en el playground. Su propio Onyx la tiene."
+          "description": "Esta es una función Enterprise. No está disponible en el playground. Su propio Eclipse la tiene."
         },
         "ownBudgets": {
-          "description": "Onyx fija los límites del playground. En su propio Onyx, aquí fija presupuestos para el espacio de trabajo, los grupos y las personas."
+          "description": "Eclipse fija los límites del playground. En su propio Eclipse, aquí fija presupuestos para el espacio de trabajo, los grupos y las personas."
         },
         "ownKeys": {
-          "description": "Configuramos nuestras propias claves de modelo para que pueda probar las funciones. Su propio Onyx funciona con sus claves."
+          "description": "Configuramos nuestras propias claves de modelo para que pueda probar las funciones. Su propio Eclipse funciona con sus claves."
         },
         "switchedOff": {
-          "description": "Esta función está desactivada en el playground. Su propio Onyx la tiene."
+          "description": "Esta función está desactivada en el playground. Su propio Eclipse la tiene."
         },
         "title": "Límite del playground",
-        "tooltip": "No disponible en el playground. Su propio Onyx la tiene."
+        "tooltip": "No disponible en el playground. Su propio Eclipse la tiene."
       },
       "trial": {
         "daysLeft": {
@@ -15068,7 +15068,7 @@
         },
         "panel": {
           "title": "Hablar con ventas",
-          "description": "Vea cómo funcionaría Onyx para toda su empresa: sus fuentes, sus modelos, sin límites."
+          "description": "Vea cómo funcionaría Eclipse para toda su empresa: sus fuentes, sus modelos, sin límites."
         },
         "choose": {
           "call": {
@@ -15083,7 +15083,7 @@
         "email": {
           "emailLabel": "Su correo",
           "messageLabel": "¿Qué le gustaría saber?",
-          "messagePlaceholder": "Por ejemplo: cómo se conectaría Onyx a nuestro SharePoint y Slack",
+          "messagePlaceholder": "Por ejemplo: cómo se conectaría Eclipse a nuestro SharePoint y Slack",
           "send": "Enviar",
           "sending": "Enviando…",
           "sendFailed": "No se pudo enviar su mensaje. Inténtelo de nuevo."
@@ -15106,7 +15106,7 @@
           "title": "Su llamada está reservada",
           "description": "Una invitación de calendario va de camino a {email}."
         },
-        "done": "Volver a Onyx"
+        "done": "Volver a Eclipse"
       },
       "readOnly": {
         "card": {
@@ -15262,7 +15262,7 @@
       "submitError": "No se pudo enviar tu decisión. Inténtalo de nuevo.",
       "actionWithDescription": "{action}: {description}",
       "title": "{requester} quiere ejecutar {headline}",
-      "defaultRequester": "Onyx"
+      "defaultRequester": "Eclipse"
     },
     "noModels": {
       "admin": "{kind, select, language {No se encontraron modelos de lenguaje.} router {No se encontraron modelos de enrutamiento.} chat {No se encontraron modelos de chat.} decision {No se encontraron modelos de decisión.} image {No se encontraron modelos de imagen.} voice {No se encontraron modelos de voz.} other {No se encontraron modelos de lenguaje.}} Configura uno en la página [Proveedores de IA]({url}) antes de continuar.",
@@ -15592,11 +15592,11 @@
           "label": "Continuar"
         },
         "description": {
-          "engineering": "Onyx responde a partir de lo que conectas. Para documentación de ingeniería, empieza donde está.",
-          "hr": "Onyx responde a partir de lo que conectas. Para políticas y RR. HH., empieza con tu manual.",
-          "other": "Onyx responde a partir de lo que conectas. Empieza con una fuente; añade más después.",
-          "sales": "Onyx responde a partir de lo que conectas. Para ventas, empieza con tu CRM.",
-          "support": "Onyx responde a partir de lo que conectas. Para soporte, empieza con tu servicio de ayuda."
+          "engineering": "Eclipse responde a partir de lo que conectas. Para documentación de ingeniería, empieza donde está.",
+          "hr": "Eclipse responde a partir de lo que conectas. Para políticas y RR. HH., empieza con tu manual.",
+          "other": "Eclipse responde a partir de lo que conectas. Empieza con una fuente; añade más después.",
+          "sales": "Eclipse responde a partir de lo que conectas. Para ventas, empieza con tu CRM.",
+          "support": "Eclipse responde a partir de lo que conectas. Para soporte, empieza con tu servicio de ayuda."
         },
         "fastest": {
           "label": "Lo más rápido"
@@ -15624,7 +15624,7 @@
           "fifty_one_to_two_hundred": "51 a 200",
           "more_than_two_hundred": "Más de 200"
         },
-        "description": "Las personas que usarían Onyx contigo.",
+        "description": "Las personas que usarían Eclipse contigo.",
         "title": "¿Qué tamaño tiene tu equipo?"
       },
       "useCase": {
@@ -15651,7 +15651,7 @@
           }
         },
         "description": "Configuramos tu primera fuente para esto. Puedes añadir lo que quieras después.",
-        "title": "¿Qué quieres que responda Onyx?"
+        "title": "¿Qué quieres que responda Eclipse?"
       },
       "checklist": {
         "title": "Primeros pasos",
@@ -15735,7 +15735,7 @@
         },
         "done": {
           "title": "Ya está todo listo",
-          "description": "Ya conoces lo esencial de Onyx. Habla con nosotros cuando lo quieras para tu empresa.",
+          "description": "Ya conoces lo esencial de Eclipse. Habla con nosotros cuando lo quieras para tu empresa.",
           "hide": {
             "label": "Ocultar"
           }
@@ -16132,7 +16132,7 @@
       },
       "colors": {
         "accent": {
-          "description": "Rellena los botones y el logotipo, y colorea los enlaces y los elementos seleccionados. Onyx lo aclara u oscurece cuando hace falta para que siga siendo legible.",
+          "description": "Rellena los botones y el logotipo, y colorea los enlaces y los elementos seleccionados. Eclipse lo aclara u oscurece cuando hace falta para que siga siendo legible.",
           "title": "Color de acento"
         },
         "base": {
@@ -16166,7 +16166,7 @@
       },
       "defaultBrowser": {
         "chromeOption": "Tu Chrome",
-        "description": "El navegador con el que empiezan los chats nuevos; cada chat conserva su propio interruptor de Tu Chrome. Los chats del panel lateral usan tu Chrome cuando está conectado. Tu Chrome necesita la extensión de Onyx. En otros chats, si Chrome no está conectado, el agente te pide que lo conectes. Las respuestas multimodelo no usan navegador.",
+        "description": "El navegador con el que empiezan los chats nuevos; cada chat conserva su propio interruptor de Tu Chrome. Los chats del panel lateral usan tu Chrome cuando está conectado. Tu Chrome necesita la extensión de Eclipse. En otros chats, si Chrome no está conectado, el agente te pide que lo conectes. Las respuestas multimodelo no usan navegador.",
         "sandboxOption": "Navegador del sandbox",
         "title": "Navegador predeterminado"
       },
@@ -17106,7 +17106,7 @@
           "description": "Oculta para la organización: Instalación es No disponible. Solo las personas y los grupos con acceso, y los grupos con una configuración de instalación más abierta, pueden usar esta habilidad."
         },
         "defaultAccessError": {
-          "description": "Una publicación sigue el acceso predeterminado y Onyx no puede cargarlo. Elige una configuración de Instalación o vuelve a intentarlo."
+          "description": "Una publicación sigue el acceso predeterminado y Eclipse no puede cargarlo. Elige una configuración de Instalación o vuelve a intentarlo."
         },
         "publishWarning": {
           "title": "La publicación no se puede deshacer",
@@ -17152,9 +17152,9 @@
             "description": "Elige cómo se instala este plugin para todos los que tienen acceso."
           }
         },
-        "groupsLoadFailed": "Onyx no pudo cargar tus grupos, así que no se pueden cambiar los accesos de grupo.",
+        "groupsLoadFailed": "Eclipse no pudo cargar tus grupos, así que no se pueden cambiar los accesos de grupo.",
         "retry": "Intentar de nuevo",
-        "publishActionLoadFailed": "Onyx no pudo comprobar qué hace una publicación, así que esta habilidad aún no se puede publicar.",
+        "publishActionLoadFailed": "Eclipse no pudo comprobar qué hace una publicación, así que esta habilidad aún no se puede publicar.",
         "groupSharesLocked": "Esta habilidad está compartida con un grupo que no administras, así que no puedes cambiar sus accesos de grupo. Pide ayuda a un administrador de habilidades de toda la organización.",
         "privateDescription": "Solo las personas con acceso pueden usarlo.",
         "pendingReview": {
@@ -17465,7 +17465,7 @@
       "delete": "Eliminar",
       "select": "Seleccionar {name}",
       "selectReason": {
-        "builtIn": "Onyx proporciona esto, así que no puedes cambiarlo.",
+        "builtIn": "Eclipse proporciona esto, así que no puedes cambiarlo.",
         "pluginSkill": "Forma parte del plugin {plugin}. Selecciona el plugin en la página Plugins.",
         "noEditAccess": "{kind, select, plugin {Solo puedes cambiar los plugins que te pertenecen o que puedes editar.} other {Solo puedes cambiar las habilidades que te pertenecen o que puedes editar.}}"
       },
@@ -17520,10 +17520,10 @@
           "author": "Autor",
           "homepage": "Página web",
           "license": "Licencia",
-          "notUsed": "No se usa en Onyx",
+          "notUsed": "No se usa en Eclipse",
           "localServers": "Servidores MCP locales ({count})",
-          "remoteServers": "Servidores MCP remotos que Onyx no puede usar ({count})",
-          "skippedHooks": "Hooks que Onyx omite ({count})",
+          "remoteServers": "Servidores MCP remotos que Eclipse no puede usar ({count})",
+          "skippedHooks": "Hooks que Eclipse omite ({count})",
           "inChat": "Usar en el chat",
           "copyChatName": "Copiar {name}",
           "showAll": "Mostrar todo ({count})"
@@ -17534,7 +17534,7 @@
           "editUploaded": "Para cambiarlo, sube una nueva versión de {plugin}.",
           "editSynced": "Sincronizado desde {repository} en GitHub. Cámbialo allí.",
           "installNotice": "Este skill se activa y se desactiva con todo el plugin {plugin}.",
-          "editBuiltIn": "{plugin} está integrado en Onyx. No puedes cambiarlo.",
+          "editBuiltIn": "{plugin} está integrado en Eclipse. No puedes cambiarlo.",
           "inChat": "En el chat: {name}",
           "partOf": "Parte de {plugin}",
           "downloadPlugin": "Descargar {plugin}"
@@ -17608,7 +17608,7 @@
       "oauthCallback": {
         "processing": "Conectando su cuenta…",
         "successTitle": "Cuenta conectada",
-        "successDescription": "Onyx lo lleva de vuelta.",
+        "successDescription": "Eclipse lo lleva de vuelta.",
         "errorTitle": "No se pudo conectar",
         "cancelled": "Se canceló el inicio de sesión.",
         "invalidLink": "Este enlace de inicio de sesión no es válido. Inicie sesión de nuevo.",
@@ -17652,11 +17652,11 @@
     },
     "needs": {
       "intro": "{name} funciona sin las apps que no están conectadas.",
-      "localServer": "Servidor local. Onyx no ejecuta servidores MCP locales (stdio).",
+      "localServer": "Servidor local. Eclipse no ejecuta servidores MCP locales (stdio).",
       "noUrl": "Sin URL de servidor",
       "urlProblem": {
-        "variable": "La URL usa una variable. Onyx no rellena variables.",
-        "credential": "La URL contiene una credencial. Onyx no la guarda.",
+        "variable": "La URL usa una variable. Eclipse no rellena variables.",
+        "credential": "La URL contiene una credencial. Eclipse no la guarda.",
         "invalid": "La URL no es una URL http o https válida."
       },
       "label": "Integraciones"
@@ -17667,10 +17667,10 @@
       "description": "Sube un plugin de Claude Code o Codex. Elige un archivo .zip o arrastra aquí la carpeta del plugin.",
       "reading": "Leyendo…",
       "requirements": {
-        "title": "Onyx usa estas partes de un plugin:",
+        "title": "Eclipse usa estas partes de un plugin:",
         "skills": "Skills en skills/'<name>'/SKILL.md",
         "mcp": "Servidores MCP en .mcp.json o plugin.json",
-        "other": "Onyx no usa comandos, agentes, hooks ni las demás partes."
+        "other": "Eclipse no usa comandos, agentes, hooks ni las demás partes."
       },
       "skillOnly": {
         "title": "Esta subida es un skill",
@@ -17680,9 +17680,9 @@
       },
       "version": "plugin.json {version}",
       "target": {
-        "newVersion": "Actualiza {name} a la versión {version} de Onyx",
+        "newVersion": "Actualiza {name} a la versión {version} de Eclipse",
         "newPlugin": "Nuevo plugin: {name}",
-        "unchanged": "Sin cambios. {name} ya está en la versión {version} de Onyx."
+        "unchanged": "Sin cambios. {name} ya está en la versión {version} de Eclipse."
       },
       "saveAsNew": {
         "label": "Guardar como Plugin Nuevo",
@@ -17691,7 +17691,7 @@
       "sections": {
         "skills": "Skills · {count}",
         "integrations": "Integraciones · {count}",
-        "unused": "No se usa en Onyx",
+        "unused": "No se usa en Eclipse",
         "warnings": "Advertencias",
         "hooks": "Hooks · {count}"
       },
@@ -17714,8 +17714,8 @@
       "saveFailed": "No se pudo guardar el plugin.",
       "saved": {
         "newPlugin": "Se añadió {name}.",
-        "newVersion": "{name} actualizado a la versión {version} de Onyx.",
-        "unchanged": "Sin cambios. {name} ya está en la versión {version} de Onyx."
+        "newVersion": "{name} actualizado a la versión {version} de Eclipse.",
+        "unchanged": "Sin cambios. {name} ya está en la versión {version} de Eclipse."
       }
     },
     "turnOn": {
@@ -17744,7 +17744,7 @@
       "preview": {
         "title": "{name}: {count, plural, one {# plugin por añadir} other {# plugins por añadir}}",
         "empty": "Este marketplace no tiene entradas.",
-        "failedTitle": "Onyx no puede leer este marketplace",
+        "failedTitle": "Eclipse no puede leer este marketplace",
         "version": "v{version}",
         "willInstall": "Se instalará",
         "remoteSource": "De {repository}",
@@ -17758,13 +17758,13 @@
         "cannotUse": "No se pueden usar",
         "checkedDuringSync": "Se comprueba al sincronizar",
         "openDetails": "Mostrar los detalles de {name}",
-        "skippedByOnyx": "Omitido por Onyx",
+        "skippedByOnyx": "Omitido por Eclipse",
         "close": "Cerrar"
       },
       "add": {
         "menuItem": "Añadir marketplace",
         "title": "Añadir marketplace",
-        "description": "Añada desde un repositorio. Onyx lee su archivo .claude-plugin/marketplace.json y cada entrada se convierte en un plugin.",
+        "description": "Añada desde un repositorio. Eclipse lee su archivo .claude-plugin/marketplace.json y cada entrada se convierte en un plugin.",
         "confirmTitle": "Confirmar marketplace",
         "confirmDescription": "Compruebe que esta es la fuente y los plugins que desea y, a continuación, añada el marketplace.",
         "repository": {
@@ -17791,7 +17791,7 @@
           "title": "Acceso predeterminado",
           "description": "La configuración de instalación de cada plugin de este marketplace. Puede cambiarla más tarde para un plugin."
         },
-        "privateNote": "Onyx lee un repositorio privado con su conexión de GitHub. Conecte GitHub en Integraciones antes de añadir un repositorio privado.",
+        "privateNote": "Eclipse lee un repositorio privado con su conexión de GitHub. Conecte GitHub en Integraciones antes de añadir un repositorio privado.",
         "continue": "Continuar",
         "previewing": "Leyendo…",
         "back": "Atrás",
@@ -17834,7 +17834,7 @@
       "page": {
         "title": "Marketplaces",
         "description": "Repositorios de GitHub que publican plugins. Sincroniza uno para obtener sus plugins más recientes.",
-        "descriptionWithLibraries": "De dónde vienen los plugins: la biblioteca de la organización, sus miembros, los marketplaces de GitHub y Onyx."
+        "descriptionWithLibraries": "De dónde vienen los plugins: la biblioteca de la organización, sus miembros, los marketplaces de GitHub y Eclipse."
       },
       "attention": {
         "failedTitle": "Falló la última sincronización de {name}"
@@ -17850,13 +17850,13 @@
       },
       "replaceLogin": {
         "label": "Reemplazar el inicio de sesión",
-        "description": "Sincroniza el repositorio como tú. Onyx usa tu conexión de GitHub si tienes una.",
-        "done": "Onyx ahora sincroniza {name} como tú.",
-        "doneWithoutGithub": "Onyx ahora sincroniza {name} como tú, pero no has conectado GitHub. Onyx solo puede leer un repositorio público. Conecta GitHub en Integraciones.",
+        "description": "Sincroniza el repositorio como tú. Eclipse usa tu conexión de GitHub si tienes una.",
+        "done": "Eclipse ahora sincroniza {name} como tú.",
+        "doneWithoutGithub": "Eclipse ahora sincroniza {name} como tú, pero no has conectado GitHub. Eclipse solo puede leer un repositorio público. Conecta GitHub en Integraciones.",
         "failed": "No se pudo reemplazar el inicio de sesión.",
         "confirmTitle": "¿Reemplazar el inicio de sesión de {name}?",
-        "confirmDescription": "Onyx sincroniza este marketplace como {email}. Si continúas, Onyx lo sincroniza como tú. Onyx usa tu conexión de GitHub si tienes una.",
-        "confirmDescriptionNoLogin": "Si continúas, Onyx sincroniza este marketplace como tú. Onyx usa tu conexión de GitHub si tienes una."
+        "confirmDescription": "Eclipse sincroniza este marketplace como {email}. Si continúas, Eclipse lo sincroniza como tú. Eclipse usa tu conexión de GitHub si tienes una.",
+        "confirmDescriptionNoLogin": "Si continúas, Eclipse sincroniza este marketplace como tú. Eclipse usa tu conexión de GitHub si tienes una."
       },
       "remove": {
         "label": "Eliminar",
@@ -17885,9 +17885,9 @@
       },
       "readOnly": "Su administrador gestiona este marketplace.",
       "reason": {
-        "skills_and_mcp_only": "Onyx solo ejecuta skills y servidores MCP.",
+        "skills_and_mcp_only": "Eclipse solo ejecuta skills y servidores MCP.",
         "sync_limit": "Esta sincronización alcanzó su límite de tamaño o de tiempo antes de este plugin. Vuelve a sincronizar para añadirlo o actualizarlo.",
-        "unusedParts": "Contiene {parts}, que Onyx aún no ejecuta."
+        "unusedParts": "Contiene {parts}, que Eclipse aún no ejecuta."
       },
       "errors": {
         "rateLimited": "Se alcanzó el límite de la API de GitHub. Inténtalo de nuevo en unos minutos. Conecta GitHub para aumentar el límite.",
@@ -17908,7 +17908,7 @@
       "copyLink": "Copiar enlace de GitHub",
       "library": {
         "uploadOnly": "Solo cargas",
-        "managedByOnyx": "Gestionada por Onyx"
+        "managedByOnyx": "Gestionada por Eclipse"
       },
       "viewPlugins": {
         "label": "Ver en Plugins",
@@ -17946,7 +17946,7 @@
     },
     "hooks": {
       "label": "Hooks",
-      "intro": "Los hooks ejecutan comandos en tu sandbox, o fijan argumentos de herramientas, mientras el plugin está activo. Onyx ejecuta los hooks marcados como «Se ejecuta» y omite los demás.",
+      "intro": "Los hooks ejecutan comandos en tu sandbox, o fijan argumentos de herramientas, mientras el plugin está activo. Eclipse ejecuta los hooks marcados como «Se ejecuta» y omite los demás.",
       "columns": {
         "event": "Evento",
         "command": "Comando",
@@ -17995,7 +17995,7 @@
     "requiredGate": {
       "title": "Conecta tus herramientas de trabajo",
       "description": "Tu administrador requiere estas integraciones. Conecta cada una para continuar.",
-      "adminDescription": "Debes conectar estas integraciones antes de usar Onyx. Para cambiar cuáles son obligatorias, abre el panel de administración.",
+      "adminDescription": "Debes conectar estas integraciones antes de usar Eclipse. Para cambiar cuáles son obligatorias, abre el panel de administración.",
       "adminPanel": "Abrir panel de administración",
       "progress": "{connected} de {total} conectadas",
       "continue": "Continuar",
@@ -18010,17 +18010,17 @@
       "none": "No requiere inicio de sesión",
       "yourKey": {
         "label": "Tu clave",
-        "tooltip": "Onyx llama al servicio con tu propia clave, así que solo puede hacer lo que permite tu clave"
+        "tooltip": "Eclipse llama al servicio con tu propia clave, así que solo puede hacer lo que permite tu clave"
       },
       "yourAccount": {
         "label": "Tu cuenta",
-        "tooltip": "Onyx llama al servicio con tu propia cuenta, así que solo puede hacer lo que tú puedes hacer"
+        "tooltip": "Eclipse llama al servicio con tu propia cuenta, así que solo puede hacer lo que tú puedes hacer"
       }
     },
     "state": {
       "member": "{state, select, not_available {No disponible} not_connected {No conectado} connected {Conectado} other {Desconocido}}",
       "admin": "{state, select, needs_setup {Requiere configuración} needs_reconnect {Requiere reconexión} off {Restringido} available {Disponible} required {Obligatorio} other {Desconocido}}",
-      "memberReason": "{reason, select, not_set_up {Pide a tu administrador que lo configure.} no_access {Pide acceso a tu administrador.} organization_not_connected {Pide a tu administrador que lo arregle.} sign_in_expired {Tu inicio de sesión caducó.} sign_in_revoked {Tu inicio de sesión se revocó.} sign_in_settings_changed {La configuración de inicio de sesión cambió.} needs_more_access {Conecta de nuevo para dar más acceso.} onyx_login_unavailable {Esta integración usa tu inicio de sesión único. Cierra sesión en Onyx y vuelve a iniciar sesión con SSO para usarla.} not_supported {Onyx no puede usar este servidor.} product_off {Un producto que usa este plugin está desactivado.} other {}}",
+      "memberReason": "{reason, select, not_set_up {Pide a tu administrador que lo configure.} no_access {Pide acceso a tu administrador.} organization_not_connected {Pide a tu administrador que lo arregle.} sign_in_expired {Tu inicio de sesión caducó.} sign_in_revoked {Tu inicio de sesión se revocó.} sign_in_settings_changed {La configuración de inicio de sesión cambió.} needs_more_access {Conecta de nuevo para dar más acceso.} onyx_login_unavailable {Esta integración usa tu inicio de sesión único. Cierra sesión en Eclipse y vuelve a iniciar sesión con SSO para usarla.} not_supported {Eclipse no puede usar este servidor.} product_off {Un producto que usa este plugin está desactivado.} other {}}",
       "adminReason": "{reason, select, not_set_up {Termina la configuración.} missing_client {Añade el ID y el secreto del cliente OAuth.} missing_header_template {Añade la plantilla de encabezado.} organization_not_connected {Conecta la cuenta de la organización.} needs_own_client {Necesita tu propia app OAuth.} tools_not_loaded {Las herramientas se cargan tras el primer inicio de sesión.} other {}}",
       "reconnectReason": "{method, select, api_key {El servicio rechazó la clave. Conéctela de nuevo.} other {El servicio rechazó el inicio de sesión. Conéctelo de nuevo.}}"
     }
@@ -18062,7 +18062,7 @@
       "description": "Instrucciones que enseñan al asistente a hacer una tarea específica.",
       "search": "Buscar habilidades",
       "partlySupported": "Compatible en parte",
-      "partlySupportedTooltip": "No se usa en Onyx: {parts}. Sus habilidades funcionan.",
+      "partlySupportedTooltip": "No se usa en Eclipse: {parts}. Sus habilidades funcionan.",
       "item": "habilidades"
     },
     "integrations": {
@@ -18162,7 +18162,7 @@
         "removeFile": "Quitar {name}",
         "editorLabel": "SKILL.md",
         "addedFile": "Guardar versión añade este archivo a la habilidad.",
-        "notText": "Onyx solo muestra archivos de texto de 1 MB o menos. Este archivo forma parte de la habilidad.",
+        "notText": "Eclipse solo muestra archivos de texto de 1 MB o menos. Este archivo forma parte de la habilidad.",
         "fileLoadFailed": "No se pudo cargar este archivo.",
         "truncated": "Se muestran las primeras {count, number} líneas.",
         "errors": {
@@ -18223,7 +18223,7 @@
           "yours": "{tab, select, skills {Tus skills} integrations {Tus integraciones} agents {Tus agentes} other {Tus plugins}}",
           "organization": "De tu organización",
           "marketplaces": "De tus marketplaces",
-          "onyx": "De Onyx"
+          "onyx": "De Eclipse"
         },
         "active": "Activos",
         "notActive": "No activos",
@@ -18235,7 +18235,7 @@
           "organization": "De tu organización",
           "marketplace": "De {name}",
           "sharedBy": "Compartido por {name}",
-          "onyx": "De Onyx"
+          "onyx": "De Eclipse"
         },
         "notes": {
           "off": "Desactivado",
@@ -18272,10 +18272,10 @@
       "upload": "Creados por miembros",
       "label": "Filtrar por marketplace",
       "organizationAll": "Todos",
-      "builtin": "Biblioteca de Onyx",
+      "builtin": "Biblioteca de Eclipse",
       "libraryDescription": "Skills y plugins publicados para la organización.",
       "uploadDescription": "Skills y plugins privados que los miembros crearon o subieron.",
-      "builtinDescription": "Skills y plugins que Onyx proporciona."
+      "builtinDescription": "Skills y plugins que Eclipse proporciona."
     },
     "builtinNames": {
       "pptx": "Presentaciones",
@@ -18345,7 +18345,7 @@
         "runFailed": "No se pudo iniciar la ejecución.",
         "runInProgress": "\"{name}\" ya tiene una ejecución en curso. Espera a que termine y vuelve a ejecutarla.",
         "runInProgressTitle": "Ya hay una ejecución en curso",
-        "runUnconfirmed": "Onyx no pudo confirmar que la ejecución de \"{name}\" se inició. Revisa el historial de ejecuciones antes de volver a ejecutarla.",
+        "runUnconfirmed": "Eclipse no pudo confirmar que la ejecución de \"{name}\" se inició. Revisa el historial de ejecuciones antes de volver a ejecutarla.",
         "runUnconfirmedTitle": "Ejecución no confirmada",
         "viewRun": "Ver ejecución",
         "resumed": "Automatización reanudada.",
@@ -18438,7 +18438,7 @@
         "updatedAndRun": "Automatización actualizada. Se inició una ejecución.",
         "updatedRunInProgress": "Ya hay una ejecución en curso, así que no se inició otra.",
         "updatedRunFailed": "Automatización actualizada, pero la ejecución no se inició.",
-        "updatedRunUnconfirmed": "Onyx no pudo confirmar que se inició una ejecución. Revisa el historial de ejecuciones antes de volver a ejecutarla.",
+        "updatedRunUnconfirmed": "Eclipse no pudo confirmar que se inició una ejecución. Revisa el historial de ejecuciones antes de volver a ejecutarla.",
         "saveFailed": "No se pudo guardar la automatización."
       },
       "fields": {

@@ -95,9 +95,9 @@
   },
   "mcpOAuth": {
     "consent": {
-      "title": "连接到 Onyx",
-      "request": "允许未经验证的应用 {clientName} 搜索 Onyx 吗？",
-      "unverifiedTitle": "此应用未经 Onyx 验证",
+      "title": "连接到 Eclipse",
+      "request": "允许未经验证的应用 {clientName} 搜索 Eclipse 吗？",
+      "unverifiedTitle": "此应用未经 Eclipse 验证",
       "unverifiedDescription": "仅当这个连接是你自己发起的时才允许。",
       "sendsAccessTo": "访问权限将发送到：{host}",
       "nameFromApp": "此名称由应用自己设置。",
@@ -114,13 +114,13 @@
       "signInRequired": "请登录以授权此应用。",
       "signIn": "登录",
       "forbidden": "你无法授权此应用。请联系工作区管理员。",
-      "loadFailed": "Onyx 无法加载此请求。请重试。",
+      "loadFailed": "Eclipse 无法加载此请求。请重试。",
       "retry": "重试"
     },
     "connections": {
       "cancel": "取消",
       "title": "已连接的应用",
-      "description": "你已允许搜索 Onyx 的应用。",
+      "description": "你已允许搜索 Eclipse 的应用。",
       "empty": "没有已连接的应用。",
       "loading": "正在加载已连接的应用...",
       "expires": "到期日期：{date}",
@@ -131,7 +131,7 @@
       "failed": "无法断开应用连接。请重试。",
       "loadFailed": "无法加载已连接的应用。",
       "confirmTitle": "断开 {clientName} 的连接吗？",
-      "confirmDescription": "此应用将失去对 Onyx 的访问权限。你可以稍后重新连接。"
+      "confirmDescription": "此应用将失去对 Eclipse 的访问权限。你可以稍后重新连接。"
     }
   },
   "accountPopover": {
@@ -228,15 +228,15 @@
     "policyToggle": {
       "always": {
         "label": "允许",
-        "description": "允许：Onyx 直接运行操作，不询问你。"
+        "description": "允许：Eclipse 直接运行操作，不询问你。"
       },
       "ask": {
         "label": "询问",
-        "description": "询问：Onyx 在每次调用前询问你。"
+        "description": "询问：Eclipse 在每次调用前询问你。"
       },
       "deny": {
         "label": "已阻止",
-        "description": "已阻止：Onyx 从不运行该操作。"
+        "description": "已阻止：Eclipse 从不运行该操作。"
       }
     },
     "toolItem": {
@@ -789,8 +789,8 @@
       },
       "slackChannelChart": {
         "description": "查询总数与自动解决数对比",
-        "empty": "所选时间范围内此工作区没有 OnyxBot 活动。",
-        "error": "获取 OnyxBot 数据失败。",
+        "empty": "所选时间范围内此工作区没有 EclipseBot 活动。",
+        "error": "获取 EclipseBot 数据失败。",
         "series": {
           "autoResolved": {
             "label": "自动解决"
@@ -1020,7 +1020,7 @@
           "label": "许可证密钥已过期"
         },
         "keyField": {
-          "description": "粘贴或附加您从 Onyx 收到的许可证密钥文件。",
+          "description": "粘贴或附加您从 Eclipse 收到的许可证密钥文件。",
           "title": "许可证密钥"
         },
         "updateKey": {
@@ -1367,7 +1367,7 @@
       },
       "chromeBrowser": {
         "title": "使用用户的 Chrome",
-        "description": "通过 Onyx 扩展程序使用用户的 Chrome 浏览网页，每个网站都需要用户批准。页面文本、网址和表单值会发送给 Onyx 和模型提供商。"
+        "description": "通过 Eclipse 扩展程序使用用户的 Chrome 浏览网页，每个网站都需要用户批准。页面文本、网址和表单值会发送给 Eclipse 和模型提供商。"
       },
       "memory": {
         "title": "记忆",
@@ -1378,7 +1378,7 @@
         "description": "允许用户将聊天中的 HTML 文件发布为带有专属链接的产物。产物会运行其脚本。只有所有者以及所有者与之共享的人员可以打开产物。",
         "retention": {
           "title": "未使用产物的保留时间",
-          "description": "如果在这段时间内无人打开已发布的产物，Onyx 会删除该产物及其文件。所有者会提前一周收到通知。",
+          "description": "如果在这段时间内无人打开已发布的产物，Eclipse 会删除该产物及其文件。所有者会提前一周收到通知。",
           "days": "{days, plural, other {# 天}}"
         },
         "dataRequests": {
@@ -2156,7 +2156,7 @@
         "resolveAll": {
           "button": "全部解决",
           "title": "解决所有显示的活动",
-          "body": "{count, plural, =1 {这会解决符合当前筛选条件的 # 项活动：{failures}和{errors}。Onyx 不会重试其中失败的项目。该活动保留原有状态，并移到已解决下方。} other {这会解决符合当前筛选条件的 # 项活动：{failures}和{errors}。Onyx 不会重试其中失败的项目。这些活动保留原有状态，并移到已解决下方。}}",
+          "body": "{count, plural, =1 {这会解决符合当前筛选条件的 # 项活动：{failures}和{errors}。Eclipse 不会重试其中失败的项目。该活动保留原有状态，并移到已解决下方。} other {这会解决符合当前筛选条件的 # 项活动：{failures}和{errors}。Eclipse 不会重试其中失败的项目。这些活动保留原有状态，并移到已解决下方。}}",
           "body2": "仍在运行的运行可能会报告新的错误，这些错误会再次显示为未解决。您之后可以在失败文档列表中重试已解决的文档。",
           "failures": "{count, plural, =0 {无失败} other {# 次失败}}",
           "errors": "{count, plural, =0 {没有出错的运行} other {# 次运行有错误}}",
@@ -2230,7 +2230,7 @@
         },
         "organizationLinks": {
           "label": "将组织链接视为公开链接",
-          "description": "让所有 Onyx 用户都能看到通过组织范围链接共享的文件。"
+          "description": "让所有 Eclipse 用户都能看到通过组织范围链接共享的文件。"
         },
         "authorityHost": {
           "label": "授权主机",
@@ -2251,7 +2251,7 @@
           "label": "项目",
           "description": "要索引的 Linear 项目名称或 URL。留空则索引所有项目。若同时设置了团队，问题必须同时匹配两者。"
         },
-        "syncNotice": "请以属于您要索引的每个私有团队的工作区成员（而非访客）身份连接。Onyx 无法看到已连接用户不在其中的私有团队。公开团队的问题可由所有工作区成员搜索，私有或受限团队的问题仅可由其成员搜索。"
+        "syncNotice": "请以属于您要索引的每个私有团队的工作区成员（而非访客）身份连接。Eclipse 无法看到已连接用户不在其中的私有团队。公开团队的问题可由所有工作区成员搜索，私有或受限团队的问题仅可由其成员搜索。"
       },
       "add": {
         "authorizeButton": {
@@ -2719,7 +2719,7 @@
             },
             "treat_link_access_as_public": {
               "label": "将链接访问视为公开",
-              "description": "仅在启用权限同步时有效。开启后，链接访问权限为“任何拥有链接的人”或需登录规则的录制内容对所有 Onyx 用户可见，域规则则对这些域的用户可见。关闭后，每份转录文本仅对录制所有者可见，因为 Zoom 无法提供“有权访问的人员”中包含哪些人。"
+              "description": "仅在启用权限同步时有效。开启后，链接访问权限为“任何拥有链接的人”或需登录规则的录制内容对所有 Eclipse 用户可见，域规则则对这些域的用户可见。关闭后，每份转录文本仅对录制所有者可见，因为 Zoom 无法提供“有权访问的人员”中包含哪些人。"
             },
             "plan_tier": {
               "label": "Zoom 套餐",
@@ -2845,7 +2845,7 @@
             },
             "everything": {
               "label": "索引全部",
-              "description": "Onyx 将索引为所有者 {owner} 找到的所有仓库。"
+              "description": "Eclipse 将索引为所有者 {owner} 找到的所有仓库。"
             },
             "include_prs": {
               "label": "包含拉取请求",
@@ -2946,7 +2946,7 @@
             },
             "workspace_tab": {
               "label": "索引工作区中的所有仓库",
-              "description": "Onyx 会索引工作区中所选账户可读取的全部仓库。如需缩小范围，请选择其他标签页。"
+              "description": "Eclipse 会索引工作区中所选账户可读取的全部仓库。如需缩小范围，请选择其他标签页。"
             }
           }
         },
@@ -2978,8 +2978,8 @@
             "include_shared_drives": {
               "label": "包含共享云端硬盘",
               "description": {
-                "oauth": "这将允许 Onyx 索引您有权访问的共享云端硬盘中的所有内容。",
-                "serviceAccount": "这将允许 Onyx 索引贵组织共享云端硬盘中的所有内容。"
+                "oauth": "这将允许 Eclipse 索引您有权访问的共享云端硬盘中的所有内容。",
+                "serviceAccount": "这将允许 Eclipse 索引贵组织共享云端硬盘中的所有内容。"
               }
             },
             "include_my_drives": {
@@ -2988,12 +2988,12 @@
                 "serviceAccount": "包含所有人的我的云端硬盘"
               },
               "description": {
-                "oauth": "这将允许 Onyx 索引您的我的云端硬盘中的所有内容。",
-                "serviceAccount": "这将允许 Onyx 索引所有人的我的云端硬盘中的所有内容。"
+                "oauth": "这将允许 Eclipse 索引您的我的云端硬盘中的所有内容。",
+                "serviceAccount": "这将允许 Eclipse 索引所有人的我的云端硬盘中的所有内容。"
               }
             },
             "include_files_shared_with_me": {
-              "description": "这将允许 Onyx 索引与您共享的所有文件。",
+              "description": "这将允许 Eclipse 索引与您共享的所有文件。",
               "label": "包含与您共享的所有文件"
             },
             "shared_drive_urls": {
@@ -3017,7 +3017,7 @@
             },
             "exclude_domain_link_only": {
               "label": "隐藏仅限域链接的文件",
-              "description": "启用后，Onyx 会跳过广泛共享（域内或公开）但需要通过链接访问的文件。"
+              "description": "启用后，Eclipse 会跳过广泛共享（域内或公开）但需要通过链接访问的文件。"
             }
           }
         },
@@ -3079,7 +3079,7 @@
             },
             "everything": {
               "label": "索引全部",
-              "description": "Onyx 将索引所选账户有权访问的所有空间和页面。"
+              "description": "Eclipse 将索引所选账户有权访问的所有空间和页面。"
             },
             "space": {
               "label": "空间",
@@ -3100,7 +3100,7 @@
             },
             "cql_query": {
               "label": "CQL 查询",
-              "description": "仅返回页面。类型过滤器只保留 `type=page`。\n避免排序和日期过滤器。`order by` 或 `lastModified` 会破坏 Onyx 自身的查询。 [CQL 参考](https://developer.atlassian.com/server/confluence/advanced-searching-using-cql/)",
+              "description": "仅返回页面。类型过滤器只保留 `type=page`。\n避免排序和日期过滤器。`order by` 或 `lastModified` 会破坏 Eclipse 自身的查询。 [CQL 参考](https://developer.atlassian.com/server/confluence/advanced-searching-using-cql/)",
               "testButton": {
                 "label": "测试查询"
               },
@@ -3134,7 +3134,7 @@
             },
             "everything": {
               "label": "索引该账户可读取的所有问题",
-              "description": "Onyx 会索引所选账户可读取的每个项目中的全部问题。如需缩小范围，请选择其他标签页。"
+              "description": "Eclipse 会索引所选账户可读取的每个项目中的全部问题。如需缩小范围，请选择其他标签页。"
             },
             "project_key": {
               "label": "项目键",
@@ -3166,7 +3166,7 @@
             },
             "requested_objects": {
               "label": "请求的对象",
-              "description": "指定要索引的 Salesforce 对象类型。如果不确定，请不要指定任何对象，Onyx 将默认按“Account”索引。\n\n提示：请使用对象名称的单数形式（例如使用“Opportunity”而不是“Opportunities”）。"
+              "description": "指定要索引的 Salesforce 对象类型。如果不确定，请不要指定任何对象，Eclipse 将默认按“Account”索引。\n\n提示：请使用对象名称的单数形式（例如使用“Opportunity”而不是“Opportunities”）。"
             },
             "custom_query_config": {
               "label": "自定义查询配置",
@@ -3179,7 +3179,7 @@
           "fields": {
             "sites": {
               "label": "站点",
-              "description": "- 如果未指定站点，将索引您组织中的所有站点（需要 `Sites.Read.All` 权限）。\n- 例如，指定 `https://onyxai.sharepoint.com/sites/support` 只会索引该站点。\n- 例如，指定 `https://onyxai.sharepoint.com/sites/support/subfolder` 只会索引该文件夹。\n- 如需索引用户的个人站点，请使用 [OneDrive 连接器]({docsAdminsPath}/connectors/official/onedrive)。\n- 目前，指定站点适用于使用英语、西班牙语或德语的 SharePoint 实例。如需支持其他语言，请联系 Onyx 团队。"
+              "description": "- 如果未指定站点，将索引您组织中的所有站点（需要 `Sites.Read.All` 权限）。\n- 例如，指定 `https://onyxai.sharepoint.com/sites/support` 只会索引该站点。\n- 例如，指定 `https://onyxai.sharepoint.com/sites/support/subfolder` 只会索引该文件夹。\n- 如需索引用户的个人站点，请使用 [OneDrive 连接器]({docsAdminsPath}/connectors/official/onedrive)。\n- 目前，指定站点适用于使用英语、西班牙语或德语的 SharePoint 实例。如需支持其他语言，请联系 Eclipse 团队。"
             },
             "include_site_documents": {
               "label": "索引文档",
@@ -3191,7 +3191,7 @@
             },
             "treat_sharing_link_as_public": {
               "label": "将共享链接视为公开",
-              "description": "启用后，带有共享链接（匿名或全组织范围）的文档将被视为公开（对所有 Onyx 用户可见）。禁用后，只有被明确分配角色的用户和群组才能查看该文档。"
+              "description": "启用后，带有共享链接（匿名或全组织范围）的文档将被视为公开（对所有 Eclipse 用户可见）。禁用后，只有被明确分配角色的用户和群组才能查看该文档。"
             },
             "excluded_sites": {
               "label": "排除的站点",
@@ -3260,7 +3260,7 @@
             },
             "mailbox_groups": {
               "label": "邮箱组",
-              "description": "Entra 组的显示名称或对象 ID。将索引每位成员的邮箱，包括嵌套组的成员，因此可将租户限定为使用 Onyx 的人员。需要 GroupMember.Read.All 应用程序权限。"
+              "description": "Entra 组的显示名称或对象 ID。将索引每位成员的邮箱，包括嵌套组的成员，因此可将租户限定为使用 Eclipse 的人员。需要 GroupMember.Read.All 应用程序权限。"
             },
             "include_attachments": {
               "description": "索引文件附件中的文本。内嵌图片、嵌套项目和云链接会被跳过。"
@@ -3322,7 +3322,7 @@
             },
             "everything_description": {
               "label": "索引该账户可读取的所有空间",
-              "description": "Onyx 会索引所选账户可读取的每个空间中的全部页面。如需缩小范围，请选择其他标签页。"
+              "description": "Eclipse 会索引所选账户可读取的每个空间中的全部页面。如需缩小范围，请选择其他标签页。"
             },
             "spaces": {
               "label": "空间 ID",
@@ -3533,7 +3533,7 @@
             },
             "permission_email_domains": {
               "label": "权限邮箱域名",
-              "description": "启用权限同步时，仅向邮箱属于这些域名之一（例如 `acme.com`）的 Zendesk 用户授予访问权限。当您的 Zendesk 账户中的用户（例如客户）远多于使用 Onyx 的人员时使用此选项。留空则向所有用户授予访问权限。"
+              "description": "启用权限同步时，仅向邮箱属于这些域名之一（例如 `acme.com`）的 Zendesk 用户授予访问权限。当您的 Zendesk 账户中的用户（例如客户）远多于使用 Eclipse 的人员时使用此选项。留空则向所有用户授予访问权限。"
             }
           }
         },
@@ -3564,7 +3564,7 @@
             },
             "endpoint_url": {
               "label": "端点 URL",
-              "description": "使用 Amazon S3 时请留空。对于 S3 兼容存储，请输入其 S3 API 的 URL（例如 https://s3.example.com）。Onyx 将存储桶作为此 URL 下的路径读取。"
+              "description": "使用 Amazon S3 时请留空。对于 S3 兼容存储，请输入其 S3 API 的 URL（例如 https://s3.example.com）。Eclipse 将存储桶作为此 URL 下的路径读取。"
             },
             "virtual_hosted_style": {
               "label": "虚拟托管样式",
@@ -3572,7 +3572,7 @@
             },
             "region_name": {
               "label": "区域",
-              "description": "存储桶所在的 AWS 区域（例如 us-east-1）。对于位于非默认分区（如 GovCloud，us-gov-west-1）的存储桶，此项为必填；否则将使用默认区域解析。设置端点 URL 时：Onyx 用于签署请求的区域。除非该存储要求特定区域，否则请留空。默认值为 us-east-1。"
+              "description": "存储桶所在的 AWS 区域（例如 us-east-1）。对于位于非默认分区（如 GovCloud，us-gov-west-1）的存储桶，此项为必填；否则将使用默认区域解析。设置端点 URL 时：Eclipse 用于签署请求的区域。除非该存储要求特定区域，否则请留空。默认值为 us-east-1。"
             },
             "bucket_type": {
               "label": "存储桶类型"
@@ -3613,11 +3613,11 @@
             },
             "share_permissions_confirmed": {
               "label": "已确认共享权限",
-              "description": "仅当共享权限向 Everyone 或 Authenticated Users 授予读取权限（若为 Domain Users，则须每个已启用的域用户都是其成员）且没有拒绝条目时才开启此项。可在文件服务器的“共享”→“高级共享”→“权限”中查看。Onyx 读取每个文件的 NTFS 权限。如果共享允许的用户更少（例如只允许人事组），Onyx 会向共享拒绝的用户显示其文件。当服务帐户是文件服务器的管理员时，Onyx 会自行读取共享权限并忽略此设置。"
+              "description": "仅当共享权限向 Everyone 或 Authenticated Users 授予读取权限（若为 Domain Users，则须每个已启用的域用户都是其成员）且没有拒绝条目时才开启此项。可在文件服务器的“共享”→“高级共享”→“权限”中查看。Eclipse 读取每个文件的 NTFS 权限。如果共享允许的用户更少（例如只允许人事组），Eclipse 会向共享拒绝的用户显示其文件。当服务帐户是文件服务器的管理员时，Eclipse 会自行读取共享权限并忽略此设置。"
             },
             "excluded_paths": {
               "label": "排除的文件夹",
-              "description": "要跳过的文件夹，以从共享根目录开始的路径填写，例如 Archive/2019。Onyx 不会为这些文件夹及其下级文件夹编制索引。"
+              "description": "要跳过的文件夹，以从共享根目录开始的路径填写，例如 Archive/2019。Eclipse 不会为这些文件夹及其下级文件夹编制索引。"
             },
             "require_encryption": {
               "label": "要求加密",
@@ -3633,7 +3633,7 @@
             },
             "email_attribute": {
               "label": "电子邮件属性",
-              "description": "保存用户登录 Onyx 所用电子邮件的 Active Directory 属性。权限同步用它将域用户与 Onyx 用户匹配。",
+              "description": "保存用户登录 Eclipse 所用电子邮件的 Active Directory 属性。权限同步用它将域用户与 Eclipse 用户匹配。",
               "options": {
                 "mail": "mail，其次 userPrincipalName",
                 "userPrincipalName": "仅 userPrincipalName"
@@ -3841,7 +3841,7 @@
             },
             "everything_description": {
               "label": "索引该令牌可读取的所有 Base",
-              "description": "Onyx 会查找并索引 API 令牌可读取的全部 Base 和表。如需缩小范围，请选择其他标签页。"
+              "description": "Eclipse 会查找并索引 API 令牌可读取的全部 Base 和表。如需缩小范围，请选择其他标签页。"
             },
             "airtable_url": {
               "label": "Airtable URL",
@@ -3881,7 +3881,7 @@
             },
             "everything": {
               "label": "索引该账户可读取的所有 Spot",
-              "description": "Onyx 会索引所选账户可读取的全部 Spot。如需缩小范围，请选择其他标签页。"
+              "description": "Eclipse 会索引所选账户可读取的全部 Spot。如需缩小范围，请选择其他标签页。"
             }
           }
         },
@@ -3906,7 +3906,7 @@
           "fields": {
             "ru_per_minute": {
               "label": "每分钟 RU",
-              "description": "此连接器可使用的 Microsoft 应用注册速率限制份额，单位为每分钟资源单位 (RU)。Microsoft 按许可证层级设置应用的限制，为每分钟 1,250 至 6,250 RU。留空则由 Onyx 学习该限制。[如何查找您的层级](https://docs.onyx.app/admins/connectors/official/microsoft-365/setup#rate-limits)",
+              "description": "此连接器可使用的 Microsoft 应用注册速率限制份额，单位为每分钟资源单位 (RU)。Microsoft 按许可证层级设置应用的限制，为每分钟 1,250 至 6,250 RU。留空则由 Eclipse 学习该限制。[如何查找您的层级](https://docs.onyx.app/admins/connectors/official/microsoft-365/setup#rate-limits)",
               "others": "此应用注册上的其他连接器：{connectors}。合计：每分钟 {total} RU。",
               "none": "此应用注册上没有其他连接器设置每分钟 RU。",
               "hidden": "{count, plural, other {# 个您无法查看的连接器}}",
@@ -4112,9 +4112,9 @@
         "azureDatalakeAccountKey": "在 Azure 门户中打开存储帐户,然后打开“安全性 + 网络”,再打开“访问密钥”。",
         "smbDomain": "可选。Active Directory 域的 NetBIOS 名称或 DNS 名称。如果是文件服务器的本地帐户，请留空。",
         "smbKerberosRealm": "Active Directory 域的 DNS 名称（大写），例如 CORP.EXAMPLE.COM。",
-        "smbKerberosKdc": "签发票据的域控制器的主机名。仅当 Onyx 主机的 Kerberos 设置 (/etc/krb5.conf) 已指定该领域的 KDC 时才留空。",
+        "smbKerberosKdc": "签发票据的域控制器的主机名。仅当 Eclipse 主机的 Kerberos 设置 (/etc/krb5.conf) 已指定该领域的 KDC 时才留空。",
         "smbLdapHost": "仅用于权限同步。域控制器的 DNS 名称，例如 dc01.corp.example.com。它必须与域控制器 TLS 证书中的名称一致。",
-        "smbLdapTls": "仅用于权限同步。Onyx 加密与域控制器之间连接的方式。默认值为 LDAPS。",
+        "smbLdapTls": "仅用于权限同步。Eclipse 加密与域控制器之间连接的方式。默认值为 LDAPS。",
         "smbLdapPort": "可选。LDAPS 的默认值为 636，StartTLS 的默认值为 389。",
         "smbLdapCaCert": "可选。为域控制器证书签名的内部证书颁发机构的 PEM 证书。留空则使用系统信任存储。",
         "outlineBaseUrl": "例如 https://app.getoutline.com，或你的自托管 URL。",
@@ -4708,7 +4708,7 @@
         "title": "导出日志"
       },
       "header": {
-        "description": "下载服务器日志文件的 zip 压缩包,以附加到 Onyx 支持工单中。"
+        "description": "下载服务器日志文件的 zip 压缩包,以附加到 Eclipse 支持工单中。"
       },
       "receipt": {
         "duplicateHost": {
@@ -5125,7 +5125,7 @@
         }
       },
       "tokenLimits": {
-        "disabledTooltip": "Token 速率限制仅在 [Onyx 企业版](/admin/billing) 中提供。"
+        "disabledTooltip": "Token 速率限制仅在 [Eclipse 企业版](/admin/billing) 中提供。"
       },
       "builtIn": {
         "admin": {
@@ -5506,7 +5506,7 @@
           "label": "或"
         },
         "quantizationOnly": {
-          "description": "仅更改了向量量化，因此 Onyx 会使用已存储的向量重建索引，无需重新嵌入。这比完整重新索引快得多。",
+          "description": "仅更改了向量量化，因此 Eclipse 会使用已存储的向量重建索引，无需重新嵌入。这比完整重新索引快得多。",
           "title": "将重建索引。"
         },
         "reindex": {
@@ -5518,7 +5518,7 @@
         }
       },
       "cloudDisabled": {
-        "tooltip": "此设置由 Onyx Cloud 管理。"
+        "tooltip": "此设置由 Eclipse Cloud 管理。"
       },
       "contextualModel": {
         "description": "此模型用于为分块生成上下文。",
@@ -5535,7 +5535,7 @@
       },
       "embeddingModel": {
         "cloudManaged": {
-          "title": "Embedding 模型和相关设置由 Onyx Cloud 管理。"
+          "title": "Embedding 模型和相关设置由 Eclipse Cloud 管理。"
         },
         "description": "{appName} 使用此模型对文档进行编码，以供搜索和检索。",
         "title": "Embedding 模型"
@@ -5684,7 +5684,7 @@
         }
       },
       "modelPicker": {
-        "cpuEstimateHint": "CPU 速度为估计值，会因硬件和文档大小而异。RAM 建议适用于一个已加载模型，并非整个 Onyx 系统的内存要求。重新索引时请预留更多内存。",
+        "cpuEstimateHint": "CPU 速度为估计值，会因硬件和文档大小而异。RAM 建议适用于一个已加载模型，并非整个 Eclipse 系统的内存要求。重新索引时请预留更多内存。",
         "addCustomModel": {
           "label": "添加自定义模型"
         },
@@ -5751,7 +5751,7 @@
         },
         "copyTitle": "正在重建索引…",
         "description": {
-          "copy": "Onyx 正在使用已存储的向量重建索引，无需重新嵌入。这比重新嵌入快得多。",
+          "copy": "Eclipse 正在使用已存储的向量重建索引，无需重新嵌入。这比重新嵌入快得多。",
           "withModel": "随着重新索引的进行，新的 embedding 设置（**{model}**）正在生效。这可能需要**数小时或数天**，具体取决于语料库规模。",
           "withoutModel": "随着重新索引的进行，新的 embedding 设置正在生效。这可能需要**数小时或数天**，具体取决于语料库规模。"
         },
@@ -6245,7 +6245,7 @@
             "displayNamePlaceholder": "显示名称",
             "inputTypePlaceholder": "输入类型",
             "inputTypeCatalog": {
-              "tooltip": "已知模型的输入类型由 Onyx 的模型列表设置。"
+              "tooltip": "已知模型的输入类型由 Eclipse 的模型列表设置。"
             },
             "maxTokensPlaceholder": "默认",
             "namePlaceholder": "模型名称",
@@ -6717,7 +6717,7 @@
         },
         "requestSentBody": "您的加入请求已发送。在等待 {domain} 管理员批准期间，您可以先以自己的团队身份浏览体验。",
         "tryOnyxButton": {
-          "label": "等待期间先试用 Onyx"
+          "label": "等待期间先试用 Eclipse"
         }
       },
       "newTenant": {
@@ -7412,17 +7412,17 @@
       "auditLogs": {
         "section": {
           "title": "审计日志与 SIEM",
-          "description": "Onyx 将审计事件以 JSON 行的形式写入其日志。您的日志采集器会将其发送到您的 SIEM。[设置 SIEM 转发]({url})。"
+          "description": "Eclipse 将审计事件以 JSON 行的形式写入其日志。您的日志采集器会将其发送到您的 SIEM。[设置 SIEM 转发]({url})。"
         },
         "status": {
           "title": "审计流状态",
-          "description": "Onyx 写入的事件。Onyx 无法看到您的日志采集器或 SIEM，因此请确认事件已到达那里。",
+          "description": "Eclipse 写入的事件。Eclipse 无法看到您的日志采集器或 SIEM，因此请确认事件已到达那里。",
           "loadFailed": {
             "title": "无法加载审计流状态",
             "description": "请重新加载页面后重试。"
           },
           "notEnabled": {
-            "title": "Onyx 未写入审计事件",
+            "title": "Eclipse 未写入审计事件",
             "description": "审计流需要 Enterprise 许可证。"
           },
           "logFormat": {
@@ -7464,7 +7464,7 @@
           },
           "credential_access": {
             "title": "凭据访问",
-            "description": "已存储凭据的解密。对于同一凭据和用户，Onyx 可能不会记录 10 分钟内的重复解密。"
+            "description": "已存储凭据的解密。对于同一凭据和用户，Eclipse 可能不会记录 10 分钟内的重复解密。"
           },
           "data_export": {
             "title": "数据导出",
@@ -7705,7 +7705,7 @@
         }
       },
       "liteModeNotice": {
-        "description": "此部署运行的是 Onyx Lite，它没有向量数据库，因此连接器和文档索引均已禁用，不会索引任何内容。要连接数据源并索引文档，请以**标准模式**部署 Onyx。请查看[部署指南]({docsUrl})开始使用。",
+        "description": "此部署运行的是 Eclipse Lite，它没有向量数据库，因此连接器和文档索引均已禁用，不会索引任何内容。要连接数据源并索引文档，请以**标准模式**部署 Eclipse。请查看[部署指南]({docsUrl})开始使用。",
         "title": "Lite 模式下无法使用索引功能"
       },
       "providerCard": {
@@ -7738,10 +7738,10 @@
     "slackBots": {
       "channelConfig": {
         "createError": {
-          "toast": "创建 OnyxBot 配置出错 - {error}"
+          "toast": "创建 EclipseBot 配置出错 - {error}"
         },
         "updateError": {
-          "toast": "更新 OnyxBot 配置出错 - {error}"
+          "toast": "更新 EclipseBot 配置出错 - {error}"
         }
       },
       "channels": {
@@ -7859,16 +7859,16 @@
         },
         "disableDefault": {
           "label": "禁用默认配置",
-          "warning": "警告：禁用默认配置后，OnyxBot 只会在明确配置过的 Slack 频道中回复。此外，OnyxBot 也不会回复私信。"
+          "warning": "警告：禁用默认配置后，EclipseBot 只会在明确配置过的 Slack 频道中回复。此外，EclipseBot 也不会回复私信。"
         },
         "documentSets": {
           "autoSyncedDisabled": {
-            "tooltip": "无法使用此文档集，因为它包含启用了权限自动同步的连接器。OnyxBot 在此频道中的回复对所有 Slack 用户可见，因此沿用提问者的权限可能会意外泄露私密信息。"
+            "tooltip": "无法使用此文档集，因为它包含启用了权限自动同步的连接器。EclipseBot 在此频道中的回复对所有 Slack 用户可见，因此沿用提问者的权限可能会意外泄露私密信息。"
           },
           "autoSyncedNote": {
             "text": "以下文档集无法附加，因为它们包含自动同步的文档："
           },
-          "description": "选择 OnyxBot 在 Slack 中回答问题时使用的文档集。",
+          "description": "选择 EclipseBot 在 Slack 中回答问题时使用的文档集。",
           "hideUnselectableButton": {
             "label": "隐藏不可选的文档集"
           },
@@ -7893,12 +7893,12 @@
         },
         "isEphemeral": {
           "label": "以私密（临时）消息回复用户",
-          "tooltip": "启用后，OnyxBot 只会以私密（临时）消息回复该用户。如果您在上面还选择了“搜索”智能体，启用此选项后，该用户的私有文档也可用于其查询。"
+          "tooltip": "启用后，EclipseBot 只会以私密（临时）消息回复该用户。如果您在上面还选择了“搜索”智能体，启用此选项后，该用户的私有文档也可用于其查询。"
         },
         "knowledgeSource": {
           "allPublic": {
             "label": "所有组织范围的知识",
-            "sublabel": "让 OnyxBot 基于所有组织范围连接器中的信息进行回复"
+            "sublabel": "让 EclipseBot 基于所有组织范围连接器中的信息进行回复"
           },
           "documentSets": {
             "label": "指定文档集",
@@ -7915,7 +7915,7 @@
           }
         },
         "nonSearchAgent": {
-          "description": "选择 OnyxBot 在 Slack 中回答问题时使用的非搜索智能体。"
+          "description": "选择 EclipseBot 在 Slack 中回答问题时使用的非搜索智能体。"
         },
         "privacyAlert": {
           "connectors": {
@@ -7926,29 +7926,29 @@
         },
         "questionmarkPrefilter": {
           "label": "仅回复提问",
-          "tooltip": "启用后，OnyxBot 只会回复包含问号的消息"
+          "tooltip": "启用后，EclipseBot 只会回复包含问号的消息"
         },
         "removedDocumentSets": {
           "toast": "我们已从您的选择中移除了一个或多个文档集，因为它们不再有效。请检查并更新您的配置。"
         },
         "requireTagInThreads": {
-          "label": "在线程中需要 @OnyxBot",
-          "tooltip": "如果启用，在 OnyxBot 已回答的线程中回复时需要提及它。否则，OnyxBot 会阅读其线程中的每条回复，并回答发给它的回复。对私密回答的回复始终需要提及它。"
+          "label": "在线程中需要 @EclipseBot",
+          "tooltip": "如果启用，在 EclipseBot 已回答的线程中回复时需要提及它。否则，EclipseBot 会阅读其线程中的每条回复，并回答发给它的回复。对私密回答的回复始终需要提及它。"
         },
         "respondMemberGroupList": {
           "disabled": {
             "tooltip": "启用“以私密（临时）消息回复用户”时不可用，因为临时回复只针对单个用户。"
           },
           "label": "（可选）仅回复特定用户/用户组",
-          "subtext": "如果指定，则只有这些用户/用户组可以在此频道中调用 OnyxBot，且回复仅对他们可见。"
+          "subtext": "如果指定，则只有这些用户/用户组可以在此频道中调用 EclipseBot，且回复仅对他们可见。"
         },
         "respondTagOnly": {
-          "label": "仅回复 @OnyxBot",
-          "tooltip": "启用后，OnyxBot 只会在被直接提及时回复"
+          "label": "仅回复 @EclipseBot",
+          "tooltip": "启用后，EclipseBot 只会在被直接提及时回复"
         },
         "respondToBots": {
           "label": "回复机器人消息",
-          "tooltip": "未启用时，OnyxBot 将始终忽略来自机器人的消息"
+          "tooltip": "未启用时，EclipseBot 将始终忽略来自机器人的消息"
         },
         "responseType": {
           "detailed": {
@@ -7958,10 +7958,10 @@
           "standard": {
             "label": "标准"
           },
-          "tooltip": "控制 OnyxBot 回复的格式。"
+          "tooltip": "控制 EclipseBot 回复的格式。"
         },
         "searchAgent": {
-          "description": "选择 OnyxBot 在 Slack 中回答问题时使用的搜索智能体。"
+          "description": "选择 EclipseBot 在 Slack 中回答问题时使用的搜索智能体。"
         },
         "searchConfig": {
           "section": {
@@ -7977,7 +7977,7 @@
           "section": {
             "prompt": "配置“仍需帮助”按钮"
           },
-          "tooltip": "OnyxBot 的回复底部将包含一个按钮，询问用户是否仍需帮助。"
+          "tooltip": "EclipseBot 的回复底部将包含一个按钮，询问用户是否仍需帮助。"
         },
         "syncEnabledAgents": {
           "hideButton": {
@@ -7998,17 +7998,17 @@
       },
       "intro": {
         "autoAnswer": {
-          "item": "设置 OnyxBot，让它在特定频道中自动回答问题。"
+          "item": "设置 EclipseBot，让它在特定频道中自动回答问题。"
         },
         "description": "设置连接到 {appName} 的 Slack 机器人。设置完成后，您可以直接在 Slack 中向 {appName} 提问。此外，您还可以：",
         "directMessage": {
-          "item": "像在 Web 界面中一样，直接给 OnyxBot 发消息进行搜索。"
+          "item": "像在 Web 界面中一样，直接给 EclipseBot 发消息进行搜索。"
         },
         "docsPrompt": {
-          "text": "请按照 Onyx 文档中的<link>指南</link>开始使用！"
+          "text": "请按照 Eclipse 文档中的<link>指南</link>开始使用！"
         },
         "documentSets": {
-          "item": "根据提问所在的频道，选择 OnyxBot 应基于哪些文档集回答。"
+          "item": "根据提问所在的频道，选择 EclipseBot 应基于哪些文档集回答。"
         }
       },
       "list": {
@@ -8026,7 +8026,7 @@
       },
       "newChannel": {
         "header": {
-          "title": "为 Slack 频道配置 OnyxBot"
+          "title": "为 Slack 频道配置 EclipseBot"
         }
       },
       "table": {
@@ -8561,7 +8561,7 @@
         "label": "首次访问弹窗通知"
       },
       "appName": {
-        "description": "此名称将在整个应用中显示,并替换界面中的\"Onyx\"。",
+        "description": "此名称将在整个应用中显示,并替换界面中的\"Eclipse\"。",
         "label": "应用显示名称"
       },
       "chatFooter": {
@@ -8573,7 +8573,7 @@
       },
       "colors": {
         "accent": {
-          "description": "填充按钮和徽标，并为链接和选中项着色。Onyx 会在需要时调亮或调暗，以保持可读。",
+          "description": "填充按钮和徽标，并为链接和选中项着色。Eclipse 会在需要时调亮或调暗，以保持可读。",
           "label": "强调色"
         },
         "base": {
@@ -8612,7 +8612,7 @@
         "label": "问候语"
       },
       "helpLink": {
-        "description": "除 Onyx 文档外,在用户菜单中添加自定义帮助链接。",
+        "description": "除 Eclipse 文档外,在用户菜单中添加自定义帮助链接。",
         "enterpriseTooltip": "自定义帮助链接是企业版套餐的功能。",
         "label": "自定义帮助链接"
       },
@@ -8764,7 +8764,7 @@
             "project": {
               "label": "项目名称",
               "description": "记录跟踪数据的 Braintrust 项目名称。",
-              "placeholder": "Onyx"
+              "placeholder": "Eclipse"
             },
             "apiUrl": {
               "label": "API URL",
@@ -8879,8 +8879,8 @@
         }
       },
       "playgroundNote": {
-        "title": "playground 的模型费用由 Onyx 承担",
-        "description": "支出显示你团队的使用量在这些模型上的成本。在你自己的 Onyx 中，你可以按成员和组设定预算。"
+        "title": "playground 的模型费用由 Eclipse 承担",
+        "description": "支出显示你团队的使用量在这些模型上的成本。在你自己的 Eclipse 中，你可以按成员和组设定预算。"
       },
       "tabs": {
         "usage": {
@@ -9744,7 +9744,7 @@
       },
       "pendingBackfills": {
         "title": "待处理的回填",
-        "description": "某次编辑或 Onyx 之后在数据源中发现的项目请求了这些运行。每项会保留在此，直到其运行成功。",
+        "description": "某次编辑或 Eclipse 之后在数据源中发现的项目请求了这些运行。每项会保留在此，直到其运行成功。",
         "window": "{start} 至 {end}",
         "windowFromStart": "截至 {end} 的全部内容",
         "waiting": "等待运行。",
@@ -9918,7 +9918,7 @@
             }
           },
           "alert": {
-            "description": "Onyx 在每个重置周期内通知管理员一次；对于组上限，也会通知该组的管理者。使用不会停止。"
+            "description": "Eclipse 在每个重置周期内通知管理员一次；对于组上限，也会通知该组的管理者。使用不会停止。"
           }
         },
         "errors": {
@@ -9926,7 +9926,7 @@
           "duplicate": "这些模型和此重置周期已有上限。",
           "costOutOfRange": "请将费用设置为大于 0 美元。",
           "tokensOutOfRange": "请将令牌限额设置在 1K 到 1 万亿令牌之间。",
-          "unpriced": "Onyx 没有 {models} 的价格，因此用量永远不会达到费用上限。请在[默认模型](/admin/default-models)中设置价格覆盖，或改用令牌上限。"
+          "unpriced": "Eclipse 没有 {models} 的价格，因此用量永远不会达到费用上限。请在[默认模型](/admin/default-models)中设置价格覆盖，或改用令牌上限。"
         }
       },
       "addMenu": {
@@ -9961,7 +9961,7 @@
       "loadFailed": "无法加载集成。",
       "add": {
         "personal": "{share, select, yes {只有您可以使用。您可以稍后共享。} other {只有您可以使用。}}",
-        "personalDescription": "{flow, select, mcp_server {通过 URL 连接远程 MCP 服务器。} other {连接 REST 或 GraphQL API。Onyx 会从 URL 或规范中找到端点。}}{share, select, yes {只有您可以使用。您可以稍后共享。} other {只有您可以使用。}}",
+        "personalDescription": "{flow, select, mcp_server {通过 URL 连接远程 MCP 服务器。} other {连接 REST 或 GraphQL API。Eclipse 会从 URL 或规范中找到端点。}}{share, select, yes {只有您可以使用。您可以稍后共享。} other {只有您可以使用。}}",
         "label": "添加",
         "created": "已添加 {name}。",
         "createFailed": "无法添加集成。",
@@ -9982,7 +9982,7 @@
           },
           "probe": {
             "authUnknown": "该服务器需要登录。请添加 API 密钥请求头或 OAuth。",
-            "unreachable": "Onyx 无法访问此服务器。请检查 URL。",
+            "unreachable": "Eclipse 无法访问此服务器。请检查 URL。",
             "forbidden": "只有管理员可以在添加前检查此服务器。您仍然可以添加它。",
             "forbiddenCannotAdd": "只有管理员可以检查此服务器。您无法添加集成。请联系您的管理员。"
           },
@@ -9998,14 +9998,14 @@
         "rest": {
           "import": {
             "title": "导入规范",
-            "description": "上传或粘贴 JSON 或 YAML 格式的 OpenAPI 规范，或从 URL 导入。Onyx 会填写基础 URL，并为每个操作生成一个端点。",
+            "description": "上传或粘贴 JSON 或 YAML 格式的 OpenAPI 规范，或从 URL 导入。Eclipse 会填写基础 URL，并为每个操作生成一个端点。",
             "upload": "上传或粘贴规范",
             "url": "规范 URL",
             "urlPlaceholder": "https://api.example.com/openapi.json",
             "submit": "导入",
             "done": "{count, plural, other {已导入 # 个端点。}}",
             "failed": "无法导入规范。",
-            "noActions": "Onyx 跳过了规范中的所有操作，因此当前端点保持不变。请使用其他规范。",
+            "noActions": "Eclipse 跳过了规范中的所有操作，因此当前端点保持不变。请使用其他规范。",
             "chosenTitle": "OpenAPI 规范",
             "replace": "替换"
           },
@@ -10013,7 +10013,7 @@
             "title": "基础 URL",
             "placeholder": "https://api.example.com",
             "required": "请添加基础 URL。",
-            "guessed": "Onyx 推测了此 URL。请检查。",
+            "guessed": "Eclipse 推测了此 URL。请检查。",
             "variable": "将 {variable} 替换为实际值。"
           },
           "endpoints": {
@@ -10048,9 +10048,9 @@
             "description": "粘贴 GraphQL SDL 架构、上传 .graphql 文件，或从端点加载。每个查询和变更都会成为一个操作。",
             "upload": "上传 .graphql 文件",
             "required": "请添加架构。",
-            "needsKey": "Onyx 需要密钥才能读取架构。请上传架构，或现在添加一个密钥来读取它。",
-            "needsSharedKey": "Onyx 需要密钥才能读取架构。请上传架构，或选择“{option}”来读取它。",
-            "needsOwnKey": "Onyx 需要密钥才能读取架构。请上传架构，或添加你的 API 密钥来读取它。"
+            "needsKey": "Eclipse 需要密钥才能读取架构。请上传架构，或现在添加一个密钥来读取它。",
+            "needsSharedKey": "Eclipse 需要密钥才能读取架构。请上传架构，或选择“{option}”来读取它。",
+            "needsOwnKey": "Eclipse 需要密钥才能读取架构。请上传架构，或添加你的 API 密钥来读取它。"
           },
           "introspect": {
             "submit": "从端点加载",
@@ -10062,7 +10062,7 @@
           "mcpServer": "MCP 服务器",
           "customApi": "自定义 API",
           "browse": "浏览目录",
-          "browseDescription": "设置 Onyx 已支持的应用，例如 GitHub 或 Slack。"
+          "browseDescription": "设置 Eclipse 已支持的应用，例如 GitHub 或 Slack。"
         },
         "modal": {
           "mcp_server": {
@@ -10071,7 +10071,7 @@
           },
           "api": {
             "title": "添加自定义 API",
-            "description": "连接 REST 或 GraphQL API。Onyx 会从 URL 或规范中找到端点。"
+            "description": "连接 REST 或 GraphQL API。Eclipse 会从 URL 或规范中找到端点。"
           }
         },
         "api": {
@@ -10090,19 +10090,19 @@
           "failed": "无法读取规范。",
           "specError": "无法添加该规范：{detail}",
           "tooLarge": "文件大于 5 MB。",
-          "checkFailed": "Onyx 无法检查该 URL。请重试。",
-          "noActions": "Onyx 跳过了规范中的所有操作，因此没有可用的操作。请使用其他规范，或移除规范并输入 API 基础 URL 以手动添加端点。"
+          "checkFailed": "Eclipse 无法检查该 URL。请重试。",
+          "noActions": "Eclipse 跳过了规范中的所有操作，因此没有可用的操作。请使用其他规范，或移除规范并输入 API 基础 URL 以手动添加端点。"
         },
         "detected": {
           "skippedTitle": "已跳过的端点",
           "rest": "没有规范的 REST API。请在下方添加端点。",
-          "restUnreachable": "Onyx 无法访问此 URL。请在下方添加端点。",
+          "restUnreachable": "Eclipse 无法访问此 URL。请在下方添加端点。",
           "restBlocked": "{detail} 请在下方添加端点。",
-          "restTooLarge": "Onyx 无法检查该 URL 是否有规范：{detail} 你仍然可以将其添加为没有规范的 REST API，或上传更小的规范文件。请在下方添加端点。",
-          "notFound": "Onyx 在此 URL 未找到 API。请检查。",
+          "restTooLarge": "Eclipse 无法检查该 URL 是否有规范：{detail} 你仍然可以将其添加为没有规范的 REST API，或上传更小的规范文件。请在下方添加端点。",
+          "notFound": "Eclipse 在此 URL 未找到 API。请检查。",
           "addByHand": "手动添加端点",
-          "unreachable": "Onyx 无法访问此 URL。请检查。",
-          "restNotFound": "Onyx 在此 URL 未找到 API 规范。请在下方添加端点。",
+          "unreachable": "Eclipse 无法访问此 URL。请检查。",
+          "restNotFound": "Eclipse 在此 URL 未找到 API 规范。请在下方添加端点。",
           "tryAgain": "重试",
           "graphqlNeedsKey": "这似乎是需要密钥的 GraphQL API。请添加密钥，或上传架构。",
           "skipped": "已跳过 {count} 个"
@@ -10148,20 +10148,20 @@
         "openapi": "自定义 API (REST)",
         "graphql": "自定义 API (GraphQL)"
       },
-      "signInSummary": "{mode, select, none {无需登录} shared {{method, select, oauth2 {OAuth · 组织共用一个帐户} client_credentials {OAuth · 机器对机器} api_key {API 密钥 · 所有人共用一个密钥} onyx_login {透传（Onyx 登录）} managed {由 Onyx 管理} other {组织共用一个帐户}}} individual {{method, select, oauth2 {OAuth · 每位用户登录} api_key {API 密钥 · 每位用户添加自己的密钥} onyx_login {透传（Onyx 登录）} managed {由 Onyx 管理} other {每位用户}}} other {未知}}",
+      "signInSummary": "{mode, select, none {无需登录} shared {{method, select, oauth2 {OAuth · 组织共用一个帐户} client_credentials {OAuth · 机器对机器} api_key {API 密钥 · 所有人共用一个密钥} onyx_login {透传（Eclipse 登录）} managed {由 Eclipse 管理} other {组织共用一个帐户}}} individual {{method, select, oauth2 {OAuth · 每位用户登录} api_key {API 密钥 · 每位用户添加自己的密钥} onyx_login {透传（Eclipse 登录）} managed {由 Eclipse 管理} other {每位用户}}} other {未知}}",
       "signIn": {
         "title": "登录",
         "method": {
           "title": "登录方式",
-          "option": "{method, select, none {无需登录} api_key {API 密钥} oauth {OAuth} onyx_login {透传（Onyx 登录）} other {}}",
-          "description": "{method, select, none {Onyx 不带凭据调用该服务。} api_key {Onyx 在请求头中发送 API 密钥。} oauth {Onyx 从服务的登录服务器获取访问令牌。} onyx_login {Onyx 转发每位用户的 Onyx 登录令牌。需要 Google 或 OIDC 登录。} other {}}",
-          "personalDescription": "{method, select, none {Onyx 不使用凭据调用该服务。} api_key {现在粘贴你自己的密钥。Onyx 只为你使用它。} oauth {添加后，你用自己的账户登录。} other {}}",
-          "personalSavedDescription": "{method, select, none {Onyx 不使用凭据调用该服务。} api_key {先保存，然后用您的密钥连接。} oauth {先保存，然后用您的账户登录。} other {}}"
+          "option": "{method, select, none {无需登录} api_key {API 密钥} oauth {OAuth} onyx_login {透传（Eclipse 登录）} other {}}",
+          "description": "{method, select, none {Eclipse 不带凭据调用该服务。} api_key {Eclipse 在请求头中发送 API 密钥。} oauth {Eclipse 从服务的登录服务器获取访问令牌。} onyx_login {Eclipse 转发每位用户的 Eclipse 登录令牌。需要 Google 或 OIDC 登录。} other {}}",
+          "personalDescription": "{method, select, none {Eclipse 不使用凭据调用该服务。} api_key {现在粘贴你自己的密钥。Eclipse 只为你使用它。} oauth {添加后，你用自己的账户登录。} other {}}",
+          "personalSavedDescription": "{method, select, none {Eclipse 不使用凭据调用该服务。} api_key {先保存，然后用您的密钥连接。} oauth {先保存，然后用您的账户登录。} other {}}"
         },
         "account": {
           "title": "连接身份",
           "option": "{account, select, api_shared {组织} api_individual {每位用户} individual {每位用户} shared {组织} machine {机器对机器} other {}}",
-          "description": "{account, select, api_shared {你现在粘贴一个密钥。所有人都使用它。} api_individual {每位用户在连接时输入密钥。} individual {每位用户连接自己的帐户。} shared {你登录一次。所有人都使用该帐户。} machine {Onyx 使用客户端 ID 和密钥获取自己的令牌。} other {}}"
+          "description": "{account, select, api_shared {你现在粘贴一个密钥。所有人都使用它。} api_individual {每位用户在连接时输入密钥。} individual {每位用户连接自己的帐户。} shared {你登录一次。所有人都使用该帐户。} machine {Eclipse 使用客户端 ID 和密钥获取自己的令牌。} other {}}"
         },
         "header": {
           "name": {
@@ -10182,10 +10182,10 @@
         "oauth": {
           "providerMode": {
             "title": "OAuth 客户端",
-            "option": "{mode, select, discovery {自动注册} own {输入客户端 ID 和密钥} manual {输入全部详细信息} onyx {Onyx 的客户端} other {}}",
-            "optionDescription": "{mode, select, discovery {Onyx 会自动向服务器注册。你无需输入任何内容。} own {使用你在提供商控制台中创建的客户端。Onyx 从服务器读取端点。} manual {对于不发布 OAuth 设置的服务器，请自行输入客户端和端点。} onyx {Onyx 使用自己的 OAuth 应用登录。} other {}}",
+            "option": "{mode, select, discovery {自动注册} own {输入客户端 ID 和密钥} manual {输入全部详细信息} onyx {Eclipse 的客户端} other {}}",
+            "optionDescription": "{mode, select, discovery {Eclipse 会自动向服务器注册。你无需输入任何内容。} own {使用你在提供商控制台中创建的客户端。Eclipse 从服务器读取端点。} manual {对于不发布 OAuth 设置的服务器，请自行输入客户端和端点。} onyx {Eclipse 使用自己的 OAuth 应用登录。} other {}}",
             "unsupported": "此服务器不支持自动注册客户端。",
-            "noAnswer": "登录服务器没有响应，因此 Onyx 无法读取其 OAuth 设置。请输入全部详细信息。"
+            "noAnswer": "登录服务器没有响应，因此 Eclipse 无法读取其 OAuth 设置。请输入全部详细信息。"
           },
           "authorizationUrl": "授权 URL",
           "tokenUrl": "令牌 URL",
@@ -10235,7 +10235,7 @@
           "delete": {
             "label": "删除",
             "confirmTitle": "删除 {name}？",
-            "confirmDescription": "Onyx 会移除该集成及其连接和操作设置，并将其从每个智能体和自动化中移除。此操作无法撤销。",
+            "confirmDescription": "Eclipse 会移除该集成及其连接和操作设置，并将其从每个智能体和自动化中移除。此操作无法撤销。",
             "confirm": "删除"
           },
           "deleted": "已删除 {name}。",
@@ -10264,19 +10264,19 @@
         "configuration": {
           "readOnly": "您可以查看此集成，但无法更改。",
           "connection": {
-            "transportNote": "更改后，Onyx 会重新加载工具。"
+            "transportNote": "更改后，Eclipse 会重新加载工具。"
           },
           "signIn": {
             "description": "如果更改登录方式、客户端、URL 或权限范围，每个用户都必须重新连接。",
-            "clientCredentialsDescription": "保存登录设置的更改后，Onyx 会获取新的令牌。用户无需连接。",
+            "clientCredentialsDescription": "保存登录设置的更改后，Eclipse 会获取新的令牌。用户无需连接。",
             "ownDescription": "如果你更改登录方式、客户端、URL 或范围，你必须重新连接。",
             "ownSavedConnect": "{method, select, api_key {已保存。现在请用您的密钥连接。} other {已保存。现在请用您的账户登录。}}",
             "confirm": {
               "title": "更改登录方式？",
-              "description": "{target, select, shared {之后用户将使用一个组织账户。请在保存后连接该账户；在此之前，任何人都无法使用 {name}。} api_shared {之后用户将使用一个组织密钥。保存时 Onyx 会连接该密钥。} machine {之后 Onyx 将自行登录 {name}。无需任何人连接。} none {之后 Onyx 将在不登录的情况下调用 {name}。无需任何人连接。} onyx_login {之后每位用户将使用自己的 Onyx 登录。无需任何人连接。} other {每位用户必须重新连接 {name} 后才能使用。}}",
+              "description": "{target, select, shared {之后用户将使用一个组织账户。请在保存后连接该账户；在此之前，任何人都无法使用 {name}。} api_shared {之后用户将使用一个组织密钥。保存时 Eclipse 会连接该密钥。} machine {之后 Eclipse 将自行登录 {name}。无需任何人连接。} none {之后 Eclipse 将在不登录的情况下调用 {name}。无需任何人连接。} onyx_login {之后每位用户将使用自己的 Eclipse 登录。无需任何人连接。} other {每位用户必须重新连接 {name} 后才能使用。}}",
               "submit": "更改登录方式",
-              "ownDescription": "Onyx 会断开您的 {name} 账户。保存后请重新连接。",
-              "ownNoSignIn": "Onyx 会删除您保存的密钥或登录。然后它会在不登录的情况下调用 {name}。"
+              "ownDescription": "Eclipse 会断开您的 {name} 账户。保存后请重新连接。",
+              "ownNoSignIn": "Eclipse 会删除您保存的密钥或登录。然后它会在不登录的情况下调用 {name}。"
             }
           },
           "save": "保存",
@@ -10315,12 +10315,12 @@
             "unset": "未设置。每个操作使用自己的默认值。",
             "clear": "清除"
           },
-          "alwaysAsks": "对于不匹配任何其他操作的每个请求，Onyx 都会先询问。您无法设置为允许。",
+          "alwaysAsks": "对于不匹配任何其他操作的每个请求，Eclipse 都会先询问。您无法设置为允许。",
           "useDefaults": "使用默认值",
           "empty": "此集成没有操作。",
           "connectFirst": {
             "title": "请先连接服务器",
-            "description": "MCP 服务器连接后，Onyx 才会加载其操作。",
+            "description": "MCP 服务器连接后，Eclipse 才会加载其操作。",
             "open": "打开配置",
             "individualTitle": "连接你的账户以查看其操作。"
           },
@@ -10352,7 +10352,7 @@
           }
         },
         "testActionPassed": "测试调用成功。",
-        "testResult": "{outcome, select, passed {已连接。{count, plural, other {# 个操作}}已就绪。} failed {{status, select, none {测试调用失败。} other {测试调用失败，HTTP {status}。}}} not_connected {连接你的帐户以测试此集成。} other {Onyx 未找到可测试的操作。Onyx 只能测试无需输入的只读操作。}}",
+        "testResult": "{outcome, select, passed {已连接。{count, plural, other {# 个操作}}已就绪。} failed {{status, select, none {测试调用失败。} other {测试调用失败，HTTP {status}。}}} not_connected {连接你的帐户以测试此集成。} other {Eclipse 未找到可测试的操作。Eclipse 只能测试无需输入的只读操作。}}",
         "testRun": "测试",
         "testConnection": "测试连接",
         "myAccount": {
@@ -10388,8 +10388,8 @@
       "select": "选择 {name}",
       "selectReason": {
         "notManaged": "您只能删除您管理的集成。",
-        "onyxProvided": "此应用由 Onyx 提供，因此无法删除。",
-        "catalogEntry": "这是 Onyx 目录中的条目，不是集成。"
+        "onyxProvided": "此应用由 Eclipse 提供，因此无法删除。",
+        "catalogEntry": "这是 Eclipse 目录中的条目，不是集成。"
       },
       "access": {
         "title": "访问权限",
@@ -10417,12 +10417,12 @@
         "setUp": "设置",
         "setUpLabel": "设置 {name}",
         "title": "设置 {name}",
-        "loadFailed": "无法加载 Onyx 目录。",
+        "loadFailed": "无法加载 Eclipse 目录。",
         "retry": "重试",
-        "notFound": "Onyx 目录中没有此条目。",
-        "cannotSetUp": "你无法从 Onyx 目录设置集成。",
+        "notFound": "Eclipse 目录中没有此条目。",
+        "cannotSetUp": "你无法从 Eclipse 目录设置集成。",
         "askAdmin": "{name} 需要由管理员注册的 OAuth 应用。请让管理员进行设置。",
-        "ownSignIn": "Onyx 会在新标签页中打开 {name}。您使用自己的 {name} 帐户登录并批准访问。",
+        "ownSignIn": "Eclipse 会在新标签页中打开 {name}。您使用自己的 {name} 帐户登录并批准访问。",
         "steps": {
           "title": "创建 OAuth 应用",
           "description": "在供应商控制台中完成这些步骤，然后输入客户端。",
@@ -10432,8 +10432,8 @@
           "enableCommand": "启用 API 的命令",
           "copyEnableCommand": "复制命令",
           "beforeConnectTitle": "在用户连接之前",
-          "beforeConnectDescription": "如果您的 {name} 工作区只允许已批准的应用，工作区管理员或所有者需要批准 Onyx。",
-          "scopes": "Onyx 将请求的范围",
+          "beforeConnectDescription": "如果您的 {name} 工作区只允许已批准的应用，工作区管理员或所有者需要批准 Eclipse。",
+          "scopes": "Eclipse 将请求的范围",
           "copyScopes": "复制范围",
           "scopesLoading": "正在从供应商读取范围...",
           "scopesFailed": "无法从供应商读取范围。请重新加载页面后重试。",
@@ -10466,7 +10466,7 @@
     },
     "serviceStatus": {
       "page": {
-        "description": "Onyx 实例当前的资源使用情况和搜索集群健康状况",
+        "description": "Eclipse 实例当前的资源使用情况和搜索集群健康状况",
         "refresh": "刷新",
         "refreshFailed": "无法刷新集群状态。页面显示的是上一次的结果。",
         "loadFailed": "无法读取搜索集群状态。请检查 OpenSearch 是否可以访问。"
@@ -11144,7 +11144,7 @@
         "label": "创建新组织"
       },
       "createTeamOption": {
-        "text": "创建新的 Onyx 团队"
+        "text": "创建新的 Eclipse 团队"
       },
       "differentEmailPrompt": {
         "text": "拥有使用其他邮箱的账户？"
@@ -11153,10 +11153,10 @@
         "title": "未找到账户"
       },
       "inviteOption": {
-        "text": "受邀加入现有的 Onyx 团队"
+        "text": "受邀加入现有的 Eclipse 团队"
       },
       "notFound": {
-        "description": "我们在记录中找不到您的账户。要访问 Onyx，您需要执行以下操作之一："
+        "description": "我们在记录中找不到您的账户。要访问 Eclipse，您需要执行以下操作之一："
       },
       "signInLink": {
         "label": "登录"
@@ -11231,11 +11231,11 @@
         "title": "新建工作区需要注册链接"
       },
       "cloudSupportPrompt": {
-        "text": "如果问题持续存在，请通过 <link>support@onyx.app</link> 联系 Onyx 团队"
+        "text": "如果问题持续存在，请通过 <link>support@onyx.app</link> 联系 Eclipse 团队"
       },
       "code": {
         "accessDenied": "您的身份提供方拒绝了访问。",
-        "cloudSignupCodeRequired": "此邮箱地址不属于任何 Onyx Cloud 工作区。要创建工作区，请打开 Onyx 团队提供的注册链接。要加入您团队的工作区，请让您的管理员邀请您。",
+        "cloudSignupCodeRequired": "此邮箱地址不属于任何 Eclipse Cloud 工作区。要创建工作区，请打开 Eclipse 团队提供的注册链接。要加入您团队的工作区，请让您的管理员邀请您。",
         "consentRequired": "您的身份提供方要求先同意授权才能继续。",
         "interactionRequired": "需要与您的身份提供方进行额外的交互。",
         "invalidScope": "请求的权限不可用。",
@@ -11244,7 +11244,7 @@
         "magicLinkInvalid": "此登录链接已失效或已被使用。请重新获取。",
         "magicLinkWrongEmail": "此链接是发送到另一个邮箱地址的。请重新获取链接。",
         "oauthUserAlreadyExists": "使用此邮箱的账户已通过其他登录方式存在。请使用您首次使用的方式登录，或请管理员关联此提供方。",
-        "playgroundActiveTenant": "您公司的团队已经在试用 Onyx。加入您的团队，还是创建新团队？",
+        "playgroundActiveTenant": "您公司的团队已经在试用 Eclipse。加入您的团队，还是创建新团队？",
         "playgroundAskAdmin": "请让您的管理员邀请您。",
         "playgroundCheckFailed": "我们无法核验您的注册。请稍后重试。",
         "playgroundEmailUsed": "您已使用过 playground 访问权限。",
@@ -11273,7 +11273,7 @@
         "label": "获取新链接"
       },
       "playgroundHeading": {
-        "title": "Onyx Playground"
+        "title": "Eclipse Playground"
       },
       "possibleIssues": {
         "title": "可能的原因："
@@ -11494,18 +11494,18 @@
         "text": "14 天试用 · 无需银行卡 · 最多 5 人"
       },
       "heading": {
-        "title": "Onyx Playground"
+        "title": "Eclipse Playground"
       },
       "longTerm": {
         "company": {
           "description": "Enterprise，联系我们",
-          "title": "为你的公司使用 Onyx"
+          "title": "为你的公司使用 Eclipse"
         },
         "compare": {
           "text": "[比较版本]({url})"
         },
         "heading": {
-          "title": "需要长期使用 Onyx？"
+          "title": "需要长期使用 Eclipse？"
         },
         "note": {
           "text": "Playground 在试用结束后关闭，无法成为你的长期工作区。"
@@ -11650,7 +11650,7 @@
         "label": "您是如何了解到我们的？"
       },
       "signupCodeNotice": {
-        "description": "要创建工作区，请打开 Onyx 团队提供的注册链接，或[联系销售]({salesUrl})。要加入您团队的工作区，请使用管理员邀请的邮箱地址注册。",
+        "description": "要创建工作区，请打开 Eclipse 团队提供的注册链接，或[联系销售]({salesUrl})。要加入您团队的工作区，请使用管理员邀请的邮箱地址注册。",
         "title": "新建工作区需要注册链接"
       },
       "subtitle": {
@@ -12077,8 +12077,8 @@
           "ariaLabel": "任务：{text}"
         },
         "placeholderMark": {
-          "emptyTooltip": "你当前没有此项的值。Onyx 会留空。",
-          "guidanceTooltip": "Onyx 会在这里放入自己的指引。",
+          "emptyTooltip": "你当前没有此项的值。Eclipse 会留空。",
+          "guidanceTooltip": "Eclipse 会在这里放入自己的指引。",
           "unknownTooltip": "无效的占位符。它保留为文本。"
         }
       },
@@ -12479,7 +12479,7 @@
       },
       "rateLimitBanner": {
         "playground": {
-          "text": "这是 playground 的限制，您自己的 Onyx 没有此限制。"
+          "text": "这是 playground 的限制，您自己的 Eclipse 没有此限制。"
         },
         "defaultError": {
           "text": "您已达到用量上限。"
@@ -14296,7 +14296,7 @@
         "stopError": "无法停止。请重试。",
         "missing": {
           "title": "你的 Chrome 未连接",
-          "description": "请在 Chrome 中开启 Onyx 扩展并登录 Onyx。",
+          "description": "请在 Chrome 中开启 Eclipse 扩展并登录 Eclipse。",
           "turnOff": "关闭",
           "error": "无法关闭你的 Chrome。请重试。"
         }
@@ -14375,7 +14375,7 @@
       },
       "control": {
         "you": "你正在控制此标签页",
-        "waiting": "Onyx 当前的操作结束后，你将获得控制权…",
+        "waiting": "Eclipse 当前的操作结束后，你将获得控制权…",
         "agent": "智能体正在控制此标签页",
         "anotherViewer": "另一个窗口正在控制此标签页",
         "none": "没有人在控制此标签页",
@@ -14933,7 +14933,7 @@
         "alt": "徽标"
       },
       "poweredBy": {
-        "label": "由 Onyx 提供支持"
+        "label": "由 Eclipse 提供支持"
       }
     },
     "modelSelectors": {
@@ -14960,9 +14960,9 @@
         "message": "无法完成授权"
       },
       "desktopHandoff": {
-        "button": "打开 Onyx",
-        "description": "浏览器将打开 Onyx 桌面应用以完成连接。应用打开后，您可以关闭此标签页。",
-        "title": "返回 Onyx"
+        "button": "打开 Eclipse",
+        "description": "浏览器将打开 Eclipse 桌面应用以完成连接。应用打开后，您可以关闭此标签页。",
+        "title": "返回 Eclipse"
       },
       "genericError": {
         "description": "OAuth 过程中发生错误。请重试。",
@@ -15011,7 +15011,7 @@
       },
       "enterprise": {
         "title": "企业版",
-        "tooltip": "此功能仅在 [Onyx 企业版](/admin/billing) 中提供。"
+        "tooltip": "此功能仅在 [Eclipse 企业版](/admin/billing) 中提供。"
       },
       "upgrade": {
         "label": "升级方案"
@@ -15022,31 +15022,31 @@
       "caps": {
         "connectorsTooltip": "已达到 playground 的连接器上限。请删除一个后再添加。",
         "title": "Playground 限制",
-        "connectors": "连接器：已设置 {used} 个，上限 {limit} 个。您自己的 Onyx 没有此限制。",
+        "connectors": "连接器：已设置 {used} 个，上限 {limit} 个。您自己的 Eclipse 没有此限制。",
         "connectorsReached": "您的团队已达到 playground 的连接器上限（{limit} 个）。请删除一个后再添加。",
-        "sitemapPages": "在 playground 中，网页连接器的站点地图最多可列出 {limit} 个页面。您自己的 Onyx 没有此限制。",
-        "connectorFileSize": "在 playground 中，每个上传的文件最大为 {limit} MB，zip 中的每个文件单独计算。您自己的 Onyx 没有此限制。",
+        "sitemapPages": "在 playground 中，网页连接器的站点地图最多可列出 {limit} 个页面。您自己的 Eclipse 没有此限制。",
+        "connectorFileSize": "在 playground 中，每个上传的文件最大为 {limit} MB，zip 中的每个文件单独计算。您自己的 Eclipse 没有此限制。",
         "mcpServers": "MCP 服务器：已添加 {used} 个，上限 {limit} 个。",
         "customApis": "自定义 API（OpenAPI 或 GraphQL）：已添加 {used} 个，上限 {limit} 个。",
-        "integrationsFooter": "达到上限时，删除一个才能添加另一个。您自己的 Onyx 没有这些限制。",
+        "integrationsFooter": "达到上限时，删除一个才能添加另一个。您自己的 Eclipse 没有这些限制。",
         "mcpServersTooltip": "已达到 playground 的 MCP 服务器上限。请删除一个后再添加。",
         "customApisTooltip": "已达到 playground 的自定义 API 上限。请删除一个后再添加。"
       },
       "restricted": {
         "enterprise": {
-          "description": "这是企业版功能，在 Playground 中不可用。您自己的 Onyx 包含此功能。"
+          "description": "这是企业版功能，在 Playground 中不可用。您自己的 Eclipse 包含此功能。"
         },
         "ownBudgets": {
-          "description": "playground 的上限由 Onyx 设定。在你自己的 Onyx 中，你可以在这里为工作区、组和成员设定预算。"
+          "description": "playground 的上限由 Eclipse 设定。在你自己的 Eclipse 中，你可以在这里为工作区、组和成员设定预算。"
         },
         "ownKeys": {
-          "description": "我们已配置自己的模型密钥，方便您试用这些功能。您自己的 Onyx 使用您的密钥运行。"
+          "description": "我们已配置自己的模型密钥，方便您试用这些功能。您自己的 Eclipse 使用您的密钥运行。"
         },
         "switchedOff": {
-          "description": "此功能在 Playground 中已关闭。您自己的 Onyx 包含此功能。"
+          "description": "此功能在 Playground 中已关闭。您自己的 Eclipse 包含此功能。"
         },
         "title": "Playground 限制",
-        "tooltip": "在 Playground 中不可用。您自己的 Onyx 包含此功能。"
+        "tooltip": "在 Playground 中不可用。您自己的 Eclipse 包含此功能。"
       },
       "trial": {
         "daysLeft": {
@@ -15068,7 +15068,7 @@
         },
         "panel": {
           "title": "联系销售",
-          "description": "了解 Onyx 如何服务您的整个公司：您的数据源、您的模型，没有限制。"
+          "description": "了解 Eclipse 如何服务您的整个公司：您的数据源、您的模型，没有限制。"
         },
         "choose": {
           "call": {
@@ -15083,7 +15083,7 @@
         "email": {
           "emailLabel": "您的邮箱",
           "messageLabel": "您想了解什么？",
-          "messagePlaceholder": "例如：Onyx 如何连接我们的 SharePoint 和 Slack",
+          "messagePlaceholder": "例如：Eclipse 如何连接我们的 SharePoint 和 Slack",
           "send": "发送",
           "sending": "正在发送…",
           "sendFailed": "无法发送您的消息。请重试。"
@@ -15106,7 +15106,7 @@
           "title": "您的通话已预约",
           "description": "日历邀请正在发送到 {email}。"
         },
-        "done": "返回 Onyx"
+        "done": "返回 Eclipse"
       },
       "readOnly": {
         "card": {
@@ -15262,7 +15262,7 @@
       "submitError": "无法提交你的决定。请重试。",
       "actionWithDescription": "{action}：{description}",
       "title": "{requester} 想要运行 {headline}",
-      "defaultRequester": "Onyx"
+      "defaultRequester": "Eclipse"
     },
     "noModels": {
       "admin": "{kind, select, language {未找到语言模型。} router {未找到路由模型。} chat {未找到聊天模型。} decision {未找到决策模型。} image {未找到图像模型。} voice {未找到语音模型。} other {未找到语言模型。}}请先在 [AI 提供商]({url}) 页面中设置一个，然后再继续。",
@@ -15592,11 +15592,11 @@
           "label": "继续"
         },
         "description": {
-          "engineering": "Onyx 根据你连接的内容回答。工程文档类问题，从文档所在的地方开始。",
-          "hr": "Onyx 根据你连接的内容回答。政策与人事类问题，先从员工手册开始。",
-          "other": "Onyx 根据你连接的内容回答。先连接一个来源，之后再添加更多。",
-          "sales": "Onyx 根据你连接的内容回答。销售类问题，先从你的 CRM 开始。",
-          "support": "Onyx 根据你连接的内容回答。客户支持类问题，先从你的服务台开始。"
+          "engineering": "Eclipse 根据你连接的内容回答。工程文档类问题，从文档所在的地方开始。",
+          "hr": "Eclipse 根据你连接的内容回答。政策与人事类问题，先从员工手册开始。",
+          "other": "Eclipse 根据你连接的内容回答。先连接一个来源，之后再添加更多。",
+          "sales": "Eclipse 根据你连接的内容回答。销售类问题，先从你的 CRM 开始。",
+          "support": "Eclipse 根据你连接的内容回答。客户支持类问题，先从你的服务台开始。"
         },
         "fastest": {
           "label": "最快"
@@ -15624,7 +15624,7 @@
           "fifty_one_to_two_hundred": "51 到 200 人",
           "more_than_two_hundred": "超过 200 人"
         },
-        "description": "会和你一起使用 Onyx 的人数。",
+        "description": "会和你一起使用 Eclipse 的人数。",
         "title": "你的团队有多大？"
       },
       "useCase": {
@@ -15651,7 +15651,7 @@
           }
         },
         "description": "我们会据此设置你的第一个来源。之后可以添加任何内容。",
-        "title": "你希望 Onyx 回答什么？"
+        "title": "你希望 Eclipse 回答什么？"
       },
       "checklist": {
         "title": "快速入门",
@@ -15735,7 +15735,7 @@
         },
         "done": {
           "title": "一切就绪",
-          "description": "你已体验了 Onyx 的核心功能。想在公司使用时，欢迎联系我们。",
+          "description": "你已体验了 Eclipse 的核心功能。想在公司使用时，欢迎联系我们。",
           "hide": {
             "label": "隐藏"
           }
@@ -16132,7 +16132,7 @@
       },
       "colors": {
         "accent": {
-          "description": "填充按钮和徽标，并为链接和选中项着色。Onyx 会在需要时调亮或调暗，以保持可读。",
+          "description": "填充按钮和徽标，并为链接和选中项着色。Eclipse 会在需要时调亮或调暗，以保持可读。",
           "title": "强调色"
         },
         "base": {
@@ -16166,7 +16166,7 @@
       },
       "defaultBrowser": {
         "chromeOption": "你的 Chrome",
-        "description": "新聊天开始时使用的浏览器；每个聊天保留自己的“你的 Chrome”开关。侧边栏聊天在你的 Chrome 已连接时使用它。你的 Chrome 需要 Onyx 扩展程序。在其他聊天中，如果 Chrome 未连接，代理会请你连接它。多模型回答不使用浏览器。",
+        "description": "新聊天开始时使用的浏览器；每个聊天保留自己的“你的 Chrome”开关。侧边栏聊天在你的 Chrome 已连接时使用它。你的 Chrome 需要 Eclipse 扩展程序。在其他聊天中，如果 Chrome 未连接，代理会请你连接它。多模型回答不使用浏览器。",
         "sandboxOption": "沙盒浏览器",
         "title": "默认浏览器"
       },
@@ -17106,7 +17106,7 @@
           "description": "对组织隐藏：安装设置为“不可用”。只有拥有访问权限的人员和群组，以及安装设置更开放的群组，可以使用此技能。"
         },
         "defaultAccessError": {
-          "description": "发布会遵循默认访问权限，但 Onyx 无法加载它。请选择一个安装设置，或重试。"
+          "description": "发布会遵循默认访问权限，但 Eclipse 无法加载它。请选择一个安装设置，或重试。"
         },
         "publishWarning": {
           "title": "发布后无法撤销",
@@ -17152,9 +17152,9 @@
             "description": "选择如何为所有有权访问的人安装此插件。"
           }
         },
-        "groupsLoadFailed": "Onyx 无法加载您的群组，因此无法更改群组共享。",
+        "groupsLoadFailed": "Eclipse 无法加载您的群组，因此无法更改群组共享。",
         "retry": "重试",
-        "publishActionLoadFailed": "Onyx 无法确认发布的效果，因此暂时无法发布此技能。",
+        "publishActionLoadFailed": "Eclipse 无法确认发布的效果，因此暂时无法发布此技能。",
         "groupSharesLocked": "此技能已与您不管理的群组共享，因此您无法更改其群组共享。请联系组织级技能管理员。",
         "privateDescription": "只有拥有访问权限的人可以使用。",
         "pendingReview": {
@@ -17465,7 +17465,7 @@
       "delete": "删除",
       "select": "选择 {name}",
       "selectReason": {
-        "builtIn": "此项由 Onyx 提供，因此无法更改。",
+        "builtIn": "此项由 Eclipse 提供，因此无法更改。",
         "pluginSkill": "属于 {plugin} 插件。请在“插件”页面选择该插件。",
         "noEditAccess": "{kind, select, plugin {你只能更改你拥有或可编辑的插件。} other {你只能更改你拥有或可编辑的技能。}}"
       },
@@ -17520,10 +17520,10 @@
           "author": "作者",
           "homepage": "主页",
           "license": "许可证",
-          "notUsed": "Onyx 不使用的部分",
+          "notUsed": "Eclipse 不使用的部分",
           "localServers": "本地 MCP 服务器（{count}）",
-          "remoteServers": "Onyx 无法使用的远程 MCP 服务器（{count}）",
-          "skippedHooks": "Onyx 跳过的钩子（{count}）",
+          "remoteServers": "Eclipse 无法使用的远程 MCP 服务器（{count}）",
+          "skippedHooks": "Eclipse 跳过的钩子（{count}）",
           "inChat": "在聊天中使用",
           "copyChatName": "复制 {name}",
           "showAll": "显示全部 ({count})"
@@ -17534,7 +17534,7 @@
           "editUploaded": "如需更改，请上传 {plugin} 的新版本。",
           "editSynced": "从 GitHub 上的 {repository} 同步。请在那里更改。",
           "installNotice": "此技能随整个 {plugin} 插件一起启用和停用。",
-          "editBuiltIn": "{plugin} 内置于 Onyx。你无法更改。",
+          "editBuiltIn": "{plugin} 内置于 Eclipse。你无法更改。",
           "inChat": "在聊天中：{name}",
           "partOf": "{plugin} 的一部分",
           "downloadPlugin": "下载 {plugin}"
@@ -17608,7 +17608,7 @@
       "oauthCallback": {
         "processing": "正在连接你的账户…",
         "successTitle": "账户已连接",
-        "successDescription": "Onyx 正在带你返回。",
+        "successDescription": "Eclipse 正在带你返回。",
         "errorTitle": "无法连接",
         "cancelled": "登录已取消。",
         "invalidLink": "此登录链接无效。请重新开始登录。",
@@ -17652,11 +17652,11 @@
     },
     "needs": {
       "intro": "没有未连接的应用，{name} 也能工作。",
-      "localServer": "本地服务器。Onyx 不运行本地（stdio）MCP 服务器。",
+      "localServer": "本地服务器。Eclipse 不运行本地（stdio）MCP 服务器。",
       "noUrl": "无服务器 URL",
       "urlProblem": {
-        "variable": "URL 使用了变量。Onyx 不会填充变量。",
-        "credential": "URL 中包含凭据。Onyx 不会保存它。",
+        "variable": "URL 使用了变量。Eclipse 不会填充变量。",
+        "credential": "URL 中包含凭据。Eclipse 不会保存它。",
         "invalid": "URL 不是有效的 http 或 https URL。"
       },
       "label": "集成"
@@ -17667,10 +17667,10 @@
       "description": "上传 Claude Code 或 Codex 插件。选择 .zip 文件，或将插件文件夹拖到此处。",
       "reading": "正在读取…",
       "requirements": {
-        "title": "Onyx 使用插件的以下部分：",
+        "title": "Eclipse 使用插件的以下部分：",
         "skills": "skills/'<name>'/SKILL.md 中的技能",
         "mcp": ".mcp.json 或 plugin.json 中的 MCP 服务器",
-        "other": "Onyx 不使用命令、代理、钩子或其他部分。"
+        "other": "Eclipse 不使用命令、代理、钩子或其他部分。"
       },
       "skillOnly": {
         "title": "此上传是一个技能",
@@ -17680,9 +17680,9 @@
       },
       "version": "plugin.json {version}",
       "target": {
-        "newVersion": "将 {name} 更新为 Onyx 版本 {version}",
+        "newVersion": "将 {name} 更新为 Eclipse 版本 {version}",
         "newPlugin": "新插件：{name}",
-        "unchanged": "没有更改。{name} 已是 Onyx 版本 {version}。"
+        "unchanged": "没有更改。{name} 已是 Eclipse 版本 {version}。"
       },
       "saveAsNew": {
         "label": "另存为新插件",
@@ -17691,7 +17691,7 @@
       "sections": {
         "skills": "技能 · {count}",
         "integrations": "集成 · {count}",
-        "unused": "Onyx 不使用的部分",
+        "unused": "Eclipse 不使用的部分",
         "warnings": "警告",
         "hooks": "钩子 · {count}"
       },
@@ -17714,8 +17714,8 @@
       "saveFailed": "无法保存插件。",
       "saved": {
         "newPlugin": "已添加 {name}。",
-        "newVersion": "已将 {name} 更新为 Onyx 版本 {version}。",
-        "unchanged": "没有更改。{name} 已是 Onyx 版本 {version}。"
+        "newVersion": "已将 {name} 更新为 Eclipse 版本 {version}。",
+        "unchanged": "没有更改。{name} 已是 Eclipse 版本 {version}。"
       }
     },
     "turnOn": {
@@ -17744,7 +17744,7 @@
       "preview": {
         "title": "{name}：{count, plural, one {# 个待添加的插件} other {# 个待添加的插件}}",
         "empty": "此市场没有条目。",
-        "failedTitle": "Onyx 无法读取此市场",
+        "failedTitle": "Eclipse 无法读取此市场",
         "version": "v{version}",
         "willInstall": "将安装",
         "remoteSource": "来自 {repository}",
@@ -17758,13 +17758,13 @@
         "cannotUse": "无法使用",
         "checkedDuringSync": "同步时检查",
         "openDetails": "显示 {name} 的详情",
-        "skippedByOnyx": "Onyx 跳过的内容",
+        "skippedByOnyx": "Eclipse 跳过的内容",
         "close": "关闭"
       },
       "add": {
         "menuItem": "添加市场",
         "title": "添加市场",
-        "description": "从仓库添加。Onyx 会读取其 .claude-plugin/marketplace.json 文件，每个条目都会成为一个插件。",
+        "description": "从仓库添加。Eclipse 会读取其 .claude-plugin/marketplace.json 文件，每个条目都会成为一个插件。",
         "confirmTitle": "确认市场",
         "confirmDescription": "请确认这是你想要的来源和插件，然后添加市场。",
         "repository": {
@@ -17791,7 +17791,7 @@
           "title": "默认访问权限",
           "description": "此市场中每个插件的安装设置。你之后可以为单个插件更改。"
         },
-        "privateNote": "Onyx 使用你的 GitHub 连接读取私有仓库。添加私有仓库之前，请先在集成中连接 GitHub。",
+        "privateNote": "Eclipse 使用你的 GitHub 连接读取私有仓库。添加私有仓库之前，请先在集成中连接 GitHub。",
         "continue": "继续",
         "previewing": "正在读取…",
         "back": "返回",
@@ -17834,7 +17834,7 @@
       "page": {
         "title": "市场",
         "description": "发布插件的 GitHub 仓库。同步一个仓库即可获取其最新插件。",
-        "descriptionWithLibraries": "插件的来源：组织库、组织成员、GitHub 市场，以及 Onyx。"
+        "descriptionWithLibraries": "插件的来源：组织库、组织成员、GitHub 市场，以及 Eclipse。"
       },
       "attention": {
         "failedTitle": "{name} 上次同步失败"
@@ -17850,13 +17850,13 @@
       },
       "replaceLogin": {
         "label": "替换登录",
-        "description": "以你的身份同步该仓库。如果你有 GitHub 连接，Onyx 会使用它。",
-        "done": "Onyx 现在以你的身份同步 {name}。",
-        "doneWithoutGithub": "Onyx 现在以你的身份同步 {name}，但你尚未连接 GitHub。Onyx 只能读取公开仓库。请在集成中连接 GitHub。",
+        "description": "以你的身份同步该仓库。如果你有 GitHub 连接，Eclipse 会使用它。",
+        "done": "Eclipse 现在以你的身份同步 {name}。",
+        "doneWithoutGithub": "Eclipse 现在以你的身份同步 {name}，但你尚未连接 GitHub。Eclipse 只能读取公开仓库。请在集成中连接 GitHub。",
         "failed": "无法替换登录。",
         "confirmTitle": "替换 {name} 的登录？",
-        "confirmDescription": "Onyx 目前以 {email} 的身份同步此市场。如果继续，Onyx 将以您的身份同步它。如果您有 GitHub 连接，Onyx 会使用该连接。",
-        "confirmDescriptionNoLogin": "如果继续，Onyx 将以您的身份同步此市场。如果您有 GitHub 连接，Onyx 会使用该连接。"
+        "confirmDescription": "Eclipse 目前以 {email} 的身份同步此市场。如果继续，Eclipse 将以您的身份同步它。如果您有 GitHub 连接，Eclipse 会使用该连接。",
+        "confirmDescriptionNoLogin": "如果继续，Eclipse 将以您的身份同步此市场。如果您有 GitHub 连接，Eclipse 会使用该连接。"
       },
       "remove": {
         "label": "删除",
@@ -17885,9 +17885,9 @@
       },
       "readOnly": "您的管理员管理此市场。",
       "reason": {
-        "skills_and_mcp_only": "Onyx 只运行技能和 MCP 服务器。",
+        "skills_and_mcp_only": "Eclipse 只运行技能和 MCP 服务器。",
         "sync_limit": "本次同步在处理此插件之前已达到大小或时间限制。请再次同步以添加或更新此插件。",
-        "unusedParts": "包含 {parts}，Onyx 暂不运行这些内容。"
+        "unusedParts": "包含 {parts}，Eclipse 暂不运行这些内容。"
       },
       "errors": {
         "rateLimited": "已达到 GitHub API 速率限制。请几分钟后重试。连接 GitHub 可提高限制。",
@@ -17908,7 +17908,7 @@
       "copyLink": "复制 GitHub 链接",
       "library": {
         "uploadOnly": "仅上传",
-        "managedByOnyx": "由 Onyx 管理"
+        "managedByOnyx": "由 Eclipse 管理"
       },
       "viewPlugins": {
         "label": "在插件中查看",
@@ -17946,7 +17946,7 @@
     },
     "hooks": {
       "label": "钩子",
-      "intro": "插件开启时，钩子会在沙盒中运行命令，或设置工具参数。Onyx 运行标记为“运行”的钩子，并跳过其他钩子。",
+      "intro": "插件开启时，钩子会在沙盒中运行命令，或设置工具参数。Eclipse 运行标记为“运行”的钩子，并跳过其他钩子。",
       "columns": {
         "event": "事件",
         "command": "命令",
@@ -17995,7 +17995,7 @@
     "requiredGate": {
       "title": "连接您的工作工具",
       "description": "您的管理员要求使用这些集成。请逐一连接后继续。",
-      "adminDescription": "您必须先连接这些集成才能使用 Onyx。要更改必需的集成，请打开管理面板。",
+      "adminDescription": "您必须先连接这些集成才能使用 Eclipse。要更改必需的集成，请打开管理面板。",
       "adminPanel": "打开管理面板",
       "progress": "已连接 {connected}/{total}",
       "continue": "继续",
@@ -18010,17 +18010,17 @@
       "none": "无需登录",
       "yourKey": {
         "label": "你的密钥",
-        "tooltip": "Onyx 使用你自己的密钥调用该服务，因此只能执行你的密钥允许的操作"
+        "tooltip": "Eclipse 使用你自己的密钥调用该服务，因此只能执行你的密钥允许的操作"
       },
       "yourAccount": {
         "label": "你的账户",
-        "tooltip": "Onyx 使用你自己的账户调用该服务，因此只能执行你能执行的操作"
+        "tooltip": "Eclipse 使用你自己的账户调用该服务，因此只能执行你能执行的操作"
       }
     },
     "state": {
       "member": "{state, select, not_available {不可用} not_connected {未连接} connected {已连接} other {未知}}",
       "admin": "{state, select, needs_setup {需要设置} needs_reconnect {需要重新连接} off {受限} available {可用} required {必需} other {未知}}",
-      "memberReason": "{reason, select, not_set_up {请让管理员进行设置。} no_access {请向管理员申请访问权限。} organization_not_connected {请让管理员修复。} sign_in_expired {你的登录已过期。} sign_in_revoked {你的登录已被撤销。} sign_in_settings_changed {登录设置已更改。} needs_more_access {请重新连接以授予更多访问权限。} onyx_login_unavailable {此集成使用你的单点登录。请退出 Onyx，然后使用 SSO 重新登录以使用它。} not_supported {Onyx 无法使用此服务器。} product_off {此插件使用的一个产品已关闭。} other {}}",
+      "memberReason": "{reason, select, not_set_up {请让管理员进行设置。} no_access {请向管理员申请访问权限。} organization_not_connected {请让管理员修复。} sign_in_expired {你的登录已过期。} sign_in_revoked {你的登录已被撤销。} sign_in_settings_changed {登录设置已更改。} needs_more_access {请重新连接以授予更多访问权限。} onyx_login_unavailable {此集成使用你的单点登录。请退出 Eclipse，然后使用 SSO 重新登录以使用它。} not_supported {Eclipse 无法使用此服务器。} product_off {此插件使用的一个产品已关闭。} other {}}",
       "adminReason": "{reason, select, not_set_up {请完成设置。} missing_client {请添加 OAuth 客户端 ID 和密钥。} missing_header_template {请添加请求头模板。} organization_not_connected {请连接组织账户。} needs_own_client {需要你自己的 OAuth 应用。} tools_not_loaded {工具会在首次登录后加载。} other {}}",
       "reconnectReason": "{method, select, api_key {服务拒绝了该密钥。请重新连接。} other {服务拒绝了登录。请重新连接。}}"
     }
@@ -18062,7 +18062,7 @@
       "description": "教助手如何完成特定任务的指令。",
       "search": "搜索技能",
       "partlySupported": "部分支持",
-      "partlySupportedTooltip": "Onyx 不使用的部分：{parts}。其技能可以正常使用。",
+      "partlySupportedTooltip": "Eclipse 不使用的部分：{parts}。其技能可以正常使用。",
       "item": "技能"
     },
     "integrations": {
@@ -18162,7 +18162,7 @@
         "removeFile": "移除 {name}",
         "editorLabel": "SKILL.md",
         "addedFile": "“保存版本”会将此文件添加到技能中。",
-        "notText": "Onyx 仅显示 1 MB 及以下的文本文件。此文件是技能的一部分。",
+        "notText": "Eclipse 仅显示 1 MB 及以下的文本文件。此文件是技能的一部分。",
         "fileLoadFailed": "无法加载此文件。",
         "truncated": "显示前 {count, number} 行。",
         "errors": {
@@ -18223,7 +18223,7 @@
           "yours": "{tab, select, skills {你的技能} integrations {你的集成} agents {你的智能体} other {你的插件}}",
           "organization": "来自你的组织",
           "marketplaces": "来自你的市场",
-          "onyx": "来自 Onyx"
+          "onyx": "来自 Eclipse"
         },
         "active": "已启用",
         "notActive": "未启用",
@@ -18235,7 +18235,7 @@
           "organization": "来自你的组织",
           "marketplace": "来自 {name}",
           "sharedBy": "由 {name} 共享",
-          "onyx": "来自 Onyx"
+          "onyx": "来自 Eclipse"
         },
         "notes": {
           "off": "已关闭",
@@ -18272,10 +18272,10 @@
       "upload": "成员创建",
       "label": "按市场筛选",
       "organizationAll": "全部",
-      "builtin": "Onyx 库",
+      "builtin": "Eclipse 库",
       "libraryDescription": "已发布到组织的技能和插件。",
       "uploadDescription": "成员创建或上传的私有技能和插件。",
-      "builtinDescription": "Onyx 提供的技能和插件。"
+      "builtinDescription": "Eclipse 提供的技能和插件。"
     },
     "builtinNames": {
       "pptx": "演示文稿",
@@ -18345,7 +18345,7 @@
         "runFailed": "无法开始运行。",
         "runInProgress": "“{name}”已有一次运行正在进行。请等它结束后再运行。",
         "runInProgressTitle": "已有运行正在进行",
-        "runUnconfirmed": "Onyx 无法确认“{name}”的运行已启动。请先查看运行历史，再重新运行。",
+        "runUnconfirmed": "Eclipse 无法确认“{name}”的运行已启动。请先查看运行历史，再重新运行。",
         "runUnconfirmedTitle": "无法确认运行",
         "viewRun": "查看运行",
         "resumed": "自动化已恢复。",
@@ -18438,7 +18438,7 @@
         "updatedAndRun": "自动化已更新。已开始一次运行。",
         "updatedRunInProgress": "已有运行正在进行，因此未开始新的运行。",
         "updatedRunFailed": "自动化已更新，但运行未开始。",
-        "updatedRunUnconfirmed": "Onyx 无法确认运行已启动。请先查看运行历史，再重新运行。",
+        "updatedRunUnconfirmed": "Eclipse 无法确认运行已启动。请先查看运行历史，再重新运行。",
         "saveFailed": "无法保存自动化。"
       },
       "fields": {
