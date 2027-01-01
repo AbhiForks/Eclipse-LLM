@@ -1,0 +1,78 @@
+name: Nightly External Dependency Unit Tests
+concurrency:
+  group: Nightly-External-Dependency-Unit-Tests-${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+on:
+  schedule:
+    - cron: "30 10 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  nightly-external-dependency-unit-tests:
+    runs-on:
+      - runs-on
+      - runner=2cpu-linux-arm64
+      - ${{ format('run-id={0}-nightly-external-dependency-unit-tests', github.run_id) }}
+    timeout-minutes: 30
+    environment: ci-protected
+    permissions:
+      contents: read
+      id-token: write # Required for OIDC-based AWS credential exchange
+    steps:
+      - uses: runs-on/action@4e5f72399b6b17f2e79c511c1b38a315a64d22dc
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python and Install Dependencies
+        uses: ./.github/actions/setup-python-and-install-dependencies
+        with:
+          cache: branch
+          requirements: |
+            backend/requirements/default.txt
+            backend/requirements/dev.txt
+            backend/requirements/ee.txt
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@e6de054238d6b7531b4efff3b6587d9aade6a06c
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
+          aws-region: us-east-2
+
+      - name: Run nightly external dependency unit tests
+        env:
+          PYTHONPATH: ./backend
+        run: |
+          pytest -m nightly \
+            backend/tests/external_dependency_unit
+
+  notify-slack:
+    needs: [nightly-external-dependency-unit-tests]
+    if: "!cancelled() && github.event_name == 'schedule'"
+    runs-on: ubuntu-slim
+    environment: ci-protected
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Send Slack alert
+        uses: ./.github/actions/test-run-alert
+        with:
+          github-token: ${{ github.token }}
+          webhook-url: ${{ secrets.SLACK_WEBHOOK }}
+          needs: ${{ toJSON(needs) }}
+          name: "Nightly External Dependency Unit Tests"
+          details: |
+            *To reproduce locally:*
+            `uv run pytest -m nightly backend/tests/external_dependency_unit`

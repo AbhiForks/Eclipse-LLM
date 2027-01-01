@@ -1,0 +1,150 @@
+name: Database Tests
+concurrency:
+  group: Database-Tests-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.run_id) || github.head_ref || github.event.workflow_run.head_branch || github.run_id }}
+  cancel-in-progress: true
+
+on:
+  merge_group:
+  pull_request:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  cancel-superseded:
+    # Keeps only the newest run for a same-repo PR (see the called workflow).
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      actions: write
+      contents: read
+    uses: ./.github/workflows/reusable-cancel-superseded-runs.yml
+
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # paths-filter needs pull-requests:read to list PR files on private repos (no-op on public).
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      db: ${{ steps.filter.outputs.db || 'true' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v6
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        with:
+          persist-credentials: false
+      - uses: dorny/paths-filter@7b450fff21473bca461d4b92ce414b9d0420d706
+        id: filter
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        with:
+          filters: |
+            db:
+              - 'backend/**'
+              - 'pyproject.toml'
+              - 'deployment/docker_compose/docker-compose.yml'
+              - 'deployment/docker_compose/docker-compose.dev.yml'
+              - '.github/workflows/pr-database-tests.yml'
+              - '.github/actions/setup-python-and-install-dependencies/**'
+              - '.github/actions/login-ecr-pullthrough-cache/**'
+
+  migration-tests:
+    needs: changes
+    if: needs.changes.outputs.db == 'true'
+    runs-on:
+      - runs-on
+      - runner=2cpu-linux-arm64
+      - "run-id=${{ github.run_id }}-database-tests"
+    timeout-minutes: 12
+    steps:
+      - uses: runs-on/action@4e5f72399b6b17f2e79c511c1b38a315a64d22dc
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup Python and Install Dependencies
+        uses: ./.github/actions/setup-python-and-install-dependencies
+        with:
+          requirements: |
+            backend/requirements/default.txt
+            backend/requirements/dev.txt
+
+      - name: Log in to ECR pull-through cache
+        uses: ./.github/actions/login-ecr-pullthrough-cache
+        with:
+          ecr-registry: ${{ vars.ECR_REGISTRY }}
+
+      - name: Start Docker containers
+        working-directory: ./deployment/docker_compose
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --wait \
+            relational_db
+
+      - name: Run pytest-alembic tests
+        env:
+          MIGRATION_DROP_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        working-directory: ./backend
+        run: >-
+          pytest --durations=10
+          tests/integration/tests/migrations/test_alembic_main.py
+          tests/integration/tests/migrations/test_alembic_tenants.py
+
+      - name: Run Database Tests
+        working-directory: ./backend
+        run: >-
+          pytest
+          --ignore=tests/integration/tests/migrations/test_alembic_main.py
+          --ignore=tests/integration/tests/migrations/test_alembic_tenants.py
+          tests/integration/tests/migrations/
+
+  database-tests:
+    # Branch protection requires this check name. It always runs, and it passes
+    # without tests only when `changes` reports no relevant paths.
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    needs: [changes, migration-tests]
+    if: ${{ always() }}
+    permissions: {}
+    steps:
+      - name: Check job status
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          RUN_TESTS: ${{ needs.changes.outputs.db }}
+          TESTS_RESULT: ${{ needs.migration-tests.result }}
+        run: |
+          # Fail closed if `changes` didn't succeed. Otherwise an empty RUN_TESTS
+          # would be indistinguishable from "no relevant paths changed".
+          if [ "${CHANGES_RESULT}" != "success" ]; then
+            echo "changes job did not succeed (result: ${CHANGES_RESULT})"
+            exit 1
+          fi
+          if [ "${RUN_TESTS}" = "false" ]; then
+            echo "No relevant paths changed — required check passes."
+            exit 0
+          fi
+          if [ "${TESTS_RESULT}" != "success" ]; then
+            echo "migration-tests result: ${TESTS_RESULT}"
+            exit 1
+          fi
+          echo "migration-tests passed."
+
+  # Keeps the pull request in the merge queue while RunsOn reruns migration-tests
+  # after an EC2 Spot interruption. The gate fails when migration-tests fails for
+  # any other reason. Require "database-tests-gate / pass" in the main ruleset,
+  # not "database-tests".
+  database-tests-gate:
+    if: ${{ always() && needs.changes.outputs.db == 'true' }}
+    needs: [changes, migration-tests]
+    permissions:
+      actions: read
+      checks: read
+    uses: runs-on/spot-retry-gate/.github/workflows/merge-queue.yml@451eea7c3d2c58d14a1f80f0bbb99eaa347b9471 # ratchet:runs-on/spot-retry-gate/.github/workflows/merge-queue.yml@v1.0.0
+    with:
+      job_results: ${{ toJSON(needs) }}

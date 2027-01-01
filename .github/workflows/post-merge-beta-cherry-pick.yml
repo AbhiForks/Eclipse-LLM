@@ -1,0 +1,338 @@
+name: Post-Merge Beta Cherry-Pick
+
+on:
+  pull_request:
+    types:
+      - closed
+  workflow_dispatch:
+    inputs:
+      merge_commit_sha:
+        description: "Commit SHA to cherry-pick to the latest release branch (optional when pr_number is set)"
+        required: false
+        type: string
+      pr_number:
+        description: "Source PR number. Without merge_commit_sha, cherry-picks this PR and the stacked PRs merged in the same batch below it. For a stack, give the top merged PR."
+        required: false
+        type: string
+      release:
+        description: "Target release version, e.g. 2.5 (optional; blank auto-detects the latest release)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  resolve-cherry-pick-request:
+    # No base.ref check: upper PRs of a GitHub stack merge with their parent
+    # branch as base. The gate checks that the merge commits are on main.
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (
+        github.event.pull_request.merged == true
+        && github.event.pull_request.head.repo.full_name == github.repository
+      )
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      should_cherrypick: ${{ steps.gate.outputs.should_cherrypick }}
+      pr_numbers: ${{ steps.gate.outputs.pr_numbers }}
+      merge_commit_shas: ${{ steps.gate.outputs.merge_commit_shas }}
+      stack_summary: ${{ steps.gate.outputs.stack_summary }}
+      merged_by: ${{ steps.gate.outputs.merged_by }}
+      releases: ${{ steps.targets.outputs.releases }}
+      gate_error: ${{ steps.gate.outputs.gate_error }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve merged PR(s) and checkbox state
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          MERGE_COMMIT_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          MERGED_BY: ${{ github.event.pull_request.merged_by.login }}
+          PR_STACK_QUERY: |
+            query($owner: String!, $name: String!, $number: Int!) {
+              repository(owner: $owner, name: $name) {
+                pullRequest(number: $number) {
+                  number state mergedAt body mergeCommit { oid }
+                  stack {
+                    size
+                    entries(first: 100) {
+                      nodes {
+                        position
+                        pullRequest { number state mergedAt body mergeCommit { oid } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          # workflow_dispatch inputs (empty for the pull_request path). The
+          # dispatcher is github.actor, used as both assignee and allowlist key.
+          DISPATCH_MERGE_COMMIT_SHA: ${{ github.event.inputs.merge_commit_sha }}
+          DISPATCH_PR_NUMBER: ${{ github.event.inputs.pr_number }}
+          DISPATCH_ACTOR: ${{ github.actor }}
+          # Explicit merger allowlist kept as defense-in-depth even though the
+          # cherry-pick job runs with a GitHub App installation token rather
+          # than the default GITHUB_TOKEN. Also enforced for workflow_dispatch
+          # against the dispatching actor.
+          ALLOWED_MERGERS: |
+            acaprau
+            bo-onyx
+            danelegend
+            duo-onyx
+            evan-onyx
+            joachim-danswer
+            justin-tahara
+            nmgarza5
+            raunakab
+            rohoswagger
+            subash-mohan
+            wenxi-onyx
+            weves
+            yuhongsun96
+        run: |
+          # A failing command must still reach the Slack failure alert, which
+          # gates on should_cherrypick.
+          trap 'echo "should_cherrypick=true" >> "$GITHUB_OUTPUT"; echo "gate_error=gate-command-failed" >> "$GITHUB_OUTPUT"' ERR
+
+          verify_on_main=false
+          # Dispatch inputs override the event fields. The dispatching actor is the merger.
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            PR_NUMBER="${DISPATCH_PR_NUMBER}"
+            MERGE_COMMIT_SHA="${DISPATCH_MERGE_COMMIT_SHA}"
+            MERGED_BY="${DISPATCH_ACTOR}"
+          fi
+
+          echo "merged_by=${MERGED_BY}" >> "$GITHUB_OUTPUT"
+
+          # Resolve the batch of PRs to cherry-pick together: the PR alone, or
+          # for a GitHub stack, the stacked PRs that merged with it.
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ -n "${MERGE_COMMIT_SHA}" ]; then
+            batch="$(jq -cn --arg pr "${PR_NUMBER}" --arg sha "${MERGE_COMMIT_SHA}" \
+              '{leader: true, stack: null, entries: [{number: (if $pr == "" then null else $pr end), sha: $sha}]}')"
+          elif [ -z "${PR_NUMBER}" ]; then
+            echo "::error::workflow_dispatch needs merge_commit_sha or pr_number."
+            exit 1
+          else
+            verify_on_main=true
+            fetch_pr() {
+              gh api graphql \
+                -F number="${PR_NUMBER}" \
+                -f owner="${GITHUB_REPOSITORY_OWNER}" \
+                -f name="${GITHUB_REPOSITORY#*/}" \
+                -f query="${PR_STACK_QUERY}"
+            }
+            pr_json="$(fetch_pr)"
+            # Merged layers within 30s of the layer below form one batch. Merging
+            # a stack in one operation lands every layer within seconds. Entries
+            # stay in stack order so each layer applies on top of the one below.
+            # Wait out the window so every run of a batch sees the same layers.
+            wait_seconds="$(jq '.data.repository.pullRequest
+              | if .stack == null or .mergedAt == null then 0
+                else [(.mergedAt | fromdateiso8601) + 35 - now, 0] | max | ceil end' <<< "${pr_json}")"
+            if [ "${wait_seconds}" -gt 0 ]; then
+              echo "Waiting ${wait_seconds}s for stacked PRs merged with #${PR_NUMBER}."
+              sleep "${wait_seconds}"
+              pr_json="$(fetch_pr)"
+            fi
+            batch="$(jq -c --argjson window 30 \
+              --arg checkbox '^-[ \t]+\[x\][ \t]+Cherry-pick to the (?<rank>(?:second-|third-)?latest) release[ \t]*\r?$' \
+              --arg legacy '\[x\]\s*(\[[^]]+\]\s*)?Please cherry-pick this PR to the latest release version' '
+              def entry:
+                (.body // "") as $body
+                | {number, sha: .mergeCommit.oid, ranks: [
+                    (if $body | test($legacy; "i") then 0 else empty end),
+                    ($body | split("\n")[] | capture($checkbox; "i") | .rank | ascii_downcase
+                     | {"latest": 0, "second-latest": 1, "third-latest": 2}[.])
+                  ]};
+              .data.repository.pullRequest as $pr
+              | if $pr.state != "MERGED" then null
+                elif $pr.stack == null then {leader: true, stack: null, entries: [$pr | entry]}
+                else
+                  [$pr.stack.entries.nodes[]
+                    | select(.pullRequest.state == "MERGED")
+                    | .pullRequest + {position, merged_at: (.pullRequest.mergedAt | fromdateiso8601)}]
+                  | sort_by(.position)
+                  | reduce .[] as $e ([];
+                      if length > 0 and (($e.merged_at - .[-1][-1].merged_at) | fabs) <= $window
+                      then .[:-1] + [.[-1] + [$e]]
+                      else . + [[$e]] end)
+                  | map(select(any(.[]; .number == $pr.number))) | first
+                  | {leader: (.[-1].number == $pr.number),
+                     stack: {size: $pr.stack.size, first: .[0].position, last: .[-1].position},
+                     entries: map(entry)}
+                end' <<< "${pr_json}")"
+          fi
+
+          if [ "${batch}" = "null" ]; then
+            echo "should_cherrypick=false" >> "$GITHUB_OUTPUT"
+            echo "PR #${PR_NUMBER} is not merged. Skipping."
+            exit 0
+          fi
+
+          if [ "$(jq -r .leader <<< "${batch}")" != "true" ]; then
+            echo "should_cherrypick=false" >> "$GITHUB_OUTPUT"
+            echo "PR #${PR_NUMBER} merged with stacked PRs above it. The run for the top merged PR cherry-picks them together. Skipping."
+            exit 0
+          fi
+
+          # Each selected release needs the whole batch in stack order.
+          ranks="$(jq -c '[.entries[].ranks[]?] | unique' <<< "$batch")"
+          if [ "$EVENT_NAME" != workflow_dispatch ] && [ "$ranks" = '[]' ]; then
+            echo "should_cherrypick=false" >> "$GITHUB_OUTPUT"
+            echo "Cherry-pick checkbox not checked for PR #${PR_NUMBER} or the stacked PRs merged with it. Skipping."
+            exit 0
+          fi
+
+          echo "ranks=$ranks" >> "$GITHUB_OUTPUT"
+          pr_numbers="$(jq -r '[.entries[] | select(.number) | "#\(.number)"] | join(" ")' <<< "${batch}")"
+          echo "pr_numbers=${pr_numbers}" >> "$GITHUB_OUTPUT"
+          stack_summary="$(jq -r 'if .stack == null then "" else "stack of \(.stack.size) PRs, merged layers \(.stack.first)-\(.stack.last)" end' <<< "${batch}")"
+          echo "stack_summary=${stack_summary}" >> "$GITHUB_OUTPUT"
+
+          # Write should_cherrypick before every exit 1 below so notify-slack
+          # can still gate on it when this job fails.
+          if jq -e 'any(.entries[]; .sha == null or .sha == "")' <<< "${batch}" > /dev/null; then
+            echo "should_cherrypick=true" >> "$GITHUB_OUTPUT"
+            echo "gate_error=missing-merge-commit-sha" >> "$GITHUB_OUTPUT"
+            echo "::error::Cherry-pick requested, but a merge commit SHA is missing for ${pr_numbers}."
+            exit 1
+          fi
+
+          merge_commit_shas="$(jq -r '[.entries[].sha] | join(" ")' <<< "${batch}")"
+          # Compare base=sha head=main reports "ahead" or "identical" when the sha
+          # is on main. PRs merged into another trunk are not cherry-picked. An
+          # explicit dispatch SHA may come from any branch.
+          shas_to_verify="${merge_commit_shas}"
+          if [ "${verify_on_main}" != "true" ]; then
+            shas_to_verify=""
+          fi
+          for sha in ${shas_to_verify}; do
+            status="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${sha}...main" --jq .status)"
+            if [ "${status}" != "ahead" ] && [ "${status}" != "identical" ]; then
+              echo "should_cherrypick=false" >> "$GITHUB_OUTPUT"
+              echo "::warning::${sha} is not on main (compare status: ${status}). Skipping."
+              exit 0
+            fi
+          done
+
+          echo "should_cherrypick=true" >> "$GITHUB_OUTPUT"
+          echo "Cherry-pick requested (event: ${EVENT_NAME}, ${pr_numbers}${stack_summary:+, ${stack_summary}})."
+          echo "merge_commit_shas=${merge_commit_shas}" >> "$GITHUB_OUTPUT"
+
+          normalized_merged_by="$(printf '%s' "${MERGED_BY}" | tr '[:upper:]' '[:lower:]')"
+          normalized_allowed_mergers="$(printf '%s\n' "${ALLOWED_MERGERS}" | tr '[:upper:]' '[:lower:]')"
+          if ! printf '%s\n' "${normalized_allowed_mergers}" | grep -Fxq "${normalized_merged_by}"; then
+            echo "gate_error=not-allowed-merger" >> "$GITHUB_OUTPUT"
+            echo "::error::${MERGED_BY} is not in the explicit cherry-pick merger allowlist. Failing cherry-pick gate."
+            exit 1
+          fi
+
+      - name: Check out release selector
+        if: steps.gate.outputs.should_cherrypick == 'true' && github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Resolve selected releases
+        id: targets
+        if: steps.gate.outputs.should_cherrypick == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_RELEASE: ${{ github.event.inputs.release }}
+          RANKS: ${{ steps.gate.outputs.ranks }}
+        shell: bash
+        run: |
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            releases="$(jq -cn --arg release "$DISPATCH_RELEASE" '[$release]')"
+          else
+            releases="$(python3 .github/scripts/supported-release-branches.py |
+              jq -Rsc --argjson ranks "$RANKS" '
+                split("\n") | map(select(length > 0) | ltrimstr("release/")) | reverse as $versions
+                | $ranks | map($versions[.] // error("Missing release at index \(.)"))')"
+          fi
+          echo "releases=$releases" >> "$GITHUB_OUTPUT"
+
+  cherry-pick:
+    needs: resolve-cherry-pick-request
+    if: needs.resolve-cherry-pick-request.outputs.should_cherrypick == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.resolve-cherry-pick-request.outputs.releases) }}
+    uses: ./.github/workflows/reusable-cherry-pick.yml
+    secrets:
+      CHERRY_PICK_PRS_WEBHOOK: ${{ secrets.CHERRY_PICK_PRS_WEBHOOK }}
+      CHERRY_PICK_APP_PRIVATE_KEY: ${{ secrets.CHERRY_PICK_APP_PRIVATE_KEY }}
+    with:
+      release: ${{ matrix.release }}
+      merged_by: ${{ needs.resolve-cherry-pick-request.outputs.merged_by }}
+      merge_commit_shas: ${{ needs.resolve-cherry-pick-request.outputs.merge_commit_shas }}
+      pr_numbers: ${{ needs.resolve-cherry-pick-request.outputs.pr_numbers }}
+      stack_summary: ${{ needs.resolve-cherry-pick-request.outputs.stack_summary }}
+
+  notify-slack-on-request-failure:
+    needs: resolve-cherry-pick-request
+    if: failure() && needs.resolve-cherry-pick-request.outputs.should_cherrypick == 'true'
+    runs-on: ubuntu-slim
+    environment: ci-protected
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Fail if Slack webhook secret is missing
+        env:
+          CHERRY_PICK_PRS_WEBHOOK: ${{ secrets.CHERRY_PICK_PRS_WEBHOOK }}
+        run: |
+          if [ -z "${CHERRY_PICK_PRS_WEBHOOK}" ]; then
+            echo "::error::CHERRY_PICK_PRS_WEBHOOK is not configured."
+            exit 1
+          fi
+
+      - name: Build cherry-pick failure summary
+        id: failure-summary
+        env:
+          SOURCE_PR_NUMBERS: ${{ needs.resolve-cherry-pick-request.outputs.pr_numbers }}
+          STACK_SUMMARY: ${{ needs.resolve-cherry-pick-request.outputs.stack_summary }}
+          MERGE_COMMIT_SHAS: ${{ needs.resolve-cherry-pick-request.outputs.merge_commit_shas }}
+          GATE_ERROR: ${{ needs.resolve-cherry-pick-request.outputs.gate_error }}
+        run: |
+          reason_text="failed to resolve the cherry-pick request"
+          if [ "${GATE_ERROR}" = "missing-merge-commit-sha" ]; then
+            reason_text="requested cherry-pick but merge commit SHA was missing"
+          elif [ "${GATE_ERROR}" = "gate-command-failed" ]; then
+            reason_text="a command failed while resolving the merged PR(s); see the workflow run"
+          elif [ "${GATE_ERROR}" = "not-allowed-merger" ]; then
+            reason_text="merger is not in the explicit cherry-pick allowlist"
+          fi
+          details="• author: {mention}\n• resolve-cherry-pick-request"
+          for pr in ${SOURCE_PR_NUMBERS}; do
+            details="${details}\n• source PR: https://github.com/${GITHUB_REPOSITORY}/pull/${pr#\#}"
+          done
+          if [ -n "${STACK_SUMMARY}" ]; then
+            details="${details}\n• ${STACK_SUMMARY}"
+          fi
+          details="${details}\n• reason: ${reason_text}"
+          if [ -n "${MERGE_COMMIT_SHAS}" ]; then
+            details="${details}\n• merge SHA: ${MERGE_COMMIT_SHAS}"
+          fi
+          echo "details=${details}" >> "$GITHUB_OUTPUT"
+
+      - name: Notify #cherry-pick-prs about cherry-pick failure
+        uses: ./.github/actions/slack-notify
+        with:
+          webhook-url: ${{ secrets.CHERRY_PICK_PRS_WEBHOOK }}
+          mention: ${{ needs.resolve-cherry-pick-request.outputs.merged_by }}
+          details: ${{ steps.failure-summary.outputs.details }}
+          title: "🚨 Automated Cherry-Pick Failed"
+          ref-name: ${{ github.event.pull_request.base.ref }}
