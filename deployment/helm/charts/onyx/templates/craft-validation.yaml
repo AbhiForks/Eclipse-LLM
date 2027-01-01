@@ -1,0 +1,13 @@
+{{- /* Onyx Craft is removed. "false" and an empty value still render, so upgrades that kept the old default work. */}}
+{{- if eq (toString (index .Values.configMap "ENABLE_CRAFT" | default "")) "true" }}
+{{- fail "configMap.ENABLE_CRAFT is no longer supported: Onyx Craft is removed. Remove ENABLE_CRAFT from your values. craft.sandboxRuntime selects the chat sandbox runtime." }}
+{{- end }}
+{{- if include "onyx.sandboxProxyEnabled" . }}
+{{- $proxy := .Values.sandboxProxy | default dict }}
+{{- if and (or $proxy.egressAllowIPv6 $proxy.allowGlobalClients (contains ":" ($proxy.listenHost | default "0.0.0.0"))) (empty $proxy.internalCIDRs) }}
+{{- fail "sandboxProxy.internalCIDRs must include internal VPC, pod, Service, and node networks when IPv6 or global proxy clients are enabled" }}
+{{- end }}
+# Sandbox chart validation passed.
+{{- else }}
+# Sandbox chart validation skipped.
+{{- end }}

@@ -1,0 +1,46 @@
+# Memory limits for each service.
+# Services have no CPU limit, because a CPU limit throttles a container even when
+# the host has idle CPU.
+# Uncomment and set env vars for specific service limits.
+# See: https://docs.onyx.app/deployment/getting_started/resourcing for details.
+
+services:
+  background:
+    deploy:
+      resources:
+        limits:
+          # 10GB of memory. Very generous, primarily to prevent OOM crashing the host machine.
+          memory: ${BACKGROUND_MEM_LIMIT:-10g}
+  nginx:
+    deploy:
+      resources:
+        limits:
+          memory: ${NGINX_MEM_LIMIT:-1g}
+  api_server:
+    deploy:
+      resources:
+        limits:
+          memory: ${API_SERVER_MEM_LIMIT:-4g}
+  inference_model_server:
+    deploy:
+      resources:
+        limits:
+          memory: ${INFERENCE_MEM_LIMIT:-5g}
+  indexing_model_server:
+    deploy:
+      resources:
+        limits:
+          memory: ${INDEXING_MEM_LIMIT:-5g}
+  relational_db:
+    deploy:
+      resources:
+        limits:
+          memory: ${POSTGRES_MEM_LIMIT:-4g}
+
+  # object-store:
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         memory: ${OBJECT_STORE_MEM_LIMIT:-1g}
+  #       reservations:
+  #         memory: ${OBJECT_STORE_MEM_RESERVATION}
