@@ -1,0 +1,177 @@
+from typing import TypeVar
+
+from sqlalchemy.orm import Session
+
+from onyx.chat.incognito import current_turn_persists_content
+from onyx.configs.app_configs import (
+    QUERY_EMBEDDING_CACHE_ENABLED,
+    QUERY_EMBEDDING_CACHE_TTL_S,
+)
+from onyx.context.search.models import (
+    InferenceChunk,
+    InferenceSection,
+    SavedSearchDoc,
+    SavedSearchDocWithContent,
+    SearchDoc,
+)
+from onyx.db.document import get_document_id_to_file_id_map
+from onyx.db.search_settings import get_current_search_settings
+from onyx.natural_language_processing.query_embedding_cache import (
+    cache_query_embeddings,
+    get_cached_query_embeddings,
+    record_cache_skipped,
+)
+from onyx.natural_language_processing.search_nlp_models import EmbeddingModel
+from onyx.utils.logger import setup_logger
+from onyx.utils.timing import log_function_time
+from shared_configs.configs import MODEL_SERVER_HOST, MODEL_SERVER_PORT
+from shared_configs.enums import EmbedTextType
+from shared_configs.model_server_models import Embedding
+
+logger = setup_logger()
+
+
+T = TypeVar(
+    "T",
+    InferenceSection,
+    InferenceChunk,
+    SearchDoc,
+    SavedSearchDoc,
+    SavedSearchDocWithContent,
+)
+
+
+def inference_section_from_chunks(
+    center_chunk: InferenceChunk,
+    chunks: list[InferenceChunk],
+) -> InferenceSection | None:
+    if not chunks:
+        return None
+
+    combined_content = "\n".join([chunk.content for chunk in chunks])
+
+    return InferenceSection(
+        center_chunk=center_chunk,
+        chunks=chunks,
+        combined_content=combined_content,
+    )
+
+
+def get_query_embeddings(
+    queries: list[str],
+    db_session: Session | None = None,
+    embedding_model: EmbeddingModel | None = None,
+) -> list[Embedding]:
+    if embedding_model is None:
+        if db_session is None:
+            raise ValueError("Either db_session or embedding_model must be provided")
+        search_settings = get_current_search_settings(db_session)
+        embedding_model = EmbeddingModel.from_db_model(
+            search_settings=search_settings,
+            server_host=MODEL_SERVER_HOST,
+            server_port=MODEL_SERVER_PORT,
+        )
+
+    result: list[Embedding] = []
+    model_cache_key = embedding_model.query_embedding_cache_key
+    if (
+        not QUERY_EMBEDDING_CACHE_ENABLED
+        or not queries
+        or model_cache_key is None
+        or embedding_model.retrim_content
+        or not current_turn_persists_content()
+    ):
+        if queries:
+            record_cache_skipped(embedding_model.provider_type, count=len(queries))
+        result = embedding_model.encode(queries, text_type=EmbedTextType.QUERY)
+        if len(result) != len(queries):
+            raise RuntimeError(
+                "Bug: The length of embeddings does not match the length of queries."
+            )
+        return result
+
+    cached = get_cached_query_embeddings(
+        queries=queries,
+        model_cache_key=model_cache_key,
+        provider_type=embedding_model.provider_type,
+        ttl_seconds=QUERY_EMBEDDING_CACHE_TTL_S,
+    )
+
+    miss_indices = [i for i, value in enumerate(cached) if value is None]
+    if not miss_indices:
+        result = [emb for emb in cached if emb is not None]
+        if len(result) != len(queries):
+            raise RuntimeError(
+                "Bug: The length of embeddings does not match the length of queries."
+            )
+        return result
+
+    miss_queries = [queries[i] for i in miss_indices]
+    fresh_embeddings = embedding_model.encode(
+        miss_queries, text_type=EmbedTextType.QUERY
+    )
+
+    cache_query_embeddings(
+        queries=miss_queries,
+        embeddings=fresh_embeddings,
+        model_cache_key=model_cache_key,
+        provider_type=embedding_model.provider_type,
+        ttl_seconds=QUERY_EMBEDDING_CACHE_TTL_S,
+    )
+
+    fresh_iter = iter(fresh_embeddings)
+    for value in cached:
+        if value is None:
+            result.append(next(fresh_iter))
+        else:
+            result.append(value)
+    if len(result) != len(queries):
+        raise RuntimeError(
+            "Bug: The length of embeddings does not match the length of queries."
+        )
+    return result
+
+
+@log_function_time(debug_only=True)
+def get_query_embedding(
+    query: str,
+    db_session: Session | None = None,
+    embedding_model: EmbeddingModel | None = None,
+) -> Embedding:
+    return get_query_embeddings(
+        [query], db_session=db_session, embedding_model=embedding_model
+    )[0]
+
+
+def convert_inference_sections_to_search_docs(
+    inference_sections: list[InferenceSection],
+    is_internet: bool = False,
+) -> list[SearchDoc]:
+    search_docs = SearchDoc.from_chunks_or_sections(inference_sections)
+    for search_doc in search_docs:
+        search_doc.is_internet = is_internet
+    return search_docs
+
+
+def populate_file_ids_on_sections(
+    sections: list[InferenceSection],
+    db_session: Session,
+) -> None:
+    """Stamp `Document.file_id` onto every chunk in-place."""
+    if not sections:
+        return
+
+    document_ids = list({section.center_chunk.document_id for section in sections})
+    file_id_map = get_document_id_to_file_id_map(
+        db_session=db_session, document_ids=document_ids
+    )
+    if not file_id_map:
+        return
+
+    for section in sections:
+        # Set on every chunk so the section's chunks stay consistent with
+        # center_chunk regardless of which one downstream code looks at.
+        for chunk in (section.center_chunk, *section.chunks):
+            file_id = file_id_map.get(chunk.document_id)
+            if file_id is not None:
+                chunk.file_id = file_id

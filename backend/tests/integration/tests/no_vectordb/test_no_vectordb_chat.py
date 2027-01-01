@@ -1,0 +1,201 @@
+"""Integration tests for chat in no-vector-DB mode.
+
+Covers:
+- Uploading a file to a project, sending a chat message, and verifying the LLM
+  receives the file content (small project — fits in context window).
+- Creating a persona with user_files and verifying chat works.
+- Verifying that persona creation with document_sets / hierarchy_nodes /
+  document_ids is rejected with a 400.
+"""
+
+import io
+import time
+
+import pytest
+
+from onyx.db.enums import UserFileStatus
+from tests.integration.common_utils.constants import API_SERVER_URL
+from tests.integration.common_utils.http_client import client
+from tests.integration.common_utils.managers.chat import ChatSessionManager
+from tests.integration.common_utils.managers.file import FileManager
+from tests.integration.common_utils.managers.mock_llm import MockLLMScript
+from tests.integration.common_utils.managers.persona import PersonaManager
+from tests.integration.common_utils.managers.project import ProjectManager
+from tests.integration.common_utils.managers.tool import ToolManager
+from tests.integration.common_utils.test_models import DATestUser
+
+FILE_READER_TOOL_ID = "FileReaderTool"
+
+
+def _wait_for_file_processed(
+    project_id: int,
+    user: DATestUser,
+    timeout: int = 30,
+) -> None:
+    """Poll until all files in the project reach COMPLETED status."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        files = ProjectManager.get_project_files(project_id, user)
+        if files and all(f.status == UserFileStatus.COMPLETED for f in files):
+            return
+        time.sleep(1)
+    raise TimeoutError(
+        f"Files in project {project_id} did not reach COMPLETED within {timeout}s"
+    )
+
+
+def test_chat_with_small_project_file(
+    admin_user: DATestUser, mock_llm: MockLLMScript
+) -> None:
+    """Upload a small text file to a project and send a chat message.
+
+    The file is small enough to fit in the LLM context window, so the LLM
+    gets the file content directly.
+    """
+    project = ProjectManager.create(
+        name="test-no-vectordb-small", user_performing_action=admin_user
+    )
+
+    file_content = b"The secret code is PINEAPPLE-42."
+    ProjectManager.upload_files(
+        project_id=project.id,
+        files=[("secret.txt", file_content)],
+        user_performing_action=admin_user,
+    )
+
+    _wait_for_file_processed(project.id, admin_user)
+
+    chat_session = ChatSessionManager.create(
+        persona_id=0,
+        description="no-vectordb small project test",
+        user_performing_action=admin_user,
+    )
+
+    resp = client.post(
+        f"{API_SERVER_URL}/user/projects/{project.id}/move_chat_session",
+        json={"chat_session_id": str(chat_session.id)},
+        headers=admin_user.headers,
+    )
+    resp.raise_for_status()
+
+    response = ChatSessionManager.send_message(
+        chat_session_id=chat_session.id,
+        message="What is the secret code in the file?",
+        user_performing_action=admin_user,
+    )
+
+    assert response.error is None, f"Chat returned an error: {response.error}"
+    assert any(
+        "The secret code is PINEAPPLE-42." in request.prompt_text
+        for request in mock_llm.requests
+    ), "Expected the LLM request to contain the file content"
+
+
+def test_persona_with_user_files_chat(
+    admin_user: DATestUser, mock_llm: MockLLMScript
+) -> None:
+    """Create a persona with attached user files and verify that the LLM gets
+    the file content."""
+    # Upload a file first
+    file_content = b"Quarterly revenue was $42 million."
+    file_obj = io.BytesIO(file_content)
+    file_descriptors, error = FileManager.upload_files(
+        files=[("revenue.txt", file_obj)],
+        user_performing_action=admin_user,
+    )
+    assert not error, f"File upload failed: {error}"
+    assert len(file_descriptors) > 0
+
+    user_file_id = file_descriptors[0].get("user_file_id")
+    assert user_file_id, "Expected user_file_id in upload response"
+
+    deadline = time.time() + 30
+    while time.time() < deadline:
+        time.sleep(1)
+        try:
+            FileManager.fetch_uploaded_file(
+                file_descriptors[0]["id"],
+                admin_user,
+            )
+            break
+        except Exception:
+            continue
+
+    tools = ToolManager.list_tools(user_performing_action=admin_user)
+    file_reader_tool = next(
+        (t for t in tools if t.in_code_tool_id == FILE_READER_TOOL_ID), None
+    )
+    assert file_reader_tool is not None, (
+        "FileReaderTool should be registered as a built-in tool"
+    )
+
+    persona = PersonaManager.create(
+        name="no-vectordb-persona-test",
+        description="Test persona for no-vectordb mode",
+        system_prompt="You are a helpful assistant. Answer questions using the available tools and files.",
+        task_prompt="",
+        user_file_ids=[user_file_id],
+        tool_ids=[file_reader_tool.id],
+        user_performing_action=admin_user,
+    )
+
+    chat_session = ChatSessionManager.create(
+        persona_id=persona.id,
+        description="no-vectordb persona test",
+        user_performing_action=admin_user,
+    )
+
+    response = ChatSessionManager.send_message(
+        chat_session_id=chat_session.id,
+        message="What was the quarterly revenue?",
+        user_performing_action=admin_user,
+    )
+
+    assert response.error is None, f"Chat returned an error: {response.error}"
+    assert any(
+        "Quarterly revenue was $42 million." in request.prompt_text
+        for request in mock_llm.requests
+    ), "Expected the LLM request to contain the file content"
+
+
+def _base_persona_body(**overrides: object) -> dict:
+    """Build a valid PersonaUpsertRequest body with sensible defaults.
+
+    Callers override only the fields under test so that Pydantic validation
+    passes and the vector-DB guard (``_validate_vector_db_knowledge``) is
+    the one that rejects the request.
+    """
+    body: dict = {
+        "name": "should-fail",
+        "description": "test",
+        "system_prompt": "test",
+        "task_prompt": "",
+        "is_public": True,
+        "datetime_aware": False,
+        "document_set_ids": [],
+        "tool_ids": [],
+        "users": [],
+        "groups": [],
+    }
+    body.update(overrides)
+    return body
+
+
+@pytest.mark.parametrize(
+    ("field", "ids", "source"),
+    [
+        ("document_set_ids", [1], "document sets"),
+        ("hierarchy_node_ids", [1], "hierarchy nodes"),
+        ("document_ids", ["fake-doc-id"], "documents"),
+    ],
+)
+def test_persona_rejects_connector_knowledge_without_vector_db(
+    admin_user: DATestUser, field: str, ids: list[int] | list[str], source: str
+) -> None:
+    response = client.post(
+        f"{API_SERVER_URL}/persona",
+        json=_base_persona_body(**{field: ids}),
+        headers=admin_user.headers,
+    )
+    assert response.status_code == 400, response.text
+    assert f"Cannot attach {source}" in response.json()["detail"]

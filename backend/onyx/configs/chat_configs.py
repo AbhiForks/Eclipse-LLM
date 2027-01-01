@@ -1,0 +1,102 @@
+import os
+
+# Bounds full-response callers waiting after delivery ends; execution keeps its own lifetime.
+CHAT_RESPONSE_WAIT_TIMEOUT_S = 3600
+
+NUM_RETURNED_HITS = 50
+
+# May be less depending on model
+MAX_CHUNKS_FED_TO_CHAT = int(os.environ.get("MAX_CHUNKS_FED_TO_CHAT") or 25)
+
+# The prompt lists a chat's files up to this many, in up to this many
+# characters; above either, it gives only the count. A file name in the list
+# is cut to SESSION_FILE_NAME_MAX_CHARS.
+SESSION_FILE_LIST_MAX_FILES = 200
+SESSION_FILE_LIST_MAX_CHARS = 24_000
+SESSION_FILE_NAME_MAX_CHARS = 200
+
+# The final chat step requires an answer without tool calls.
+MAX_LLM_CYCLES: int = int(os.environ.get("MAX_LLM_CYCLES") or 100)
+
+DOC_TIME_DECAY = float(
+    os.environ.get("DOC_TIME_DECAY") or 0.5  # Hits limit at 2 years by default
+)
+# Fairly long but this is to account for edge cases where the LLM pauses for much longer than usual
+# The alternative is to fail the request completely so this is intended to be fairly lenient.
+LLM_SOCKET_READ_TIMEOUT = int(
+    os.environ.get("LLM_SOCKET_READ_TIMEOUT") or "60"
+)  # 60 seconds
+# Default total timeout for LLM.invoke. It reuses LLM_SOCKET_READ_TIMEOUT so that
+# existing operator tuning still applies: on a plain request, the single socket
+# read was already the whole call.
+LLM_INVOKE_TIMEOUT_S = LLM_SOCKET_READ_TIMEOUT
+# Total per-call timeout for image summarization. Unlike LLM_SOCKET_READ_TIMEOUT
+# (per-packet gap), this bounds the whole call so a keepalive-only stream can't
+# wedge a docprocessing thread. A generous backstop against hangs.
+IMAGE_SUMMARIZATION_TIMEOUT = int(
+    os.environ.get("IMAGE_SUMMARIZATION_TIMEOUT") or "300"
+)  # 300 seconds (5 min)
+# Same backstop for contextual-RAG doc/chunk summaries. These are short,
+# non-reasoning calls, so this is generous headroom.
+CONTEXTUAL_RAG_LLM_TIMEOUT = int(
+    os.environ.get("CONTEXTUAL_RAG_LLM_TIMEOUT") or "180"
+)  # 180 seconds
+# Max silent gap before the chat stream emits a keepalive packet; must stay below
+# the smallest proxy idle timeout in front (ALBs default to 60s).
+CHAT_HEARTBEAT_INTERVAL_S = int(os.environ.get("CHAT_HEARTBEAT_INTERVAL_S") or "15")
+# Extra attempts when a streaming completion errors before its first chunk
+# (timeout, connection, server error, outage or rate limit; a rate limit waits
+# for its Retry-After or a doubling backoff first).
+# Never retried after partial output.
+LLM_FIRST_CHUNK_MAX_RETRIES = max(
+    0, int(os.environ.get("LLM_FIRST_CHUNK_MAX_RETRIES") or "2")
+)
+# Timeout for non-streaming secondary LLM flows (e.g. search section-relevance
+# classification and section-expansion selection). These are short, low-effort
+# calls; the bound exists so a stalled provider connection fails fast into the
+# existing graceful fallback instead of hanging a worker until liveness kills it.
+SECONDARY_LLM_FLOW_TIMEOUT_S = int(
+    os.environ.get("SECONDARY_LLM_FLOW_TIMEOUT_S") or "60"
+)
+CHAT_STREAM_BUFFER_TTL_S = int(os.environ.get("CHAT_STREAM_BUFFER_TTL_S") or 3600)
+# Retention after the run is done.
+CHAT_STREAM_BUFFER_DONE_TTL_S = int(
+    os.environ.get("CHAT_STREAM_BUFFER_DONE_TTL_S") or 600
+)
+# Cap on compressed buffer bytes.
+CHAT_STREAM_BUFFER_MAX_BYTES = int(
+    os.environ.get("CHAT_STREAM_BUFFER_MAX_BYTES") or 16 * 1024 * 1024
+)
+CHAT_RESUME_POLL_INTERVAL_S = float(
+    os.environ.get("CHAT_RESUME_POLL_INTERVAL_S") or 0.2
+)
+# Weighting factor between vector and keyword Search; 1 for completely vector
+# search, 0 for keyword. Enforces a valid range of [0, 1]. A supplied value from
+# the env outside of this range will be clipped to the respective end of the
+# range. Defaults to 0.5.
+HYBRID_ALPHA = max(0, min(1, float(os.environ.get("HYBRID_ALPHA") or 0.5)))
+
+STOP_STREAM_PAT = os.environ.get("STOP_STREAM_PAT") or None
+
+# Set this to "true" to hard delete chats
+# This will make chats unviewable by admins after a user deletes them
+# As opposed to soft deleting them, which just hides them from non-admin users
+HARD_DELETE_CHATS = os.environ.get("HARD_DELETE_CHATS", "").lower() == "true"
+
+
+# Bound execution separately from a caller waiting for its saved response.
+CHAT_EXECUTION_TIMEOUT_S = 3600
+
+
+# Offer chat tools as Python functions inside code mode programs instead of directly.
+CODE_MODE_ENABLED = os.environ.get("CODE_MODE_ENABLED", "true").lower() == "true"
+# "true" removes the postgres_query tool, which every turn with internal search
+# otherwise gets.
+DISABLE_POSTGRES_QUERY_TOOL = (
+    os.environ.get("DISABLE_POSTGRES_QUERY_TOOL", "false").lower() == "true"
+)
+# "true" removes postgres_query's document content filter, which matches
+# document text in the vector DB.
+DISABLE_POSTGRES_QUERY_CONTENT_FILTER = (
+    os.environ.get("DISABLE_POSTGRES_QUERY_CONTENT_FILTER", "false").lower() == "true"
+)

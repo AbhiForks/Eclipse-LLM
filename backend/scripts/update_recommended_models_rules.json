@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "openai": {
+      "id_transform": "strip_prefix",
+      "emit_display_name": false,
+      "vendors": ["openai"],
+      "default_family": {
+        "label": "gpt-sol",
+        "include_regex": "^openai/gpt-\\d+(\\.\\d+)?-sol$",
+        "exclude_regex": "-pro"
+      }
+    },
+    "anthropic": {
+      "id_transform": "strip_prefix_dots_to_dashes",
+      "emit_display_name": true,
+      "vendors": ["anthropic"],
+      "default_family": {
+        "label": "opus",
+        "include_regex": "^anthropic/claude-opus-\\d+(\\.\\d+)?$",
+        "exclude_regex": "-(fast|thinking)"
+      }
+    },
+    "vertex_ai": {
+      "id_transform": "strip_prefix",
+      "emit_display_name": true,
+      "vendors": ["google"],
+      "default_family": {
+        "label": "gemini-pro-argon",
+        "include_regex": "^google/gemini-\\d+(\\.\\d+)?-(pro(-preview)?|argon)$",
+        "exclude_regex": "-(lite|image|audio|tts|customtools)"
+      }
+    },
+    "openrouter": {
+      "id_transform": "keep_full_id",
+      "emit_display_name": true,
+      "vendors": ["z-ai", "deepseek", "qwen", "moonshotai"],
+      "default_family": {
+        "label": "glm",
+        "include_regex": "^z-ai/glm-\\d+(\\.\\d+)?$",
+        "exclude_regex": "-(turbo|flash|air)"
+      }
+    }
+  }
+}

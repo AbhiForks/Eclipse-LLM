@@ -1,0 +1,219 @@
+"""Tests for the query embedding cache module against a real cache backend."""
+
+from unittest.mock import patch
+from uuid import uuid4
+
+from redis.exceptions import RedisError
+
+from onyx.cache.factory import get_cache_backend
+from onyx.natural_language_processing.query_embedding_cache import (
+    _build_key,
+    cache_query_embeddings,
+    get_cached_query_embeddings,
+)
+from shared_configs.contextvars import CURRENT_TENANT_ID_CONTEXTVAR
+
+
+def _unique_query() -> str:
+    return f"hello world {uuid4().hex[:8]}"
+
+
+class TestCacheThenRetrieve:
+    def test_round_trip_preserves_floats(self, test_embedding: list[float]) -> None:
+        """
+        Tests that the cache round trip preserves the floats.
+        """
+        query = _unique_query()
+        cache_query_embeddings(
+            queries=[query],
+            embeddings=[test_embedding],
+            model_cache_key="1",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        got = get_cached_query_embeddings(
+            queries=[query],
+            model_cache_key="1",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        assert got[0] is not None
+        assert got[0] == test_embedding
+
+    def test_miss_returns_none(self) -> None:
+        """
+        Tests that a miss returns None.
+        """
+        got = get_cached_query_embeddings(
+            queries=[_unique_query()],
+            model_cache_key="1",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        assert got == [None]
+
+
+class TestPartialFill:
+    def test_partial_fill_preserves_order(self) -> None:
+        """
+        Tests that the partial fill preserves the order of the queries.
+        """
+        q_hit_a = _unique_query()
+        q_hit_b = _unique_query()
+        q_miss = _unique_query()
+
+        emb_a = [1.0, 2.0]
+        emb_b = [3.0, 4.0]
+
+        cache_query_embeddings(
+            queries=[q_hit_a, q_hit_b],
+            embeddings=[emb_a, emb_b],
+            model_cache_key="42",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        results = get_cached_query_embeddings(
+            queries=[q_hit_a, q_miss, q_hit_b],
+            model_cache_key="42",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        assert results[0] is not None and results[0] == emb_a
+        assert results[1] is None
+        assert results[2] is not None and results[2] == emb_b
+
+
+class TestModelIdIsolation:
+    def test_different_search_settings_ids_do_not_collide(self) -> None:
+        """
+        Tests that different search settings IDs are isolated from each other.
+        """
+        query = _unique_query()
+        cache_query_embeddings(
+            queries=[query],
+            embeddings=[[1.0, 2.0]],
+            model_cache_key="100",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        got = get_cached_query_embeddings(
+            queries=[query],
+            model_cache_key="101",  # Different search settings ID.
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        assert got == [None]
+
+
+class TestTenantIsolation:
+    def test_other_tenant_does_not_see_entry(self) -> None:
+        """
+        Tests that tenants do not see entries for other tenants.
+        """
+        query = _unique_query()
+        cache_query_embeddings(
+            queries=[query],
+            embeddings=[[1.0, 2.0]],
+            model_cache_key="200",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        other_tenant = f"tenant_test_other_{uuid4().hex[:8]}"
+        token = CURRENT_TENANT_ID_CONTEXTVAR.set(other_tenant)
+        try:
+            got = get_cached_query_embeddings(
+                queries=[query],
+                model_cache_key="200",
+                provider_type=None,
+                ttl_seconds=60,
+            )
+        finally:
+            CURRENT_TENANT_ID_CONTEXTVAR.reset(token)
+
+        assert got == [None]
+
+
+class TestTTLRefresh:
+    def test_hit_refreshes_ttl(self) -> None:
+        """
+        Tests that a hit refreshes the TTL.
+        """
+        query = _unique_query()
+        cache_query_embeddings(
+            queries=[query],
+            embeddings=[[1.0]],
+            model_cache_key="300",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+        backend = get_cache_backend()
+        key = _build_key(query, "300")
+        assert 0 < backend.ttl(key) <= 60
+
+        get_cached_query_embeddings(
+            queries=[query],
+            model_cache_key="300",
+            provider_type=None,
+            ttl_seconds=600,
+        )
+
+        # Postcondition.
+        # The hit sets the TTL that it was given. The margin covers a slow run.
+        assert 540 < backend.ttl(key) <= 600
+
+
+class TestFailOpen:
+    def test_get_swallows_backend_error(self) -> None:
+        """
+        Tests that a get swallows a backend error.
+        """
+        query = _unique_query()
+        # Pre-populate so we'd otherwise hit; the error must still flow through
+        # as a miss.
+        cache_query_embeddings(
+            queries=[query],
+            embeddings=[[1.0]],
+            model_cache_key="400",
+            provider_type=None,
+            ttl_seconds=60,
+        )
+
+        with patch(
+            "onyx.cache.redis_backend.RedisCacheBackend.get",
+            side_effect=RedisError("boom"),
+        ):
+            got = get_cached_query_embeddings(
+                queries=[query],
+                model_cache_key="400",
+                provider_type=None,
+                ttl_seconds=60,
+            )
+
+        assert got == [None]
+
+    def test_set_swallows_backend_error(self) -> None:
+        """
+        Tests that a set swallows a backend error.
+        """
+        query = _unique_query()
+        with patch(
+            "onyx.cache.redis_backend.RedisCacheBackend.set",
+            side_effect=RedisError("boom"),
+        ):
+            # Under test.
+            # Must not raise.
+            cache_query_embeddings(
+                queries=[query],
+                embeddings=[[1.0]],
+                model_cache_key="401",
+                provider_type=None,
+                ttl_seconds=60,
+            )
