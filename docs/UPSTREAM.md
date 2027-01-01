@@ -15,19 +15,19 @@ the final cleanup commit; nothing from them was adapted into the imported code.
   workflows, security/contribution docs, deployment, desktop/mobile/widget/cli,
   documentation, and all lockfiles).
 
-## Excluded (legal requirement, not an adaptation)
+## Excluded
 
-Onyx licenses its enterprise directories under the Onyx Enterprise License
-(see its `LICENSE`). Those directories are **not** copied into this MIT repo:
+Following upstream's own FOSS sync (`backend/scripts/make_foss_repo.sh`), the
+only excluded tree is the enterprise backend implementation:
 
-- `backend/ee/`
-- `backend/tests/external_dependency_unit/ee/`
-- `backend/tests/unit/ee/`
-- `web/src/app/ee/`
-- `web/src/ee/`
+- `backend/ee/` (377 files) — removed, then recreated as an empty package
+  (`backend/ee/__init__.py`), exactly as the FOSS script does.
 
-Everything else, including `SECURITY.md`, is imported unchanged. Onyx's own
-`LICENSE` is preserved at the repository root.
+The web enterprise trees (`web/src/ee/`, `web/src/app/ee/`) and the backend
+`ee/` test fixtures are kept, because the FOSS script keeps them and the
+non-`ee` code imports `@/ee/*` modules (the tree does not typecheck without
+them). `web/src/app/ee/LICENSE` is dropped, also per the FOSS script. The
+root `LICENSE` is the MIT text the FOSS script installs.
 
 ## Branding (the only intended change)
 
@@ -51,7 +51,8 @@ import.
 ## Verification
 
 After the import, the tree was compared against the upstream clone
-(`git ls-files`): every upstream tracked file outside the excluded `ee/`
-directories is present, with differences limited to the branding commit and
-this record. The legacy Eclipse 1.x tree (old `src/`, `server/`, Vite/Tailwind
-configs) is removed by the final cleanup commit.
+(`git ls-files`): every upstream tracked file outside `backend/ee/` is
+present, with differences limited to the branding commit, this record,
+`web/public/eclipse.ico` (replacing `onyx.ico`), and the FOSS `LICENSE`. The
+legacy Eclipse 1.x tree (old `src/`, `server/`, Vite/Tailwind configs) is
+removed by the cleanup commit.
