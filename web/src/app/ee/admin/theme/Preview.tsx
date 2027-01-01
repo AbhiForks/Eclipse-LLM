@@ -201,7 +201,7 @@ function PreviewStart({
                 font="main-ui-action"
                 color="text-04"
               >
-                {applicationDisplayName || "Onyx"}
+                {applicationDisplayName || "Eclipse"}
               </Text>
             )}
           </div>

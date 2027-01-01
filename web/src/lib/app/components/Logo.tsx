@@ -168,7 +168,7 @@ export function FoldableLogo({ folded, size, className }: FoldableLogoProps) {
 }
 
 /**
- * The sidebar's logo mark: the workspace's custom logo, or the Onyx mark.
+ * The sidebar's logo mark: the workspace's custom logo, or the Eclipse mark.
  * Renders nothing when a workspace with a custom name shows the name only.
  */
 export function SidebarLogoMark({ size }: { size: number }) {
@@ -184,7 +184,7 @@ export function SidebarLogoMark({ size }: { size: number }) {
 
 /**
  * The sidebar's wordmark, beside the mark: the custom name, which overrides
- * the Onyx wordmark, with the "Powered by" line unless Onyx branding is
+ * the Eclipse wordmark, with the "Powered by" line unless Eclipse branding is
  * hidden. Without a custom name, the Eclipse wordmark.
  */
 export function SidebarWordmark({ size: _size }: { size: number }) {
