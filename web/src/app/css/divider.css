@@ -1,0 +1,7 @@
+[data-keyboard-nav="true"]
+  [data-command-item]
+  .interactive:hover:not([data-interaction="hover"]) {
+  background-color: transparent !important;
+  --interactive-foreground: var(--text-03) !important;
+  --interactive-foreground-icon: var(--text-03) !important;
+}

@@ -1,0 +1,25 @@
+@reference "#reference.css";
+
+[data-opal-disabled] {
+  @apply cursor-not-allowed select-none;
+}
+
+[data-opal-disabled] > * {
+  pointer-events: none;
+}
+
+[data-opal-disabled]:not(.interactive) {
+  @apply opacity-50;
+}
+
+[data-opal-disabled]:not(.interactive) [data-opal-disabled]:not(.interactive) {
+  opacity: 1;
+}
+
+[data-opal-disabled].interactive {
+  pointer-events: auto;
+}
+
+[data-opal-disabled][data-allow-click] {
+  pointer-events: auto;
+}

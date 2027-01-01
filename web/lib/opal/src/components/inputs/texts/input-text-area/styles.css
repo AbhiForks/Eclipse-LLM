@@ -1,0 +1,17 @@
+@reference "#reference.css";
+
+.opal-input-textarea-field {
+  @apply h-auto min-h-12 min-w-0 flex-1;
+}
+
+/* Beats the body font of `.opal-input-field`, which a utility class cannot. */
+.opal-input-textarea-field[data-mono] {
+  @apply font-main-ui-mono;
+}
+
+/* Over the field's top-end corner, at the container's padding. */
+.opal-input-textarea-right {
+  @apply absolute flex items-center gap-1;
+  inset-block-start: calc(0.375rem - 1px);
+  inset-inline-end: calc(0.375rem - 1px);
+}

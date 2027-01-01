@@ -1,0 +1,148 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useSWRConfig } from "swr";
+import { useFormikContext } from "formik";
+import { InputDivider, toast } from "@opal/layouts";
+import {
+  LLMProviderFormProps,
+  LLMProviderName,
+  LLMProviderView,
+} from "@/lib/languageModels/types";
+import { fetchLiteLLMProxyModels } from "@/lib/languageModels/svc";
+import {
+  useInitialValues,
+  buildValidationSchema,
+  BaseLLMFormValues,
+} from "@/sections/modals/languageModels/utils";
+import { submitProvider } from "@/sections/modals/languageModels/svc";
+import { LLMProviderConfiguredSource } from "@/lib/analytics/utils";
+import {
+  APIKeyField,
+  APIBaseField,
+  ModelSelectionField,
+  DisplayNameField,
+  ModelAccessField,
+  ModalWrapper,
+} from "@/sections/modals/languageModels/shared";
+import { refreshLlmProviderCaches } from "@/lib/languageModels/cache";
+
+const DEFAULT_API_BASE = "http://localhost:4000";
+
+interface LiteLLMProxyModalValues extends BaseLLMFormValues {
+  api_key: string;
+  api_base: string;
+}
+
+interface LiteLLMProxyModalInternalsProps {
+  existingLlmProvider: LLMProviderView | undefined;
+}
+
+function LiteLLMProxyModalInternals({
+  existingLlmProvider,
+}: LiteLLMProxyModalInternalsProps) {
+  const t = useTranslations("admin.languageModels.modals");
+  const tPlaceholders = useTranslations("common.placeholders");
+  const formikProps = useFormikContext<LiteLLMProxyModalValues>();
+
+  const canFetch =
+    !!formikProps.values.api_base && !!formikProps.values.api_key;
+
+  const handleFetchModels = async (signal: AbortSignal) => {
+    const { models, error } = await fetchLiteLLMProxyModels({
+      api_base: formikProps.values.api_base,
+      api_key: formikProps.values.api_key,
+      provider_id: existingLlmProvider?.id ?? undefined,
+      signal,
+    });
+    if (error) {
+      throw new Error(error);
+    }
+    return models;
+  };
+
+  return (
+    <>
+      <APIBaseField
+        subDescription={t("liteLlmProxy.apiBaseField.description")}
+        placeholder={tPlaceholders("litellm.apiBase")}
+      />
+
+      <APIKeyField providerName="LiteLLM Proxy" />
+
+      <InputDivider />
+      <DisplayNameField />
+
+      <InputDivider />
+      <ModelSelectionField
+        shouldShowAutoUpdateToggle={false}
+        onRefetch={canFetch ? handleFetchModels : undefined}
+      />
+
+      <InputDivider />
+      <ModelAccessField />
+    </>
+  );
+}
+
+export default function LiteLLMProxyModal({
+  variant = "llm-configuration",
+  existingLlmProvider,
+  shouldMarkAsDefault,
+  onOpenChange,
+  onSuccess,
+  analyticsSource,
+}: LLMProviderFormProps) {
+  const t = useTranslations("admin.languageModels.modals");
+  const isOnboarding = variant === "onboarding";
+  const { mutate } = useSWRConfig();
+
+  const onClose = () => onOpenChange?.(false);
+
+  const initialValues: LiteLLMProxyModalValues = {
+    ...useInitialValues(LLMProviderName.LITELLM_PROXY, existingLlmProvider),
+    api_base: existingLlmProvider?.api_base ?? DEFAULT_API_BASE,
+  } as LiteLLMProxyModalValues;
+
+  const validationSchema = buildValidationSchema(t, isOnboarding, {
+    apiKey: true,
+    apiBase: true,
+  });
+
+  return (
+    <ModalWrapper
+      providerName={LLMProviderName.LITELLM_PROXY}
+      llmProvider={existingLlmProvider}
+      onClose={onClose}
+      initialValues={initialValues}
+      validationSchema={validationSchema}
+      onSubmit={async (values, { setSubmitting, setStatus }) => {
+        await submitProvider({
+          t,
+          analyticsSource:
+            analyticsSource ??
+            (isOnboarding
+              ? LLMProviderConfiguredSource.CHAT_ONBOARDING
+              : LLMProviderConfiguredSource.ADMIN_PAGE),
+          providerName: LLMProviderName.LITELLM_PROXY,
+          values,
+          initialValues,
+          existingLlmProvider,
+          shouldMarkAsDefault,
+          setStatus,
+          setSubmitting,
+          onClose,
+          onSuccess: async () => {
+            if (onSuccess) {
+              await onSuccess();
+            } else {
+              await refreshLlmProviderCaches(mutate);
+            }
+          },
+        });
+      }}
+    >
+      <LiteLLMProxyModalInternals existingLlmProvider={existingLlmProvider} />
+    </ModalWrapper>
+  );
+}

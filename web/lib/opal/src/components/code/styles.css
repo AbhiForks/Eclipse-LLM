@@ -1,0 +1,21 @@
+@reference "#reference.css";
+
+.opal-code-root {
+  @apply relative w-full;
+  direction: ltr;
+}
+
+.opal-code {
+  @apply block p-2 w-full;
+  @apply bg-background-tint-00 border border-border-01 rounded-12;
+  @apply break-all whitespace-pre-wrap;
+  @apply font-secondary-mono text-text-03;
+}
+
+.opal-code[data-tint] {
+  @apply bg-background-tint-01 border-transparent;
+}
+
+.opal-code-copy {
+  @apply absolute top-2 end-2;
+}

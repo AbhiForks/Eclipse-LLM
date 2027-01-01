@@ -1,0 +1,355 @@
+"use client";
+
+import { IconLoader } from "@opal/loaders";
+import {
+  forwardRef,
+  memo,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type KeyboardEvent,
+  type ReactNode,
+  type SyntheticEvent,
+} from "react";
+import { useTranslations } from "next-intl";
+import { getPastedFilesIfNoText } from "@/lib/clipboard";
+import { cn } from "@opal/utils";
+import { Disabled } from "@opal/core";
+import { Button, Text, ShadowDiv } from "@opal/components";
+import { SvgArrowUp, SvgLoader, SvgStop } from "@opal/icons";
+import { useContentEditable } from "@/hooks/useContentEditable";
+import RichPromptEditable from "@/sections/input/RichPromptEditable";
+import QueuedMessageBar from "@/sections/input/QueuedMessageBar";
+import { handleInputNavKeys } from "@/sections/input/inputBarKeys";
+import { useQueuedMessageNavigation } from "@/hooks/useQueuedMessageNavigation";
+import {
+  EMPTY_QUEUED_MESSAGES,
+  MAX_QUEUED_MESSAGES,
+  type QueuedMessage,
+} from "@/app/app/types";
+
+interface BaseInputBarHandle {
+  reset: () => void;
+  focus: () => void;
+  setMessage: (message: string) => void;
+  pasteText: (text: string) => void;
+}
+
+export interface BaseInputBarProps {
+  onSubmit: (message: string) => boolean | void | Promise<boolean | void>;
+  isRunning: boolean;
+  disabled?: boolean;
+  placeholder?: string;
+  noBottomRounding?: boolean;
+  pasteTilesEnabled?: boolean;
+  sandboxInitializing?: boolean;
+  /** Blocks submit without the disabled visual (e.g. files still uploading). */
+  submitBlocked?: boolean;
+
+  queuedMessages?: readonly QueuedMessage[];
+  onQueueMessage?: (text: string) => boolean | void;
+  onRemoveQueuedMessage?: (index: number) => void;
+
+  onInterrupt?: () => void;
+  isInterrupting?: boolean;
+
+  topSlot?: ReactNode;
+  bottomLeftSlot?: ReactNode;
+  /** Rendered in the right control group, left of Stop/Send (e.g. a mic button). */
+  bottomRightSlot?: ReactNode;
+
+  /** Return true to consume the pasted text (skips pasteText). */
+  onPasteText?: (text: string) => boolean;
+  onPasteFiles?: (files: File[]) => void;
+  onContentChange?: (text: string) => void;
+  onInputCallback?: (event: SyntheticEvent<HTMLDivElement>) => void;
+  onFocus?: () => void;
+}
+
+const BaseInputBar = memo(
+  forwardRef<BaseInputBarHandle, BaseInputBarProps>(function BaseInputBar(
+    {
+      onSubmit,
+      isRunning,
+      disabled: disabledProp = false,
+      placeholder,
+      noBottomRounding = false,
+      pasteTilesEnabled = false,
+      sandboxInitializing = false,
+      submitBlocked = false,
+      queuedMessages,
+      onQueueMessage,
+      onRemoveQueuedMessage,
+      onInterrupt,
+      isInterrupting = false,
+      topSlot,
+      bottomLeftSlot,
+      bottomRightSlot,
+      onPasteText,
+      onPasteFiles,
+      onContentChange,
+      onInputCallback,
+      onFocus,
+    },
+    ref
+  ) {
+    const [submitting, setSubmitting] = useState(false);
+    const submittingRef = useRef(false);
+    const disabled = disabledProp || submitting;
+    const t = useTranslations("chat.input");
+    const queueEnabled = !!onQueueMessage;
+    const queue = queuedMessages ?? EMPTY_QUEUED_MESSAGES;
+    const resolvedPlaceholder =
+      placeholder ?? t("baseInputBar.input.placeholder");
+
+    const inputWrapperRef = useRef<HTMLDivElement>(null);
+    const editor = useContentEditable({
+      wrapperRef: inputWrapperRef,
+      onContentChange,
+      pasteTilesEnabled,
+      disabled,
+    });
+    const {
+      ref: inputRef,
+      message,
+      setMessage,
+      clearMessage,
+      pasteText,
+      pasteExpandHintVisible,
+      setCursorToEnd,
+      handleTileKeyDown,
+    } = editor;
+
+    const editQueuedMessage = (index: number) => {
+      const queued = queue[index];
+      if (!queued) return;
+      onRemoveQueuedMessage?.(index);
+      setMessage(queued.text);
+    };
+    const queueNav = useQueuedMessageNavigation({
+      messages: queue,
+      inputIsEmpty: !message,
+      onRemove: (index) => onRemoveQueuedMessage?.(index),
+      onEdit: editQueuedMessage,
+    });
+
+    useImperativeHandle(ref, () => ({
+      reset: () => {
+        clearMessage();
+      },
+      focus: () => {
+        inputRef.current?.focus();
+        setCursorToEnd();
+      },
+      setMessage: (msg: string) => setMessage(msg),
+      pasteText: (text: string) => pasteText(text),
+    }));
+
+    const handlePaste = useCallback(
+      (event: ClipboardEvent) => {
+        if (disabled) return;
+        const pastedFiles = getPastedFilesIfNoText(event.clipboardData);
+        if (pastedFiles.length > 0) {
+          event.preventDefault();
+          onPasteFiles?.(pastedFiles);
+          return;
+        }
+        event.preventDefault();
+        const text = event.clipboardData.getData("text/plain");
+        if (!text) return;
+        if (onPasteText?.(text)) return;
+        pasteText(text);
+      },
+      [disabled, onPasteFiles, onPasteText, pasteText]
+    );
+
+    const handleSubmit = useCallback(async () => {
+      if (
+        submittingRef.current ||
+        disabled ||
+        submitBlocked ||
+        sandboxInitializing ||
+        isInterrupting
+      )
+        return;
+      const text = message.trim();
+      if (isRunning) {
+        if (onQueueMessage && text && queue.length < MAX_QUEUED_MESSAGES) {
+          if (onQueueMessage(text) !== false) clearMessage();
+        }
+        return;
+      }
+      if (text) {
+        submittingRef.current = true;
+        setSubmitting(true);
+        try {
+          if ((await onSubmit(text)) !== false) clearMessage();
+        } catch (error) {
+          console.error("Message submission failed", error);
+        } finally {
+          submittingRef.current = false;
+          setSubmitting(false);
+        }
+      }
+    }, [
+      message,
+      disabled,
+      submitBlocked,
+      isRunning,
+      isInterrupting,
+      sandboxInitializing,
+      onSubmit,
+      onQueueMessage,
+      queue,
+      clearMessage,
+    ]);
+
+    const handleKeyDown = useCallback(
+      (event: KeyboardEvent<HTMLDivElement>) => {
+        const isSubmitEnter =
+          event.key === "Enter" &&
+          !event.shiftKey &&
+          !event.nativeEvent.isComposing;
+        if (handleInputNavKeys(event, queueNav, handleTileKeyDown)) return;
+        if (isSubmitEnter) {
+          event.preventDefault();
+          handleSubmit();
+        }
+      },
+      [handleSubmit, handleTileKeyDown, queueNav]
+    );
+
+    const canSubmit =
+      message.trim().length > 0 &&
+      !disabled &&
+      !submitBlocked &&
+      !sandboxInitializing &&
+      !isInterrupting &&
+      (!isRunning || (queueEnabled && queue.length < MAX_QUEUED_MESSAGES));
+
+    const interruptible = !!onInterrupt && isRunning;
+    const handleInterrupt = useCallback(() => {
+      if (interruptible && !isInterrupting) onInterrupt?.();
+    }, [interruptible, isInterrupting, onInterrupt]);
+
+    return (
+      <Disabled disabled={disabled}>
+        {queueEnabled && (
+          <QueuedMessageBar
+            messages={queue}
+            highlightedId={queueNav.highlightedId}
+            onDiscard={(index) => onRemoveQueuedMessage?.(index)}
+            onEdit={editQueuedMessage}
+            canEdit={!message.trim()}
+          />
+        )}
+        <div
+          className={cn(
+            // The bar clips its content to its rounded box: the scroll shadow
+            // of the input is a rectangle.
+            "w-full flex flex-col shadow-box-01 bg-background-neutral-00 overflow-hidden",
+            noBottomRounding ? "rounded-t-16 rounded-b-none" : "rounded-16"
+          )}
+        >
+          {/* Slot owns its own padding so it can animate (e.g. collapse). */}
+          {topSlot}
+
+          {/* The padding scrolls with the text, so a long message runs to
+              the edge of the bar and fades there. */}
+          <ShadowDiv
+            scrollContainerRef={inputWrapperRef}
+            variant={{ top: "shadow", bottom: "mask" }}
+            shadowHeight={4}
+            containerClassName="flex-1"
+            className="relative px-3 pb-2 pt-3 overscroll-contain"
+            style={{
+              scrollbarWidth: "thin",
+              scrollbarColor: "var(--border-02) transparent",
+            }}
+          >
+            <RichPromptEditable
+              editor={editor}
+              disabled={disabled}
+              placeholder={resolvedPlaceholder}
+              ariaLabel={t("baseInputBar.input.ariaLabel")}
+              onPaste={handlePaste}
+              onInput={onInputCallback}
+              onKeyDown={handleKeyDown}
+              onFocus={onFocus}
+              onBlur={() => queueNav.setHighlightedId(null)}
+              className={cn(
+                "w-full min-h-full h-fit outline-hidden bg-transparent",
+                "whitespace-pre-wrap wrap-break-word"
+              )}
+            />
+          </ShadowDiv>
+
+          <div className="flex justify-between items-center w-full p-1 min-h-[40px]">
+            <div className="flex flex-row items-center gap-2">
+              {bottomLeftSlot}
+              {pasteExpandHintVisible && (
+                <div className="flex items-center gap-1 select-none">
+                  <Text font="secondary-body" color="text-02">
+                    {t("baseInputBar.pasteExpandHint.text")}
+                  </Text>
+                </div>
+              )}
+            </div>
+            <div className="flex flex-row items-center gap-1">
+              {bottomRightSlot}
+              <div
+                className={cn(
+                  "overflow-hidden transition-[width,opacity] duration-150 ease-out motion-reduce:transition-none",
+                  interruptible
+                    ? "w-9 opacity-100"
+                    : "w-0 opacity-0 pointer-events-none"
+                )}
+              >
+                <Button
+                  prominence="tertiary"
+                  icon={isInterrupting ? IconLoader : SvgStop}
+                  disabled={!interruptible || isInterrupting}
+                  onClick={handleInterrupt}
+                  tooltip={t("baseInputBar.stopButton.tooltip")}
+                  aria-label={t("baseInputBar.stopButton.ariaLabel")}
+                />
+              </div>
+              <Button
+                icon={
+                  sandboxInitializing
+                    ? ({ className, style }) => (
+                        <SvgLoader
+                          className={cn(className, "animate-spin")}
+                          style={style}
+                        />
+                      )
+                    : SvgArrowUp
+                }
+                onClick={handleSubmit}
+                disabled={!canSubmit}
+                tooltip={
+                  sandboxInitializing
+                    ? t("baseInputBar.sendButton.initializingTooltip")
+                    : isRunning
+                      ? t("baseInputBar.sendButton.queueLabel")
+                      : t("baseInputBar.sendButton.sendLabel")
+                }
+                aria-label={
+                  isRunning
+                    ? t("baseInputBar.sendButton.queueLabel")
+                    : t("baseInputBar.sendButton.sendLabel")
+                }
+              />
+            </div>
+          </div>
+        </div>
+      </Disabled>
+    );
+  })
+);
+
+BaseInputBar.displayName = "BaseInputBar";
+
+export default BaseInputBar;

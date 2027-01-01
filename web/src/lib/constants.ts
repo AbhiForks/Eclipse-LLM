@@ -1,0 +1,110 @@
+export const IS_DEV = process.env.NODE_ENV === "development";
+
+export const HOST_URL = process.env.WEB_DOMAIN || "http://localhost:3000";
+
+export const INTERNAL_URL = process.env.INTERNAL_URL || "http://localhost:8080";
+
+export const DOCS_BASE_URL = "https://docs.onyx.app";
+export const DOCS_ADMINS_PATH = `${DOCS_BASE_URL}/admins`;
+export const DOCS_SELF_HOST_URL = `${DOCS_BASE_URL}/deployment/getting_started/quickstart`;
+export const DOCS_EDITIONS_URL = `${DOCS_BASE_URL}/deployment/enterprise_edition`;
+
+export const CONTACT_SALES_URL = "https://www.onyx.app/contact-sales";
+
+// Placeholder: the playground terms page does not exist yet.
+export const PLAYGROUND_TERMS_URL =
+  "https://www.onyx.app/legal/playground-terms";
+
+export const MCP_INTERNAL_URL =
+  process.env.MCP_INTERNAL_URL || "http://127.0.0.1:8090";
+
+// Name of the FastAPI-Users auth cookie. Configurable via env (shared with the
+// backend's AUTH_COOKIE_NAME) so deployments sharing a hostname — e.g. parallel
+// local worktrees on different ports of localhost — keep separate auth cookies.
+// Server-side only: read in middleware, route handlers, and server components.
+export const SERVER_SIDE_ONLY__AUTH_COOKIE_NAME =
+  process.env.AUTH_COOKIE_NAME || "fastapiusersauth";
+
+/** The query parameter that names the page an add-connector page goes back
+ * to once the connector is added. */
+export const CONNECTOR_RETURN_PARAM = "return_to";
+/** Holds that page across a Google sign-in, whose callback has no query of
+ * ours. One per sign-in route (`gmail`, `google-drive`), as the backend keeps
+ * one credential cookie per source. */
+export function connectorReturnCookieName(connector: string): string {
+  return `connector_return_to_${connector}`;
+}
+
+export const LOGOUT_DISABLED =
+  process.env.NEXT_PUBLIC_DISABLE_LOGOUT?.toLowerCase() === "true";
+
+/* Enterprise-only settings */
+export const NEXT_PUBLIC_CUSTOM_REFRESH_URL =
+  process.env.NEXT_PUBLIC_CUSTOM_REFRESH_URL;
+
+// NOTE: since this is a `NEXT_PUBLIC_` variable, it will be set at
+// build-time
+// TODO: consider moving this to an API call so that the api_server
+// can be the single source of truth
+export const EE_ENABLED =
+  process.env.NEXT_PUBLIC_ENABLE_PAID_EE_FEATURES?.toLowerCase() === "true";
+
+export const CUSTOM_ANALYTICS_ENABLED = process.env.CUSTOM_ANALYTICS_SECRET_KEY
+  ? true
+  : false;
+
+export const GTM_ENABLED =
+  process.env.NEXT_PUBLIC_GTM_ENABLED?.toLowerCase() === "true";
+
+export const NEXT_PUBLIC_CLOUD_ENABLED =
+  process.env.NEXT_PUBLIC_CLOUD_ENABLED?.toLowerCase() === "true";
+
+export const REGISTRATION_URL =
+  process.env.INTERNAL_URL || "http://127.0.0.1:3001";
+
+export const SERVER_SIDE_ONLY__CLOUD_ENABLED =
+  process.env.NEXT_PUBLIC_CLOUD_ENABLED?.toLowerCase() === "true";
+
+export const NEXT_PUBLIC_FORGOT_PASSWORD_ENABLED =
+  process.env.NEXT_PUBLIC_FORGOT_PASSWORD_ENABLED?.toLowerCase() === "true";
+
+export const NEXT_PUBLIC_TEST_ENV =
+  process.env.NEXT_PUBLIC_TEST_ENV?.toLowerCase() === "true";
+
+export const SMOOTH_STREAMING_COOKIE_NAME = "smoothStreamingEnabled";
+
+export const NEXT_PUBLIC_INCLUDE_ERROR_POPUP_SUPPORT_LINK =
+  process.env.NEXT_PUBLIC_INCLUDE_ERROR_POPUP_SUPPORT_LINK?.toLowerCase() ===
+  "true";
+
+// Restrict markdown links to safe protocols
+export const ALLOWED_URL_PROTOCOLS = ["http:", "https:", "mailto:"] as const;
+
+export const MAX_CHARACTERS_AGENT_DESCRIPTION = 500;
+export const MAX_CHARACTERS_STARTER_MESSAGE = 200;
+
+export const CREDENTIAL_NAME = "name";
+export const CREDENTIAL_SOURCE = "source";
+export const CREDENTIAL_UPLOADED_FILE = "uploaded_file";
+export const CREDENTIAL_FIELD_KEY = "field_key";
+export const CREDENTIAL_TYPE_DEFINITION_KEY = "type_definition_key";
+export const CREDENTIAL_JSON = "credential_json";
+
+export const MODAL_ROOT_ID = "modal-root";
+
+export const UNNAMED_CHAT = "New Chat";
+
+export const DEFAULT_AGENT_ID = 0;
+
+export const MAX_FILES_TO_SHOW = 3;
+
+// SIZES — sidebar breakpoints are canonical in Opal; imported here for app consumers
+export {
+  SMALL_BREAKPOINT_PX,
+  MEDIUM_BREAKPOINT_PX,
+  LARGE_BREAKPOINT_PX,
+} from "@opal/constants";
+export const DEFAULT_AVATAR_SIZE_PX = 18;
+export const DEFAULT_LOGO_SIZE_PX = 24;
+
+export const DEFAULT_CONTEXT_TOKENS = 120_000;

@@ -1,0 +1,108 @@
+import type { DiscordGuildConfigCreateResponse } from "@onyx-ai/shared/api";
+import {
+  DiscordBotConfig,
+  DiscordGuildConfig,
+  DiscordGuildConfigUpdate,
+  DiscordChannelConfig,
+  DiscordChannelConfigUpdate,
+} from "@/app/admin/discord-bot/types";
+import type { ErrorResponseBody } from "@/lib/fetcher";
+
+const BASE_URL = "/api/manage/admin/discord-bot";
+
+// === Bot Config (Self-hosted only) ===
+
+export async function createBotConfig(
+  botToken: string
+): Promise<DiscordBotConfig> {
+  const response = await fetch(`${BASE_URL}/config`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ bot_token: botToken }),
+  });
+  if (!response.ok) {
+    const error: ErrorResponseBody = await response.json();
+    throw new Error(error.detail || "Failed to create bot config");
+  }
+  return response.json();
+}
+
+export async function deleteBotConfig(): Promise<void> {
+  const response = await fetch(`${BASE_URL}/config`, { method: "DELETE" });
+  if (!response.ok) {
+    throw new Error("Failed to delete bot config");
+  }
+}
+
+export async function createGuildConfig(): Promise<DiscordGuildConfigCreateResponse> {
+  const response = await fetch(`${BASE_URL}/guilds`, { method: "POST" });
+  if (!response.ok) {
+    const error: ErrorResponseBody = await response.json();
+    throw new Error(error.detail || "Failed to create guild config");
+  }
+  return response.json();
+}
+
+export async function updateGuildConfig(
+  configId: number,
+  update: DiscordGuildConfigUpdate
+): Promise<DiscordGuildConfig> {
+  const response = await fetch(`${BASE_URL}/guilds/${configId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(update),
+  });
+  if (!response.ok) {
+    const error: ErrorResponseBody = await response.json();
+    throw new Error(error.detail || "Failed to update guild config");
+  }
+  return response.json();
+}
+
+export async function deleteGuildConfig(configId: number): Promise<void> {
+  const response = await fetch(`${BASE_URL}/guilds/${configId}`, {
+    method: "DELETE",
+  });
+  if (!response.ok) {
+    throw new Error("Failed to delete guild config");
+  }
+}
+
+export async function updateChannelConfig(
+  guildConfigId: number,
+  channelConfigId: number,
+  update: DiscordChannelConfigUpdate
+): Promise<DiscordChannelConfig> {
+  const response = await fetch(
+    `${BASE_URL}/guilds/${guildConfigId}/channels/${channelConfigId}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(update),
+    }
+  );
+  if (!response.ok) {
+    const error: ErrorResponseBody = await response.json();
+    throw new Error(error.detail || "Failed to update channel config");
+  }
+  return response.json();
+}
+
+export async function bulkUpdateChannelConfigs(
+  guildConfigId: number,
+  updates: { channelConfigId: number; update: DiscordChannelConfigUpdate }[]
+): Promise<{ succeeded: number; failed: number }> {
+  let succeeded = 0;
+  let failed = 0;
+
+  for (const { channelConfigId, update } of updates) {
+    try {
+      await updateChannelConfig(guildConfigId, channelConfigId, update);
+      succeeded++;
+    } catch {
+      failed++;
+    }
+  }
+
+  return { succeeded, failed };
+}

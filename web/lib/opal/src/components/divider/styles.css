@@ -1,0 +1,56 @@
+@reference "#reference.css";
+
+.opal-divider {
+  @apply flex flex-col w-full;
+  gap: 0.75rem;
+  padding: 0.25rem 0.375rem;
+}
+
+.opal-divider-row {
+  @apply flex flex-row items-center w-full;
+  gap: 2px;
+  padding: 0px;
+}
+
+.opal-divider-title {
+  @apply flex flex-col justify-center;
+  padding: 0px 2px;
+}
+
+.opal-divider-line {
+  @apply flex-1 h-px bg-border-01;
+}
+
+.opal-divider-description {
+  padding: 0px 2px;
+}
+
+.opal-divider-vertical {
+  @apply flex flex-row self-stretch;
+  padding: 0.375rem 0.25rem;
+}
+
+.opal-divider-line-vertical {
+  @apply w-px bg-border-01;
+}
+
+.opal-divider-chevron {
+  @apply transition-transform duration-200 ease-in-out;
+}
+
+.opal-divider-chevron[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+.opal-divider-chevron[data-position="start"]
+  .interactive[data-interactive-prominence="internal"] {
+  --interactive-foreground-icon: var(--text-02);
+}
+
+.opal-divider-chevron[data-position="start"][data-open="false"][data-folded-chevron="right"] {
+  transform: rotate(-90deg);
+}
+
+.opal-divider-chevron[data-position="start"][data-open="true"] {
+  transform: none;
+}

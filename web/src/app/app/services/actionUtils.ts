@@ -1,0 +1,58 @@
+import { JSX } from "react";
+import type { IconProps } from "@opal/types";
+import { ToolSnapshot } from "@/lib/tools/types";
+import {
+  SvgCpu,
+  SvgGlobe,
+  SvgImage,
+  SvgLink,
+  SvgSearch,
+  SvgServer,
+} from "@opal/icons";
+
+const isSearchTool = (tool: ToolSnapshot): boolean => {
+  return (
+    tool.in_code_tool_id === "SearchTool" ||
+    tool.display_name?.toLowerCase().includes("search tool")
+  );
+};
+
+const isWebSearchTool = (tool: ToolSnapshot): boolean => {
+  return (
+    tool.in_code_tool_id === "WebSearchTool" ||
+    tool.display_name?.toLowerCase().includes("web_search")
+  );
+};
+
+const isImageGenerationTool = (tool: ToolSnapshot): boolean => {
+  return (
+    tool.in_code_tool_id === "ImageGenerationTool" ||
+    tool.display_name?.toLowerCase().includes("image generation")
+  );
+};
+
+const isKnowledgeGraphTool = (tool: ToolSnapshot): boolean => {
+  return (
+    tool.in_code_tool_id === "KnowledgeGraphTool" ||
+    tool.display_name?.toLowerCase().includes("knowledge graph")
+  );
+};
+
+const isOpenUrlTool = (tool: ToolSnapshot): boolean => {
+  return (
+    tool.in_code_tool_id === "OpenURLTool" ||
+    tool.name === "open_url" ||
+    tool.display_name?.toLowerCase().includes("open url")
+  );
+};
+
+export function getIconForAction(
+  action: ToolSnapshot
+): (props: IconProps) => JSX.Element {
+  if (isSearchTool(action)) return SvgSearch;
+  if (isWebSearchTool(action)) return SvgGlobe;
+  if (isImageGenerationTool(action)) return SvgImage;
+  if (isKnowledgeGraphTool(action)) return SvgServer;
+  if (isOpenUrlTool(action)) return SvgLink;
+  return SvgCpu;
+}

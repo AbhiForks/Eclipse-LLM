@@ -1,0 +1,155 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useSWRConfig } from "swr";
+import { useFormikContext } from "formik";
+import { InputDivider, toast } from "@opal/layouts";
+import {
+  LLMProviderFormProps,
+  LLMProviderName,
+  LLMProviderView,
+} from "@/lib/languageModels/types";
+import { fetchOpenAICompatibleModels } from "@/lib/languageModels/svc";
+import {
+  useInitialValues,
+  buildValidationSchema,
+  BaseLLMFormValues,
+} from "@/sections/modals/languageModels/utils";
+import { submitProvider } from "@/sections/modals/languageModels/svc";
+import { LLMProviderConfiguredSource } from "@/lib/analytics/utils";
+import {
+  APIBaseField,
+  APIKeyField,
+  ModelSelectionField,
+  DisplayNameField,
+  ModelAccessField,
+  ModalWrapper,
+  useApiBaseSubDescription,
+} from "@/sections/modals/languageModels/shared";
+import { refreshLlmProviderCaches } from "@/lib/languageModels/cache";
+
+interface OpenAICompatibleModalValues extends BaseLLMFormValues {
+  api_key: string;
+  api_base: string;
+}
+
+interface OpenAICompatibleModalInternalsProps {
+  existingLlmProvider: LLMProviderView | undefined;
+}
+
+function OpenAICompatibleModalInternals({
+  existingLlmProvider,
+}: OpenAICompatibleModalInternalsProps) {
+  const t = useTranslations("admin.languageModels.modals");
+  const tPlaceholders = useTranslations("common.placeholders");
+  const formikProps = useFormikContext<OpenAICompatibleModalValues>();
+  const apiBaseSubDescription = useApiBaseSubDescription(
+    t("openAiCompatible.apiBaseField.description"),
+    t("openAiCompatible.apiBaseField.learnMore")
+  );
+
+  const canFetch = !!formikProps.values.api_base;
+
+  const handleFetchModels = async (signal: AbortSignal) => {
+    const { models, error } = await fetchOpenAICompatibleModels({
+      api_base: formikProps.values.api_base,
+      api_key: formikProps.values.api_key || undefined,
+      provider_id: existingLlmProvider?.id ?? undefined,
+      signal,
+    });
+    if (error) {
+      throw new Error(error);
+    }
+    return models;
+  };
+
+  return (
+    <>
+      <APIBaseField
+        subDescription={apiBaseSubDescription}
+        placeholder={tPlaceholders("openAICompatible.apiBase")}
+      />
+
+      <APIKeyField
+        optional
+        subDescription={t("openAiCompatible.apiKeyField.description")}
+      />
+
+      <InputDivider />
+      <DisplayNameField />
+
+      <InputDivider />
+      <ModelSelectionField
+        shouldShowAutoUpdateToggle={false}
+        onRefetch={canFetch ? handleFetchModels : undefined}
+      />
+
+      <InputDivider />
+      <ModelAccessField />
+    </>
+  );
+}
+
+export default function OpenAICompatibleModal({
+  variant = "llm-configuration",
+  existingLlmProvider,
+  shouldMarkAsDefault,
+  onOpenChange,
+  onSuccess,
+  analyticsSource,
+}: LLMProviderFormProps) {
+  const t = useTranslations("admin.languageModels.modals");
+  const isOnboarding = variant === "onboarding";
+  const { mutate } = useSWRConfig();
+
+  const onClose = () => onOpenChange?.(false);
+
+  const initialValues = useInitialValues(
+    LLMProviderName.OPENAI_COMPATIBLE,
+    existingLlmProvider
+  ) as OpenAICompatibleModalValues;
+
+  const validationSchema = buildValidationSchema(t, isOnboarding, {
+    apiBase: true,
+  });
+
+  return (
+    <ModalWrapper
+      providerName={LLMProviderName.OPENAI_COMPATIBLE}
+      llmProvider={existingLlmProvider}
+      onClose={onClose}
+      initialValues={initialValues}
+      description={t("openAiCompatible.description")}
+      validationSchema={validationSchema}
+      onSubmit={async (values, { setSubmitting, setStatus }) => {
+        await submitProvider({
+          t,
+          analyticsSource:
+            analyticsSource ??
+            (isOnboarding
+              ? LLMProviderConfiguredSource.CHAT_ONBOARDING
+              : LLMProviderConfiguredSource.ADMIN_PAGE),
+          providerName: LLMProviderName.OPENAI_COMPATIBLE,
+          values,
+          initialValues,
+          existingLlmProvider,
+          shouldMarkAsDefault,
+          setStatus,
+          setSubmitting,
+          onClose,
+          onSuccess: async () => {
+            if (onSuccess) {
+              await onSuccess();
+            } else {
+              await refreshLlmProviderCaches(mutate);
+            }
+          },
+        });
+      }}
+    >
+      <OpenAICompatibleModalInternals
+        existingLlmProvider={existingLlmProvider}
+      />
+    </ModalWrapper>
+  );
+}

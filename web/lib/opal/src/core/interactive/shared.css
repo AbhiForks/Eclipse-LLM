@@ -1,0 +1,43 @@
+@reference "#reference.css";
+
+/* Register --interactive-foreground as a <color> so the browser can
+   interpolate it directly on the parent. Children just read the variable
+   with no independent transitions — guaranteeing perfect sync. */
+@property --interactive-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --interactive-foreground-icon {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+:root {
+  --interactive-duration: var(--duration-interactive);
+  --interactive-easing: ease-in-out;
+}
+
+.interactive {
+  @apply cursor-pointer select-none;
+  color: var(--interactive-foreground);
+  transition:
+    background-color var(--interactive-duration) var(--interactive-easing),
+    --interactive-foreground var(--interactive-duration)
+      var(--interactive-easing),
+    --interactive-foreground-icon var(--interactive-duration)
+      var(--interactive-easing);
+}
+.interactive[data-disabled] {
+  @apply cursor-not-allowed;
+}
+
+.interactive-container {
+  @apply flex shrink-0 items-center justify-center overflow-clip;
+}
+
+.interactive-foreground-icon {
+  color: var(--interactive-foreground-icon);
+}

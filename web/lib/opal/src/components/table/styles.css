@@ -1,0 +1,136 @@
+@reference "#reference.css";
+
+@import "../../core/interactive/shared.css";
+
+.tbl-cell[data-size="2.75"] {
+  @apply px-1 py-0.5;
+}
+.tbl-cell[data-size="2.25"] {
+  @apply px-1 py-1.5;
+}
+
+.tbl-cell-inner[data-size="2.75"] {
+  @apply h-10 px-0;
+}
+.tbl-cell-inner[data-size="2.25"] {
+  @apply h-6 px-0;
+}
+
+.table-head {
+  @apply relative;
+}
+.table-head[data-size="2.75"] {
+  @apply p-1;
+}
+.table-head[data-size="2.25"] {
+  @apply p-1;
+}
+.table-head[data-bottom-border] {
+  @apply border-b border-transparent hover:border-border-03;
+}
+
+.table-head[data-size="2.75"] .table-head-label {
+  @apply py-2;
+}
+.table-head[data-size="2.25"] .table-head-label {
+  @apply py-1;
+}
+
+.table-head[data-size="2.75"] .table-head-sort {
+  @apply py-1.5;
+}
+
+.tbl-row > td {
+  transition: background-color var(--interactive-duration)
+    var(--interactive-easing);
+}
+
+.tbl-row.interactive > td {
+  background-color: inherit;
+}
+
+.tbl-row[data-disabled] {
+  @apply pointer-events-none;
+}
+
+.tbl-row:focus,
+.tbl-row:focus-visible {
+  outline: none;
+}
+
+table.tbl .tbl-row > td {
+  @apply bg-clip-padding border-y-[2px] border-x-0 border-transparent;
+}
+table.tbl .tbl-row.interactive {
+  clip-path: inset(2px 0 round var(--radius-12));
+}
+table.tbl .tbl-row > td:first-child {
+  @apply rounded-s-12;
+}
+table.tbl .tbl-row > td:last-child {
+  @apply rounded-e-12;
+}
+
+table.tbl .tbl-row[data-drag-handle] > td:nth-last-child(2) {
+  @apply rounded-e-12;
+}
+table.tbl .tbl-row[data-drag-handle] > td:last-child {
+  border-radius: 0;
+}
+
+table.tbl .tbl-row:focus-visible > td,
+table.tbl .tbl-row:has(:focus-visible) > td {
+  @apply bg-action-selection-01;
+}
+
+table.tbl[data-appearance="list"] .tbl-row > td {
+  @apply border-y-0 border-b border-border-01 rounded-none;
+}
+table.tbl[data-appearance="list"] .tbl-row.interactive {
+  clip-path: none;
+}
+table.tbl[data-appearance="list"] tbody .tbl-row:last-child > td {
+  @apply border-b-0;
+}
+table.tbl[data-appearance="list"]
+  .tbl-row.interactive[data-interactive-state="empty"]:not(:hover):not(
+    [data-interaction="hover"]
+  ) {
+  background-color: transparent;
+}
+
+.tbl-qualifier-tile[data-rest] {
+  @apply bg-background-tint-01;
+}
+.tbl-row[data-interactive-prominence="secondary"]
+  .tbl-qualifier-tile[data-rest] {
+  @apply bg-background-tint-00;
+}
+
+.tbl-qualifier[data-type="head"] {
+  @apply w-px whitespace-nowrap py-1;
+}
+.tbl-qualifier[data-type="head"][data-size="2.25"] {
+  @apply py-0.5;
+}
+
+.tbl-qualifier[data-type="cell"] {
+  @apply w-px whitespace-nowrap py-1;
+}
+.tbl-qualifier[data-type="cell"][data-size="2.25"] {
+  @apply py-0.5;
+}
+
+.tbl-actions {
+  @apply w-px whitespace-nowrap px-1;
+}
+.tbl-actions[data-type="head"] {
+  @apply p-1;
+}
+
+.table-footer[data-size="2.75"] {
+  @apply min-h-[2.75rem];
+}
+.table-footer[data-size="2.25"] {
+  @apply min-h-[2.25rem];
+}

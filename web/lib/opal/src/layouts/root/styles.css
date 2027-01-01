@@ -1,0 +1,47 @@
+@reference "#reference.css";
+
+html:has(.opal-root-layout),
+html:has(.opal-root-layout) body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.opal-root-layout {
+  @apply flex flex-row w-full h-dvh overflow-hidden;
+}
+
+.opal-root-layout__app {
+  @apply flex-1 flex flex-col overflow-hidden h-full w-full;
+}
+
+.opal-root-layout__main {
+  @apply flex-1 min-h-0 overflow-auto;
+}
+
+/* A page that marks its root with `data-bleed-bottom` can have content at
+   the very end of the main area, such as the chat input bar. The area then
+   clips 1.25rem lower, under the footer, so a shadow there is not cut. The
+   page's own box does not move. */
+.opal-root-layout__main:has(
+  > [data-bleed-bottom],
+  > :not(.hidden) > [data-bleed-bottom]
+) {
+  margin-bottom: -1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.opal-root-layout__panel {
+  @apply shrink-0 overflow-auto h-full;
+}
+
+.opal-root-layout__header {
+  @apply shrink-0;
+  height: var(--chrome-header-height);
+}
+
+.opal-root-layout__footer {
+  @apply shrink-0;
+}
+.opal-root-layout__footer[data-extra-padding="true"] {
+  @apply pt-3.5;
+}
