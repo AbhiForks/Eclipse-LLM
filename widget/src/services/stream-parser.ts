@@ -1,0 +1,293 @@
+/**
+ * Stream Parser - Processes SSE packets and updates state
+ */
+
+import { Packet, SearchDocument } from "@/types/api-types";
+import { ChatMessage } from "@/types/widget-types";
+import {
+  AWAITING_USER_STOP_REASON,
+  readOutcome,
+} from "@/services/approvals";
+import { readQuestionResolution } from "@/services/questions";
+
+/** The server ended the turn with an error packet. */
+export class StreamErrorPacket extends Error {}
+
+/** The response a tool call's card joins; a tool call can come first. */
+function responseOf(currentMessage: ChatMessage | null): ChatMessage {
+  return (
+    currentMessage ?? {
+      id: `msg-${Date.now()}`,
+      role: "assistant",
+      content: "",
+      timestamp: Date.now(),
+      isStreaming: true,
+    }
+  );
+}
+
+export interface MessageIDs {
+  userMessageId: number | null;
+  assistantMessageId: number;
+}
+
+/**
+ * Process a single packet from the SSE stream
+ * Returns the current message being built and any state updates
+ */
+export function processPacket(
+  packet: Packet,
+  currentMessage: ChatMessage | null
+): {
+  message: ChatMessage | null;
+  citation?: { citation_number: number; document_id: string };
+  documents?: SearchDocument[];
+  status?: string;
+  messageIds?: MessageIDs;
+} {
+  // Safety check - throw on malformed packets to fail fast
+  if (!packet || !packet.obj) {
+    throw new Error("Received malformed packet: packet.obj is missing");
+  }
+
+  const obj = packet.obj;
+
+  if ("reserved_assistant_message_id" in obj && "user_message_id" in obj) {
+    return {
+      message: currentMessage,
+      messageIds: {
+        userMessageId: obj.user_message_id,
+        assistantMessageId: obj.reserved_assistant_message_id,
+      },
+    };
+  }
+
+  // Type guard - ensure obj has a type field
+  if (!("type" in obj)) {
+    throw new Error("Packet missing type field");
+  }
+
+  switch (obj.type) {
+    case "message_start":
+      // Start of a new assistant response; keeps the cards that came first
+      return {
+        message: {
+          id: `msg-${Date.now()}`,
+          role: "assistant",
+          content: "",
+          timestamp: Date.now(),
+          isStreaming: true,
+          approvals: currentMessage?.approvals,
+          questions: currentMessage?.questions,
+        },
+        status: "", // Clear status when response starts
+      };
+
+    case "message_delta":
+      if (currentMessage && currentMessage.role === "assistant") {
+        return {
+          message: {
+            ...currentMessage,
+            content: currentMessage.content + (obj.content || ""),
+          },
+        };
+      }
+      return { message: currentMessage };
+
+    case "citation_info":
+      return {
+        message: currentMessage,
+        citation: {
+          citation_number: obj.citation_number,
+          document_id: obj.document_id,
+        },
+      };
+
+    case "search_tool_start":
+      return {
+        message: currentMessage,
+        status: obj.is_internet_search
+          ? "Searching the web..."
+          : "Searching internally...",
+      };
+
+    case "search_tool_queries_delta":
+      return {
+        message: currentMessage,
+        status: "Generating search queries...",
+      };
+
+    case "search_tool_documents_delta":
+      return {
+        message: currentMessage,
+        documents: obj.documents,
+        status: "Reading documents...",
+      };
+
+    case "open_url_start":
+      return {
+        message: currentMessage,
+        status: "Opening URLs...",
+      };
+
+    case "open_url_urls":
+      return {
+        message: currentMessage,
+        status: "Fetching web pages...",
+      };
+
+    case "open_url_documents":
+      return {
+        message: currentMessage,
+        documents: obj.documents,
+        status: "Processing web content...",
+      };
+
+    case "image_generation_start":
+      return {
+        message: currentMessage,
+        status: "Generating image...",
+      };
+
+    case "image_generation_heartbeat":
+      return {
+        message: currentMessage,
+        status: "Generating image...",
+      };
+
+    case "python_tool_start":
+      return {
+        message: currentMessage,
+        status: "Running Python code...",
+      };
+
+    case "python_tool_delta":
+      return {
+        message: currentMessage,
+        status: "Running Python code...",
+      };
+
+    case "custom_tool_start":
+      return {
+        message: currentMessage,
+        status: "Running custom tool...",
+      };
+
+    case "reasoning_start":
+      return {
+        message: currentMessage,
+        status: "Thinking...",
+      };
+
+    case "reasoning_delta":
+      return {
+        message: currentMessage,
+        status: "Thinking...",
+      };
+
+    case "deep_research_plan_start":
+      return {
+        message: currentMessage,
+        status: "Planning research...",
+      };
+
+    case "research_agent_start":
+      return {
+        message: currentMessage,
+        status: "Researching...",
+      };
+
+    case "intermediate_report_start":
+      return {
+        message: currentMessage,
+        status: "Generating report...",
+      };
+
+    case "tool_approval_request": {
+      const base = responseOf(currentMessage);
+      const others = (base.approvals ?? []).filter(
+        (entry) => entry.request.approval_id !== obj.approval_id
+      );
+      return {
+        message: {
+          ...base,
+          approvals: [
+            ...others,
+            { request: obj, outcome: null },
+          ],
+        },
+        status: "",
+      };
+    }
+
+    case "tool_approval_resolved": {
+      const outcome = readOutcome(obj.outcome);
+      if (!currentMessage?.approvals || outcome === null) {
+        return { message: currentMessage };
+      }
+      return {
+        message: {
+          ...currentMessage,
+          approvals: currentMessage.approvals.map((entry) =>
+            entry.request.approval_id === obj.approval_id
+              ? { ...entry, outcome }
+              : entry
+          ),
+        },
+      };
+    }
+
+    case "tool_question_request": {
+      const base = responseOf(currentMessage);
+      const others = (base.questions ?? []).filter(
+        (entry) =>
+          entry.request.question_request_id !== obj.question_request_id
+      );
+      return {
+        message: {
+          ...base,
+          questions: [...others, { request: obj, resolution: null }],
+        },
+        status: "",
+      };
+    }
+
+    case "tool_question_resolved": {
+      const resolution = readQuestionResolution(obj);
+      if (!currentMessage?.questions || resolution === null) {
+        return { message: currentMessage };
+      }
+      return {
+        message: {
+          ...currentMessage,
+          questions: currentMessage.questions.map((entry) =>
+            entry.request.question_request_id === obj.question_request_id
+              ? { ...entry, resolution }
+              : entry
+          ),
+        },
+      };
+    }
+
+    case "stop":
+    case "overall_stop":
+      if (currentMessage) {
+        return {
+          message: {
+            ...currentMessage,
+            isStreaming: false,
+            awaitingUser:
+              obj.type === "stop" &&
+              obj.stop_reason === AWAITING_USER_STOP_REASON,
+          },
+        };
+      }
+      return { message: currentMessage };
+
+    case "error":
+      throw new StreamErrorPacket(`Stream error: ${obj.exception}`);
+
+    default:
+      return { message: currentMessage };
+  }
+}
