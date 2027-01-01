@@ -119,7 +119,7 @@ jobs:
         with:
           path: ~/.bun/install/cache
           key: ${{ steps.bun-cache.outputs.cache-primary-key }}
-      - uses: j178/prek-action@44924fe9ef4a6f88253c4b6b1bf11c689d3ce53d # ratchet:j178/prek-action@v3.1.0
+      - uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87 # ratchet:j178/prek-action@v3.1.3
         env:
           SKIP: ty,desktop-rust-fmt,desktop-rust-clippy
           # All-files checks need the push range for translation comparisons.

@@ -64,7 +64,7 @@ jobs:
         run: git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
 
       - name: Require chart version and release description updates
-        uses: j178/prek-action@44924fe9ef4a6f88253c4b6b1bf11c689d3ce53d # ratchet:j178/prek-action@v3.1.0
+        uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87 # ratchet:j178/prek-action@v3.1.3
         with:
           prek-version: '0.5.10'
           sha256: 5c832a9ccd0855b7c054320d8921d90165a37459d3ac175923bdf121ff1aa9b1
