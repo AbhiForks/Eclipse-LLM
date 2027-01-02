@@ -17,7 +17,7 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     labels:
       - "dependabot:actions"
   - package-ecosystem: "uv"
@@ -26,7 +26,7 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     labels:
       - "dependabot:python"
     ignore:
@@ -37,7 +37,7 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     labels:
       - "dependabot:javascript"
   - package-ecosystem: "bun"
@@ -46,7 +46,7 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     labels:
       - "dependabot:javascript"
   - package-ecosystem: "bun"
@@ -55,7 +55,7 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     labels:
       - "dependabot:javascript"
     # The major version of each Expo package is the Expo SDK version. A major
