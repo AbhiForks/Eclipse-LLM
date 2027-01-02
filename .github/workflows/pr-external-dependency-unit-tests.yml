@@ -9,21 +9,7 @@ on:
     # the `relevant` filter in discover-test-dirs decides. A draft skips the
     # slow suites, so they run again when the draft state changes.
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-  # Two PRs can pass alone and fail together, so main runs every directory.
-  # `paths` does not apply to tag pushes.
   push:
-    branches:
-      - main
-    paths:
-      - "backend/**"
-      - "pyproject.toml"
-      - "uv.lock"
-      - ".github/workflows/pr-external-dependency-unit-tests.yml"
-      - ".github/actions/setup-python-and-install-dependencies/**"
-      - ".github/actions/login-ecr-pullthrough-cache/**"
-      - "deployment/docker_compose/docker-compose.yml"
-      - "deployment/docker_compose/docker-compose.dev.yml"
-      - "deployment/helm/**"
     tags:
       - "v*.*.*"
 

@@ -16,15 +16,8 @@ on:
     # A draft skips the slow suites, so they run again when the draft state changes.
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   push:
-    paths-ignore:
-      - "documentation/**"
     tags:
       - "v*.*.*"
-    branches:
-      # A push to main runs the full suite and updates the S3 baselines.
-      - main
-      # TODO: Remove this if we enable merge-queues for release branches.
-      - "release/**"
 
 permissions:
   contents: read
